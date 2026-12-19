@@ -98,12 +98,12 @@ fun ImportPlaylistsScreen(
 
             UniversalSmartLinkCard(
                 isImportingYouTube = isImportingYouTube,
-                youtubeImportMessage = if (!showPlaylistPickerPopup) youtubeImportMessage else null,
+                youtubeImportMessage = youtubeImportMessage,
                 onImportYouTube = onImportYouTubePlaylist,
                 onClearYouTubeMessage = onClearYouTubeImportMessage,
                 isImportingSpotify = isImportingSpotify,
-                spotifyImportMessage = if (!spotifyImportFromAccount) spotifyImportMessage else null,
-                onImportSpotify = { spotifyImportFromAccount = false; onImportSpotifyPlaylist(it) },
+                spotifyImportMessage = spotifyImportMessage,
+                onImportSpotify = onImportSpotifyPlaylist,
                 onClearSpotifyMessage = onClearSpotifyImportMessage,
                 isImportingExternal = isImportingExternal,
                 externalImportMessage = externalImportMessage,
