@@ -124,15 +124,11 @@ fun ProfileSheet(
     val context = LocalContext.current
     val profile = authUiState.profile
     var isSettingsOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var isYouTubeAccountOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var isImportPlaylistsOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    val youTubeSignedIn by com.auralis.music.data.network.YouTubeSession.signedIn.collectAsState()
 
     androidx.activity.compose.BackHandler(enabled = true) {
         if (isImportPlaylistsOpen) {
             isImportPlaylistsOpen = false
-        } else if (isYouTubeAccountOpen) {
-            isYouTubeAccountOpen = false
         } else if (isSettingsOpen) {
             isSettingsOpen = false
         } else {
@@ -143,7 +139,6 @@ fun ProfileSheet(
     // Settings and Import Playlists push over the profile instead of replacing it on one frame.
     val subPage = when {
         isImportPlaylistsOpen -> ProfileSubPage.IMPORT_PLAYLISTS
-        isYouTubeAccountOpen -> ProfileSubPage.YOUTUBE
         isSettingsOpen -> ProfileSubPage.SETTINGS
         else -> null
     }
@@ -200,14 +195,6 @@ fun ProfileSheet(
         }
         item(key = "profile_integrations", contentType = "group") {
             SettingsGroup(str(R.string.account_ui_integrations)) {
-                SettingsNavRow(
-                    Icons.Default.PlayArrow,
-                    str(R.string.youtube_account),
-                    if (youTubeSignedIn) youtubeLabel.ifBlank { str(R.string.signed_in) } +
-                        " · " + str(R.string.age_restricted_songs_unlocked)
-                    else str(R.string.sign_in_to_download_age_restricted_songs),
-                    destination = subPagePush
-                ) { isYouTubeAccountOpen = true }
                 SettingsNavRow(Icons.Default.SwapHoriz, str(R.string.import_playlists), str(R.string.from_youtube_music_or_spotify), destination = subPagePush) {
                     isImportPlaylistsOpen = true
                 }
@@ -253,10 +240,6 @@ fun ProfileSheet(
         when (page) {
             ProfileSubPage.IMPORT_PLAYLISTS -> com.auralis.music.ui.screens.ImportPlaylistsScreen(
                 onDismiss = { isImportPlaylistsOpen = false },
-                onNavigateToYouTubeAccount = {
-                    isImportPlaylistsOpen = false
-                    isYouTubeAccountOpen = true
-                },
                 onImportYouTubeLibraryPlaylists = onImportYouTubeLibraryPlaylists,
                 isImportingYouTube = isImportingYouTube,
                 youtubeImportMessage = youtubeImportMessage,
@@ -274,9 +257,6 @@ fun ProfileSheet(
                 isImportingExternal = isImportingExternal,
                 externalImportMessage = externalImportMessage,
                 onClearExternalImportMessage = onClearExternalImportMessage
-            )
-            ProfileSubPage.YOUTUBE -> com.auralis.music.ui.screens.YouTubeAccountScreen(
-                onDismiss = { isYouTubeAccountOpen = false }
             )
             ProfileSubPage.SETTINGS -> {
                 com.auralis.music.ui.screens.SettingsScreen(
