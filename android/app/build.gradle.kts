@@ -210,7 +210,9 @@ dependencies {
     implementation(libs.androidx.media3.datasource.okhttp)
     implementation(libs.androidx.media3.transformer)
     implementation("androidx.media:media:1.7.0")
-    implementation("androidx.browser:browser:1.8.0")\n// Room Database
+    implementation("androidx.browser:browser:1.8.0")
+
+    // Room Database
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
