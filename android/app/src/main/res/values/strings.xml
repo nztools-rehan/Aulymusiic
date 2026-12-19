@@ -13,8 +13,8 @@
     <string name="skip_gapless_albums_description">Keep consecutive songs from the same album together without overlapping them</string>
     <string name="audio_transitions_availability">Applies to automatic song changes on this phone. Unavailable during Listen Together, remote playback, or an end-of-song sleep timer.</string>
     <string name="skip_silence">Skip silence</string>
-    <string name="app_name">Auralis</string>
-    <string name="title_activity_main">Auralis</string>
+    <string name="app_name">AulyMusic</string>
+    <string name="title_activity_main">AulyMusic</string>
     <string name="appearance_app_icon">App icon</string>
     <string name="progressive_header_blur">Progressive header blur</string>
     <string name="progressive_header_blur_summary">Softens content as it scrolls behind the top controls in Liquid Glass.</string>
