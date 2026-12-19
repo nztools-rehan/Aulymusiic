@@ -43,3 +43,15 @@ AulyMusic masih menggunakan beberapa komponen internal dan identitas package dar
 AulyMusic merupakan fork dan hasil modifikasi dari [Auralis oleh Shreyanshh071](https://github.com/Shreyanshh071/Auralis). Terima kasih kepada pembuat asli dan para kontributor atas fondasi proyek, fitur, serta kerja keras mereka.
 
 Proyek sumber menggunakan lisensi **GNU General Public License v3.0**. Lihat file [LICENSE](LICENSE) untuk ketentuan lisensi.
+
+
+## Build APK
+
+APK release dibuat otomatis oleh GitHub Actions melalui workflow `.github/workflows/build.yml` setiap ada push ke branch `main` atau `remove-login-discord-local-library`.
+
+1. Buka tab **Actions** di repository.
+2. Pilih workflow **Build AulyMusic APK**.
+3. Buka run terbaru yang berstatus berhasil.
+4. Unduh artifact **AulyMusic-release** untuk mendapatkan APK.
+
+Aplikasi berjalan tanpa akun AulyMusic. Playlist, favorit, lagu disukai, dan riwayat pemutaran disimpan di perangkat.
