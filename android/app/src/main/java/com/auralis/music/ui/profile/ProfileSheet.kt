@@ -276,7 +276,7 @@ fun ProfileSheet(
     }
 }
 
-private enum class ProfileSubPage { SETTINGS, DISCORD, YOUTUBE, IMPORT_PLAYLISTS }
+private enum class ProfileSubPage { SETTINGS, IMPORT_PLAYLISTS }
 
 @Composable
 private fun GoogleLogoIcon(modifier: Modifier = Modifier) {
