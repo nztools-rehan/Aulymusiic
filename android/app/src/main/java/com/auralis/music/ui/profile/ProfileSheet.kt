@@ -8,8 +8,6 @@ import com.auralis.music.ui.theme.dynamicPrimary
 import androidx.compose.ui.res.vectorResource
 import com.auralis.music.ui.components.*
 import androidx.compose.material.icons.filled.WarningAmber
-import com.auralis.music.data.datastore.DiscordRpcDataStore
-import com.auralis.music.domain.model.DiscordRpcSettings
 import com.auralis.music.R
 import com.auralis.music.ui.i18n.str
 
