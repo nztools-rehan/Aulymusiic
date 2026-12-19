@@ -8,8 +8,6 @@ import com.auralis.music.ui.theme.dynamicPrimary
 import androidx.compose.ui.res.vectorResource
 import com.auralis.music.ui.components.*
 import androidx.compose.material.icons.filled.WarningAmber
-import com.auralis.music.data.datastore.DiscordRpcDataStore
-import com.auralis.music.domain.model.DiscordRpcSettings
 import com.auralis.music.R
 import com.auralis.music.ui.i18n.str
 
@@ -126,18 +124,11 @@ fun ProfileSheet(
     val context = LocalContext.current
     val profile = authUiState.profile
     var isSettingsOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var isDiscordIntegrationOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var isYouTubeAccountOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var isImportPlaylistsOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    val youTubeSignedIn by com.auralis.music.data.network.YouTubeSession.signedIn.collectAsState()
 
     androidx.activity.compose.BackHandler(enabled = true) {
         if (isImportPlaylistsOpen) {
             isImportPlaylistsOpen = false
-        } else if (isYouTubeAccountOpen) {
-            isYouTubeAccountOpen = false
-        } else if (isDiscordIntegrationOpen) {
-            isDiscordIntegrationOpen = false
         } else if (isSettingsOpen) {
             isSettingsOpen = false
         } else {
@@ -145,19 +136,14 @@ fun ProfileSheet(
         }
     }
 
-    // Settings, Discord, YouTube, and Import Playlists push over the profile instead of replacing it on one frame.
+    // Settings and Import Playlists push over the profile instead of replacing it on one frame.
     val subPage = when {
         isImportPlaylistsOpen -> ProfileSubPage.IMPORT_PLAYLISTS
-        isYouTubeAccountOpen -> ProfileSubPage.YOUTUBE
-        isDiscordIntegrationOpen -> ProfileSubPage.DISCORD
         isSettingsOpen -> ProfileSubPage.SETTINGS
         else -> null
     }
     val subPagePush = rememberPushProgress(subPage != null)
 
-    val discordStore = remember { DiscordRpcDataStore(context) }
-    val discord by discordStore.settingsFlow.collectAsState(initial = DiscordRpcSettings())
-    val youtubeLabel by com.auralis.music.data.network.YouTubeSession.accountLabel.collectAsState()
     var showDisconnectDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     val connected = profile.isGoogleConnected || profile.accessToken != null
@@ -208,21 +194,6 @@ fun ProfileSheet(
         }
         item(key = "profile_integrations", contentType = "group") {
             SettingsGroup(str(R.string.account_ui_integrations)) {
-                SettingsNavRow(
-                    androidx.compose.ui.graphics.vector.ImageVector.vectorResource(R.drawable.ic_discord),
-                    str(R.string.account_ui_discord_presence),
-                    str(if (discord.isLoggedIn && discord.enableRichPresence)
-                        R.string.account_ui_discord_sharing else R.string.connect_rich_presence_display_song_activ),
-                    destination = subPagePush
-                ) { isDiscordIntegrationOpen = true }
-                SettingsNavRow(
-                    Icons.Default.PlayArrow,
-                    str(R.string.youtube_account),
-                    if (youTubeSignedIn) youtubeLabel.ifBlank { str(R.string.signed_in) } +
-                        " · " + str(R.string.age_restricted_songs_unlocked)
-                    else str(R.string.sign_in_to_download_age_restricted_songs),
-                    destination = subPagePush
-                ) { isYouTubeAccountOpen = true }
                 SettingsNavRow(Icons.Default.SwapHoriz, str(R.string.import_playlists), str(R.string.from_youtube_music_or_spotify), destination = subPagePush) {
                     isImportPlaylistsOpen = true
                 }
@@ -268,10 +239,6 @@ fun ProfileSheet(
         when (page) {
             ProfileSubPage.IMPORT_PLAYLISTS -> com.auralis.music.ui.screens.ImportPlaylistsScreen(
                 onDismiss = { isImportPlaylistsOpen = false },
-                onNavigateToYouTubeAccount = {
-                    isImportPlaylistsOpen = false
-                    isYouTubeAccountOpen = true
-                },
                 onImportYouTubeLibraryPlaylists = onImportYouTubeLibraryPlaylists,
                 isImportingYouTube = isImportingYouTube,
                 youtubeImportMessage = youtubeImportMessage,
@@ -289,12 +256,6 @@ fun ProfileSheet(
                 isImportingExternal = isImportingExternal,
                 externalImportMessage = externalImportMessage,
                 onClearExternalImportMessage = onClearExternalImportMessage
-            )
-            ProfileSubPage.YOUTUBE -> com.auralis.music.ui.screens.YouTubeAccountScreen(
-                onDismiss = { isYouTubeAccountOpen = false }
-            )
-            ProfileSubPage.DISCORD -> com.auralis.music.ui.screens.DiscordIntegrationScreen(
-                onDismiss = { isDiscordIntegrationOpen = false }
             )
             ProfileSubPage.SETTINGS -> {
                 com.auralis.music.ui.screens.SettingsScreen(
@@ -315,7 +276,7 @@ fun ProfileSheet(
     }
 }
 
-private enum class ProfileSubPage { SETTINGS, DISCORD, YOUTUBE, IMPORT_PLAYLISTS }
+private enum class ProfileSubPage { SETTINGS, IMPORT_PLAYLISTS }
 
 @Composable
 private fun GoogleLogoIcon(modifier: Modifier = Modifier) {

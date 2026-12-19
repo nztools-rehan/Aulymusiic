@@ -168,9 +168,7 @@ android {
             // Both Kuromoji modules include this file; retain their contributor notices.
             merges += "META-INF/CONTRIBUTORS.md"
         }
-        // Compress native libraries in the APK (Android unpacks them at install). The Discord Social
-        // SDK is ~33 MB across the four ABIs and was stored uncompressed, making the APK ~45 MB;
-        // compressed it's ~25 MB. Costs a slightly slower install and ~9 MB more once installed.
+        // Compress native libraries in the APK (Android unpacks them at install).
         jniLibs {
             useLegacyPackaging = true
         }
@@ -211,10 +209,6 @@ dependencies {
     implementation(libs.androidx.media3.transformer)
     implementation("androidx.media:media:1.7.0")
     implementation("androidx.browser:browser:1.8.0")
-
-    // Discord's official Android Social SDK. Its Prefab package supplies the native
-    // rich-presence client used by DiscordSocialClient.
-    implementation(files("libs/discord_partner_sdk.jar", "libs/libwebrtc.jar"))
 
     // Room Database
     implementation(libs.androidx.room.runtime)
@@ -332,14 +326,4 @@ if (servicesJson.exists() && servicesJson.length() > 0) {
     }
 }
 
-val verifyReleaseFirebaseConfiguration by tasks.registering {
-    doLast {
-        check(servicesJson.isFile && servicesJson.length() > 0) {
-            "Release APK requires android/app/google-services.json from the Auralis Firebase project. " +
-                "Restore this local configuration before building a release; account sign-in and sync require it."
-        }
-    }
-}
-tasks.matching { it.name == "preReleaseBuild" }.configureEach {
-    dependsOn(verifyReleaseFirebaseConfiguration)
-}
+// Firebase configuration is optional; local-only builds do not require google-services.json.

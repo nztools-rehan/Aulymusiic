@@ -68,7 +68,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 @Composable
 fun ImportPlaylistsScreen(
     onDismiss: () -> Unit,
-    onNavigateToYouTubeAccount: () -> Unit,
     onImportYouTubeLibraryPlaylists: (List<YouTubeMusicLibrary.LibraryPlaylist>) -> Unit,
     isImportingYouTube: Boolean,
     youtubeImportMessage: String?,
@@ -88,122 +87,23 @@ fun ImportPlaylistsScreen(
     onImportMusicAccountPlaylists: (List<com.auralis.music.data.importer.ExternalPlaylist>) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    val youTubeSignedIn by YouTubeSession.signedIn.collectAsState()
-    val accountLabel by YouTubeSession.accountLabel.collectAsState()
-    val spotifySignedIn by SpotifySession.signedIn.collectAsState()
-    val spotifyAccountLabel by SpotifySession.accountLabel.collectAsState()
-    val accountPrefs = LocalContext.current.getSharedPreferences("music_account_connections", Context.MODE_PRIVATE)
-    var connectedMusicAccounts by remember {
-        mutableStateOf(com.auralis.music.data.importer.MusicAccountService.entries.filter {
-            accountPrefs.getBoolean(it.source, false)
-        }.toSet())
-    }
-    var musicAccount by remember { mutableStateOf<com.auralis.music.data.importer.MusicAccountService?>(null) }
-
-    var showPlaylistPickerPopup by remember { mutableStateOf(false) }
-    var playlists by remember { mutableStateOf<List<YouTubeMusicLibrary.LibraryPlaylist>?>(null) }
-    var isLoadingPlaylists by remember { mutableStateOf(false) }
-    var loadFailed by remember { mutableStateOf(false) }
-    var reloadKey by remember { mutableStateOf(0) }
-    val selectedPlaylists = remember { mutableStateListOf<String>() }
-    var showSpotifySignIn by remember { mutableStateOf(false) }
-    var spotifyPlaylists by remember { mutableStateOf<List<SpotifyLibrary.LibraryPlaylist>?>(null) }
-    var isLoadingSpotifyPlaylists by remember { mutableStateOf(false) }
-    var spotifyPlaylistLoadFailed by remember { mutableStateOf(false) }
-    var spotifyReloadKey by remember { mutableStateOf(0) }
-    var spotifyImportFromAccount by remember { mutableStateOf(false) }
-    var showSpotifyPicker by remember { mutableStateOf(false) }
-    val selectedSpotifyPlaylists = remember { mutableStateListOf<String>() }
-
-    LaunchedEffect(youTubeSignedIn, reloadKey) {
-        if (youTubeSignedIn) {
-            isLoadingPlaylists = true
-            loadFailed = false
-            val result = YouTubeMusicLibrary.fetchPlaylists()
-            playlists = result
-            loadFailed = result == null
-            isLoadingPlaylists = false
-        } else {
-            playlists = null
-            selectedPlaylists.clear()
-        }
-    }
-
-    LaunchedEffect(spotifySignedIn, spotifyReloadKey) {
-        if (spotifySignedIn) {
-            isLoadingSpotifyPlaylists = true
-            val result = SpotifyLibrary.fetchPlaylists()
-            spotifyPlaylists = result
-            spotifyPlaylistLoadFailed = result == null
-            isLoadingSpotifyPlaylists = false
-        } else {
-            spotifyPlaylists = null
-            spotifyPlaylistLoadFailed = false
-            selectedSpotifyPlaylists.clear()
-        }
-    }
-
-    val signInPush = com.auralis.music.ui.theme.rememberPushProgress(showSpotifySignIn || musicAccount != null)
-
-    Box(Modifier.fillMaxSize()) {
     AccountPageTheme {
         AccountPage(
             title = str(R.string.import_playlists),
             onBack = onDismiss,
-            modifier = modifier.auralisPushParent(signInPush)
+            modifier = modifier
         ) {
             Text(str(R.string.import_page_description), fontSize = 14.sp, lineHeight = 20.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp))
 
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                com.auralis.music.ui.library.PlaylistImportSyncToggle()
-                val linkedCount = listOf(youTubeSignedIn, spotifySignedIn).count { it } + connectedMusicAccounts.size
-                AccountSectionLabel(str(R.string.account_ui_connected_accounts),
-                    str(R.string.account_ui_linked_count, linkedCount))
-                YouTubeAccountCard(
-                    signedIn = youTubeSignedIn, accountLabel = accountLabel,
-                    isLoadingPlaylists = isLoadingPlaylists, playlists = playlists,
-                    isImporting = isImportingYouTube,
-                    importMessage = youtubeImportMessage,
-                    onOpenPicker = { onClearYouTubeImportMessage(); showPlaylistPickerPopup = true },
-                    onNavigateToAccount = onNavigateToYouTubeAccount,
-                    onDisconnect = { signOutOfYouTube() }
-                )
-                SpotifyAccountCard(
-                    signedIn = spotifySignedIn, accountLabel = spotifyAccountLabel,
-                    isLoadingPlaylists = isLoadingSpotifyPlaylists, playlists = spotifyPlaylists,
-                    isImporting = isImportingSpotify,
-                    importMessage = if (spotifyPlaylistLoadFailed) str(R.string.spotify_playlists_load_failed)
-                        else if (spotifyImportFromAccount) spotifyImportMessage else null,
-                    onOpenPicker = {
-                        onClearSpotifyImportMessage()
-                        spotifyImportFromAccount = true
-                        showSpotifyPicker = true
-                        spotifyReloadKey++ // Picks up playlists made in Spotify since the last look.
-                    },
-                    onSignIn = { showSpotifySignIn = true },
-                    onDisconnect = { SpotifySession.signOut() }
-                )
-                MusicAccountCards(
-                    connected = connectedMusicAccounts,
-                    busy = isImportingExternal,
-                    onOpen = { service -> onClearExternalImportMessage(); musicAccount = service },
-                    onDisconnect = { service ->
-                        com.auralis.music.data.importer.MusicAccountBrowser.disconnect(service)
-                        accountPrefs.edit().remove(service.source).apply()
-                        connectedMusicAccounts = connectedMusicAccounts - service
-                    }
-                )
-            }
-
             UniversalSmartLinkCard(
                 isImportingYouTube = isImportingYouTube,
-                youtubeImportMessage = if (!showPlaylistPickerPopup) youtubeImportMessage else null,
+                youtubeImportMessage = youtubeImportMessage,
                 onImportYouTube = onImportYouTubePlaylist,
                 onClearYouTubeMessage = onClearYouTubeImportMessage,
                 isImportingSpotify = isImportingSpotify,
-                spotifyImportMessage = if (!spotifyImportFromAccount) spotifyImportMessage else null,
-                onImportSpotify = { spotifyImportFromAccount = false; onImportSpotifyPlaylist(it) },
+                spotifyImportMessage = spotifyImportMessage,
+                onImportSpotify = onImportSpotifyPlaylist,
                 onClearSpotifyMessage = onClearSpotifyImportMessage,
                 isImportingExternal = isImportingExternal,
                 externalImportMessage = externalImportMessage,
@@ -218,56 +118,9 @@ fun ImportPlaylistsScreen(
             )
         }
 
-        if (showPlaylistPickerPopup) {
-            YouTubePlaylistPickerBottomSheet(
-                playlists = playlists, isLoading = isLoadingPlaylists, loadFailed = loadFailed,
-                onRetry = { reloadKey++ }, selected = selectedPlaylists,
-                isImporting = isImportingYouTube, importMessage = youtubeImportMessage,
-                onImport = onImportYouTubeLibraryPlaylists,
-                onDismiss = { showPlaylistPickerPopup = false },
-                importedPlaylistIds = importedPlaylistIds
-            )
-        }
 
-        if (showSpotifyPicker) {
-            SpotifyPlaylistPickerBottomSheet(
-                playlists = spotifyPlaylists, isLoading = isLoadingSpotifyPlaylists,
-                loadFailed = spotifyPlaylistLoadFailed, onRetry = { spotifyReloadKey++ },
-                selected = selectedSpotifyPlaylists, importedPlaylistIds = importedPlaylistIds,
-                isImporting = isImportingSpotify, importMessage = spotifyImportMessage,
-                onImport = onImportSpotifyLibraryPlaylists,
-                onSignInAgain = { showSpotifyPicker = false; showSpotifySignIn = true },
-                onDismiss = { showSpotifyPicker = false }
-            )
-        }
     }
 
-    com.auralis.music.ui.theme.AuralisPushedPage(page = if (showSpotifySignIn) Unit else null) {
-        SpotifySignInScreen(
-            onSignedIn = {
-                showSpotifySignIn = false
-                showSpotifyPicker = true
-                spotifyImportFromAccount = true
-                spotifyReloadKey++
-            },
-            onDismiss = { showSpotifySignIn = false }
-        )
-    }
-    com.auralis.music.ui.theme.AuralisPushedPage(page = musicAccount) { service ->
-        MusicAccountImportScreen(
-            service = service,
-            importedPlaylistIds = importedPlaylistIds,
-            isSaving = isImportingExternal,
-            saveMessage = externalImportMessage,
-            onConnected = {
-                accountPrefs.edit().putBoolean(service.source, true).apply()
-                connectedMusicAccounts = connectedMusicAccounts + service
-            },
-            onImport = onImportMusicAccountPlaylists,
-            onDismiss = { musicAccount = null }
-        )
-    }
-    }
 }
 
 @Composable

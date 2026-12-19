@@ -39,7 +39,6 @@ import com.auralis.music.data.network.LyricsClient
 import com.auralis.music.data.network.SearchSuggestionsClient
 import com.auralis.music.data.network.SpotifyPlaylistImporter
 import com.auralis.music.data.network.CompleteYouTubePlaylistImporter as YouTubePlaylistImporter
-import com.discord.socialsdk.DiscordSocialSdkInit
 import com.auralis.music.data.repository.*
 import com.auralis.music.data.service.AuralisAudioPlayer
 import com.auralis.music.domain.auth.GoogleAccountSyncManager
@@ -50,7 +49,6 @@ import com.auralis.music.ui.theme.AuralisTheme
 import com.auralis.music.ui.theme.ArtworkPaletteCache
 import com.auralis.music.ui.theme.dynamicBackground
 import com.auralis.music.ui.theme.dynamicOnBackground
-import com.auralis.music.ui.viewmodel.AuthViewModel
 import com.auralis.music.ui.viewmodel.HomeViewModel
 import com.auralis.music.ui.viewmodel.LibraryViewModel
 import com.auralis.music.ui.viewmodel.ListenTogetherViewModel
@@ -59,7 +57,6 @@ import com.auralis.music.ui.viewmodel.SearchViewModel
 
 @UnstableApi
 class MainActivity : ComponentActivity() {
-    private var accountSync: GoogleAccountSyncManager? = null
 
 
     private val launchTouchGate = com.auralis.music.ui.components.LaunchTouchGate()
@@ -115,7 +112,6 @@ class MainActivity : ComponentActivity() {
         launchHeaderRevealed = recreatingInProcess
         if (!recreatingInProcess) showFastLaunch(waitForSystemSplash = savedInstanceState == null)
         else launchTouchGate.splashRemoved()
-        DiscordSocialSdkInit.setEngineActivity(this)
         liveNavDestination.value = extractNavDestination(intent)
         requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         enableEdgeToEdge()
@@ -175,12 +171,8 @@ class MainActivity : ComponentActivity() {
         )
         // Defer cloud sync slightly past initial frame draw so DB/network doesn't contend with cold startup
         lifecycleScope.launch(Dispatchers.IO) {
-            com.auralis.music.data.sync.StatsCloudSync.init(applicationContext, statsRepository)
-            kotlinx.coroutines.delay(3000L)
-            accountSync = googleAccountSyncManager
-            googleAccountSyncManager.startContinuousCloudSync(this)
-            // Listening stats live on the account too, so a reinstall doesn't wipe them.
-            com.auralis.music.data.sync.StatsCloudSync.start(this)
+            // AulyMusic keeps library and listening data on this device only.
+            // Account and cloud synchronization are intentionally disabled.
         }
 
         // Background update check & notification on startup
@@ -385,7 +377,7 @@ class MainActivity : ComponentActivity() {
         com.auralis.music.data.connect.AuralisConnect.setForeground(true)
         android.util.Log.d("AuralisPlayback", "[MainActivity] onStart")
         // Back from the background: pick up what other devices changed meanwhile.
-        accountSync?.let { sync -> lifecycleScope.launch { sync.backupLibraryToCloud() } }
+        // Local-only library: no account backup.
     }
 
     /**

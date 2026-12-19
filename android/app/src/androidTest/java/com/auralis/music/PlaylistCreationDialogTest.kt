@@ -83,14 +83,13 @@ class PlaylistCreationDialogTest {
             val backdrop = rememberLayerBackdrop()
             val glass = remember(backdrop) { LiquidGlassContext(backdrop, true, mutableStateOf(0f)) }
             var name by remember { mutableStateOf("") }
-            var youtube by remember { mutableStateOf(false) }
             MaterialTheme(colorScheme = darkColorScheme(primary = Color.Green)) {
                 CompositionLocalProvider(LocalDynamicThemePrimary provides accent.value,
                     LocalLiquidGlass provides if (glassEnabled.value) glass else null) {
                     Box(Modifier.fillMaxSize().layerBackdrop(backdrop).background(Brush.linearGradient(
                         if (brightBackdrop.value) listOf(Color.White, Color(0xFFFFD54F), Color(0xFFFFF1D0))
                         else listOf(Color(0xFF38245F), Color(0xFF142F38), Color(0xFF75503D)))))
-                    PlaylistCreationDialogLayout(name, { name = it }, youtube, { youtube = it },
+                    PlaylistCreationDialogLayout(name, { name = it }, false, {},
                         busy = false, saved = false, trackCount = 0, error = null, onDismiss = {}, onCreate = { created++ })
                 }
             }
@@ -98,10 +97,10 @@ class PlaylistCreationDialogTest {
         val createButton = compose.onNode(hasText("Create playlist") and hasClickAction())
         createButton.assertIsNotEnabled()
         compose.onNodeWithText("Spotify").assertDoesNotExist()
-        compose.onNodeWithText("YouTube Music").performClick().assertIsSelected()
+        compose.onNodeWithText("YouTube Music").assertDoesNotExist()
+        compose.onNodeWithText("This device").assertExists()
         compose.onNodeWithText("Playlist name").performTextInput("Late night rotation")
         compose.onNodeWithText("Playlist name").performImeAction()
-        compose.onNodeWithText("Auralis only").performClick().assertIsSelected()
         createButton.assertIsEnabled()
         fun capture(label: String, expectedAccent: Color) {
             compose.waitForIdle()
