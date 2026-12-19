@@ -45,9 +45,9 @@ jobs:
 
           res = Path("android/app/src/main/res")
           logo_path = Path("logo-dalam-aulymusic.png")
-          icon_path = Path("icon-apl.png")
+          icon_path = Path("logo/icon-apl.png")
           if not logo_path.is_file() or not icon_path.is_file():
-              raise SystemExit("Brand assets missing: expected logo-dalam-aulymusic.png and icon-apl.png")
+              raise SystemExit("Brand assets missing: expected logo-dalam-aulymusic.png and logo/icon-apl.png")
 
           logo = Image.open(logo_path).convert("RGBA")
           (res / "drawable").mkdir(parents=True, exist_ok=True)
