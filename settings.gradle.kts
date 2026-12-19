@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Auralis"
+rootProject.name = "AulyMusic"
 // The Gradle build lives at the repo root so the Android, Windows (and later Mac) apps and the
 // shared code can sit side by side. Modules keep their old paths for now.
 val hasAndroidSdk = run {
