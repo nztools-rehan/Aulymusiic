@@ -49,7 +49,6 @@ import com.auralis.music.ui.theme.AuralisTheme
 import com.auralis.music.ui.theme.ArtworkPaletteCache
 import com.auralis.music.ui.theme.dynamicBackground
 import com.auralis.music.ui.theme.dynamicOnBackground
-import com.auralis.music.ui.viewmodel.AuthViewModel
 import com.auralis.music.ui.viewmodel.HomeViewModel
 import com.auralis.music.ui.viewmodel.LibraryViewModel
 import com.auralis.music.ui.viewmodel.ListenTogetherViewModel
@@ -58,7 +57,6 @@ import com.auralis.music.ui.viewmodel.SearchViewModel
 
 @UnstableApi
 class MainActivity : ComponentActivity() {
-    private var accountSync: GoogleAccountSyncManager? = null
 
 
     private val launchTouchGate = com.auralis.music.ui.components.LaunchTouchGate()
