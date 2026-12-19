@@ -239,6 +239,7 @@ fun ProfileSheet(
         when (page) {
             ProfileSubPage.IMPORT_PLAYLISTS -> com.auralis.music.ui.screens.ImportPlaylistsScreen(
                 onDismiss = { isImportPlaylistsOpen = false },
+                onNavigateToYouTubeAccount = { android.widget.Toast.makeText(context, "Login akun tidak tersedia. Impor playlist melalui tautan.", android.widget.Toast.LENGTH_SHORT).show() },
                 onImportYouTubeLibraryPlaylists = onImportYouTubeLibraryPlaylists,
                 isImportingYouTube = isImportingYouTube,
                 youtubeImportMessage = youtubeImportMessage,
