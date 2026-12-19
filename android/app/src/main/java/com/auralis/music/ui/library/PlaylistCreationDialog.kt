@@ -37,19 +37,18 @@ fun PlaylistImportSyncToggle() {
 }
 
 @Composable
-fun PlaylistCreationDialog(library: LibraryRepository, engine: PlaylistSyncEngine, request: PlaylistCreationRequest,
+fun PlaylistCreationDialog(library: LibraryRepository, request: PlaylistCreationRequest,
     onCreated: (Playlist) -> Unit, onDismiss: () -> Unit) {
     var name by remember { mutableStateOf("") }
-    var service by remember { mutableStateOf<SyncService?>(null) }
     var localId by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     PlaylistCreationDialogLayout(name = name, onNameChange = { name = it },
-        youtubeSync = service == SyncService.YOUTUBE,
-        onYoutubeSyncChange = { service = if (it) SyncService.YOUTUBE else null },
-        spotifySync = service == SyncService.SPOTIFY,
-        onSpotifySyncChange = { service = if (it) SyncService.SPOTIFY else null },
+        youtubeSync = false,
+        onYoutubeSyncChange = {},
+        spotifySync = false,
+        onSpotifySyncChange = {},
         busy = busy, saved = localId != null, trackCount = request.tracks.size, error = error,
         onDismiss = onDismiss, onCreate = {
             busy = true; error = null
@@ -58,7 +57,6 @@ fun PlaylistCreationDialog(library: LibraryRepository, engine: PlaylistSyncEngin
                     val id = localId ?: withContext(Dispatchers.IO) { library.createPlaylist(name.trim()).id }.also { localId = it }
                     val created = withContext(Dispatchers.IO) {
                         request.tracks.forEach { library.addTrackToPlaylist(id, it) }
-                        service?.let { engine.connectCreated(id, it) }
                         library.getPlaylist(id).first() ?: error("The playlist no longer exists.")
                     }
                     request.onCreated?.invoke(created); onCreated(created)
