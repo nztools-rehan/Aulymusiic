@@ -144,7 +144,6 @@ fun ProfileSheet(
     }
     val subPagePush = rememberPushProgress(subPage != null)
 
-    val youtubeLabel by com.auralis.music.data.network.YouTubeSession.accountLabel.collectAsState()
     var showDisconnectDialog by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     val connected = profile.isGoogleConnected || profile.accessToken != null
