@@ -32,7 +32,7 @@ import com.auralis.music.R
 import com.auralis.music.ui.i18n.str
 
 // The splash vector's visible mark occupies about 60% of its padded viewport.
-private const val LaunchMarkFraction = .60f
+private const val LaunchMarkFraction = 1f
 
 internal val LocalLaunchHeaderTarget = staticCompositionLocalOf<((Rect, Int) -> Unit)?> { null }
 internal val LocalLaunchHeaderPresented = staticCompositionLocalOf<(() -> Unit)?> { null }
@@ -52,9 +52,8 @@ internal fun LaunchHeaderLogo(tint: Color, modifier: Modifier, acceptsHandoff: B
     // Measure the header slot, while drawing the exact same padded vector used by the glide.
     Box(if (acceptsHandoff) modifier.launchHeaderTarget(tint) else modifier) {
         Image(
-            painter = painterResource(R.drawable.launch_mark_complete),
+            painter = painterResource(R.drawable.ic_auralis_logo),
             contentDescription = str(R.string.auralis_logo),
-            colorFilter = ColorFilter.tint(tint),
             modifier = Modifier.matchParentSize().graphicsLayer {
                 scaleX = 1f / LaunchMarkFraction
                 scaleY = scaleX
@@ -115,7 +114,7 @@ internal class LaunchLogoView(
             started = true
             scale = animationScale().let { if (it.isFinite()) it.coerceAtLeast(0f) else 1f }
             if (scale == 0f) {
-                icon.setImageResource(R.drawable.launch_mark_complete)
+                icon.setImageResource(R.drawable.ic_auralis_logo)
                 // Reduced motion still presents the complete identity, rather than just three dots.
                 postDelayed(finishDrawing, 160L)
             } else {
@@ -213,10 +212,9 @@ internal class LaunchLogoView(
                 val bounds = headerBounds ?: target
                 icon.translationX = (bounds.center.x - centerX) * fraction
                 icon.translationY = (bounds.center.y - centerY) * fraction
-                val endScale = bounds.width / (icon.width * LaunchMarkFraction)
+                val endScale = bounds.width / icon.width
                 icon.scaleX = 1f + (endScale - 1f) * fraction
                 icon.scaleY = icon.scaleX
-                icon.setColorFilter(tintEvaluator.evaluate(fraction, startTint, headerTint) as Int)
                 background.alpha = ((1f - fraction) * 255).toInt()
             }
             start()
