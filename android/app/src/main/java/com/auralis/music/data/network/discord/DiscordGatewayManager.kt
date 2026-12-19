@@ -313,6 +313,8 @@ class DiscordGatewayManager private constructor(private val context: Context) {
     }
 
     private fun initializeSdk(): Boolean {
+        // Discord is optional. The app must keep working when its native bridge is not packaged.
+        if (!DiscordSocialClient.nativeAvailable) return false
         // The native Discord WebSocket can abort the process during Android test runs.
         if (BuildConfig.DEBUG) return false
         if (sdkInitialized) return true
