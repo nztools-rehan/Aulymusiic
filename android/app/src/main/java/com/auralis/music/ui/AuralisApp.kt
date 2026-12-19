@@ -558,35 +558,12 @@ fun AuralisApp(
     }
 
     val context = androidx.compose.ui.platform.LocalContext.current
-    var syncPlaylistId by remember { mutableStateOf<String?>(null) }
-    val playlistSync = remember(viewModelProvider.libraryRepository) {
-        com.auralis.music.data.playlistsync.AndroidPlaylistSync.create(context, viewModelProvider.libraryRepository)
-    }
-    LaunchedEffect(playlistSync) { playlistSync.start(coroutineScope) }
-    LaunchedEffect(playlistSync) {
-        // Shown under "Added to playlist": the song is saved here, but the service doesn't have it.
-        playlistSync.auralisOnlyAdded.collect { notice ->
-            val service = notice.service.label
-            com.auralis.music.ui.components.AppPillManager.showNote(
-                if (notice.songs.size == 1) "\u201C${notice.songs.single()}\u201D is saved in Auralis only \u2014 it isn't on $service"
-                else "${notice.songs.size} songs are saved in Auralis only \u2014 they aren't on $service"
-            )
-        }
-    }
     var playlistCreationRequest by remember { mutableStateOf<com.auralis.music.ui.library.PlaylistCreationRequest?>(null) }
-    val importSyncChoice = remember { com.auralis.music.ui.library.ImportSyncChoice() }
     SideEffect {
-        importSyncChoice.changed = { libraryViewModelState?.syncOnImport = it }
+        // Imported playlists are stored in Room on this device; no external playlist sync.
         libraryViewModelState?.let { vm ->
-            vm.syncOnImport = importSyncChoice.enabled
-            vm.onPlaylistImported = { id ->
-                try { playlistSync.enable(id) }
-                catch (e: kotlinx.coroutines.CancellationException) { throw e }
-                catch (e: com.auralis.music.data.playlistsync.PlaylistNotInAccountException) {
-                    com.auralis.music.ui.components.AppPillManager.showPill("Imported. ${e.message}", durationMs = 5500L)
-                }
-                catch (e: Exception) { com.auralis.music.ui.components.AppPillManager.showPill("Imported. Sync could not start: ${e.message}") }
-            }
+            vm.syncOnImport = false
+            vm.onPlaylistImported = { }
         }
     }
 
@@ -1061,27 +1038,17 @@ fun AuralisApp(
         },
         LocalBottomChrome provides mainBottomChrome,
           com.auralis.music.ui.library.LocalPlaylistCreation provides { playlistCreationRequest = it },
-          com.auralis.music.ui.library.LocalImportSyncChoice provides importSyncChoice,
-        com.auralis.music.ui.library.LocalPlaylistSync provides { playlist -> syncPlaylistId = playlist.id },
-        com.auralis.music.ui.library.LocalPlaylistSyncCreate provides { title -> coroutineScope.launch {
-            val created = viewModelProvider.libraryRepository.createPlaylist(title)
-            syncPlaylistId = created.id
-        } },
-        com.auralis.music.ui.components.LocalSongPresentationActions provides songPresentationActions,
+         com.auralis.music.ui.components.LocalSongPresentationActions provides songPresentationActions,
         com.auralis.music.ui.glass.LocalLiquidGlass provides glassContext,
         com.auralis.music.ui.glass.LocalMiniPlayerGlass provides miniGlassContext,
         com.auralis.music.ui.player.LocalFrostedMiniPlayer provides
             (miniPlayerSurface == com.auralis.music.ui.player.MiniPlayerBackgrounds.Surface.FROSTED),
         com.auralis.music.ui.glass.LocalDockCollapse provides dockCollapse
     ) {
-        val syncPlaylists by viewModelProvider.libraryRepository.getPlaylists().collectAsState(emptyList())
           playlistCreationRequest?.let { request ->
-              com.auralis.music.ui.library.PlaylistCreationDialog(viewModelProvider.libraryRepository, playlistSync, request,
+              com.auralis.music.ui.library.PlaylistCreationDialog(viewModelProvider.libraryRepository, request,
                   onCreated = { playlistCreationRequest = null }, onDismiss = { playlistCreationRequest = null })
           }
-        syncPlaylists.firstOrNull { it.id == syncPlaylistId }?.let { playlist ->
-            com.auralis.music.ui.library.PlaylistSyncDialog(playlist, playlistSync) { syncPlaylistId = null }
-        }
         val playerSharedScope = this
         val hazeState = remember { dev.chrisbanes.haze.HazeState() }
         // Whatever's directly under an overlay pill: the content pages normally, or the open
