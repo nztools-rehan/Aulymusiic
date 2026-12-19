@@ -11,9 +11,12 @@ object DiscordSocialClient {
 
     data class UserProfile(val username: String, val avatarUrl: String)
 
-    init {
+    /** Optional Discord bridge: absence must never crash the music player. */
+    val nativeAvailable: Boolean = runCatching {
         System.loadLibrary("auralis_discord_bridge")
-    }
+    }.onFailure {
+        Log.w("AuralisDiscord", "Discord native bridge unavailable; Rich Presence disabled.", it)
+    }.isSuccess
 
     private val mainHandler = Handler(Looper.getMainLooper())
     @Volatile private var authorizationListener: ((Boolean, String, String) -> Unit)? = null
