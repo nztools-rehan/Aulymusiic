@@ -28,10 +28,6 @@
             <action android:name="android.support.customtabs.action.CustomTabsService" />
         </intent>
         <intent>
-            <action android:name="com.discord.socialsdk.rpc.IDiscordRpcService" />
-        </intent>
-        <package android:name="com.discord" />
-        <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
         <intent>
