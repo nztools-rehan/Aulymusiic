@@ -281,7 +281,7 @@ fun AuralisApp(
     } catch (_: Exception) { false }
     val isGoogleUserConnected = googleAccountSyncManager?.userProfile?.value?.isGoogleConnected == true &&
             googleAccountSyncManager.userProfile.value.uid.isNotBlank()
-    val isInitialLoggedIn = isFirebaseUserActive || isGoogleUserConnected
+    val isInitialLoggedIn = true // AulyMusic is guest-only and has no sign-in gate.
 
     var authViewModelState by remember {
         mutableStateOf<AuthViewModel?>(
@@ -633,7 +633,7 @@ fun AuralisApp(
 
     val isUserLoggedIn = isFirebaseUserActive || (authUiState.profile.isGoogleConnected && authUiState.profile.uid.isNotBlank())
     val onboarding by com.auralis.music.data.datastore.OnboardingStore.state.collectAsState()
-    val isAppUnlocked = isUserLoggedIn
+    val isAppUnlocked = true // Open directly without account login.
     val onboardingUid = if (isUserLoggedIn) authUiState.profile.uid.ifBlank {
         try { com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid.orEmpty() } catch (_: Exception) { "" }
     } else ""
