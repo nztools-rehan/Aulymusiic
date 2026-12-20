@@ -20,14 +20,13 @@ import com.auralis.music.ui.theme.LocalReducedMotion
 import kotlin.math.cos
 import kotlin.math.sin
 
-private val Base = Color(0xFF0B0806)
-private val Brown = Color(0xFF5A3A22)
-private val Umber = Color(0xFF6B4527)
-private val Gold = Color(0xFF8C6A35)
+private val Base = Color(0xFF06131D)
+private val Brown = Color(0xFF075B68)
+private val Umber = Color(0xFF123C68)
+private val Gold = Color(0xFF16A6A0)
 
 /**
- * The tour's and artist picker's backdrop, in the sign-in screen's colours: near-black with soft
- * brown and muted-gold glows drifting slowly. It is a few gradients on its own layer, redrawn
+ * AulyMusic onboarding atmosphere: deep ocean navy with moving teal and blue light fields. It is a few gradients on its own layer, redrawn
  * about 30 times a second, so it never redraws the pages or competes with the live previews.
  */
 @Composable
@@ -55,9 +54,9 @@ private fun DrawScope.drawGlows(t: Float) {
     val w = size.width
     val h = size.height
     drawRect(Base)
-    glow(Offset(w * (.22f + .10f * sin(t * .11f)), h * (.14f + .05f * cos(t * .09f))), w * 1.05f, Brown, .62f)
-    glow(Offset(w * (.86f + .08f * cos(t * .08f)), h * (.48f + .07f * sin(t * .10f))), w * .95f, Umber, .38f)
-    glow(Offset(w * (.30f + .12f * cos(t * .07f + 1.3f)), h * (.86f + .04f * sin(t * .12f))), w * .9f, Gold, .26f)
+    glow(Offset(w * (.22f + .10f * sin(t * .11f)), h * (.14f + .05f * cos(t * .09f))), w * 1.05f, Brown, .66f)
+    glow(Offset(w * (.86f + .08f * cos(t * .08f)), h * (.48f + .07f * sin(t * .10f))), w * .95f, Umber, .48f)
+    glow(Offset(w * (.30f + .12f * cos(t * .07f + 1.3f)), h * (.86f + .04f * sin(t * .12f))), w * .9f, Gold, .34f)
     // Darker toward the bottom, where the buttons sit.
     drawRect(Brush.verticalGradient(0f to Color.Transparent, .55f to Base.copy(alpha = .25f), 1f to Base.copy(alpha = .7f)))
 }
