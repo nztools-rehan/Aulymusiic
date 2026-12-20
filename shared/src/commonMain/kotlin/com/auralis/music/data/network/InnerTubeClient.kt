@@ -2117,7 +2117,7 @@ open class InnerTubeClient(
         return JSONObject().apply {
             put("client", JSONObject().apply {
                 put("clientName", "WEB_REMIX")
-                put("clientVersion", "1.20241201.01.00")
+                put("clientVersion", NetworkClientProvider.webRemixClientVersion)
                 put("hl", hl)
                 put("gl", ContentLocale.gl())
             })
