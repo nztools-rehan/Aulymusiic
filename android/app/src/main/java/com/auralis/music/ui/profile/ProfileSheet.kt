@@ -55,6 +55,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -149,7 +151,7 @@ fun ProfileSheet(
     val connected = profile.isGoogleConnected || profile.accessToken != null
 
     SettingsPage(
-        title = str(R.string.profile_account),
+        title = "Your AulyMusic",
         onBack = onDismiss,
         modifier = modifier.auralisPushParent(subPagePush),
         actions = { backdrop ->
@@ -161,11 +163,14 @@ fun ProfileSheet(
         item(key = "profile_identity", contentType = "identity") {
             SettingsGroup(null) {
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)
+                        .clip(RoundedCornerShape(26.dp))
+                        .background(Brush.linearGradient(listOf(Color(0xFF102A43), Color(0xFF087E8B), Color(0xFF16A6A0))))
+                        .padding(horizontal = 18.dp, vertical = 20.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
-                        Modifier.size(68.dp).frostInset(CircleShape, MaterialTheme.colorScheme.onBackground.copy(alpha = .09f)),
+                        Modifier.size(68.dp).clip(CircleShape).background(Color.White.copy(alpha = .18f)).border(1.dp, Color.White.copy(alpha = .35f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         if (profile.avatarUrl != null) {
@@ -173,28 +178,28 @@ fun ProfileSheet(
                                 cornerRadius = 34.dp, contentDescription = profile.displayName)
                         } else {
                             Text(profile.displayName.firstOrNull()?.uppercase() ?: "A",
-                                fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                                fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White)
                         }
                     }
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
                         Text(profile.displayName.ifBlank { str(R.string.account_ui_listener) },
-                            fontSize = 19.sp, fontWeight = FontWeight.Bold,
+                            fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color.White,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (profile.email.isNotBlank()) Text(profile.email,
-                            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp, color = Color.White.copy(alpha = .78f),
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Spacer(Modifier.height(4.dp))
                         Text(str(if (connected && playerSettings.cloudSyncEnabled)
                             R.string.account_ui_cloud_active else R.string.account_ui_local_library),
-                            fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.dynamicPrimary)
+                            fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFFB8FFF2))
                     }
                 }
             }
         }
         item(key = "profile_integrations", contentType = "group") {
-            SettingsGroup(str(R.string.account_ui_integrations)) {
-                SettingsNavRow(Icons.Default.SwapHoriz, str(R.string.import_playlists), str(R.string.from_youtube_music_or_spotify), destination = subPagePush) {
+            SettingsGroup("MAKE AULYMUSIC YOURS") {
+                SettingsNavRow(Icons.Default.SwapHoriz, "Bring your music", "Import playlists from YouTube Music or Spotify", destination = subPagePush) {
                     isImportPlaylistsOpen = true
                 }
             }
