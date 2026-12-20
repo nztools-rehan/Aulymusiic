@@ -84,9 +84,9 @@ fun AppTour(
     val isLastPage by remember { derivedStateOf { pager.settledPage == pager.pageCount - 1 } }
     androidx.activity.compose.BackHandler(enabled = hasPreviousPage) { moveTo(pager.settledPage - 1) }
     val ink = Color(0xFFF0F2F7)
-    val accent = Color(0xFFE5CB9E)
-    val titles = listOf("Your music. Your Auralis.", "Make it yours.", "Light or dark?", "A little more glass.", "Hear every detail.", "Feel every word.", "Discover features.", "You’re in control.", "Join our community.", "Where is your sound?")
-    val hints = listOf("A little tour before your first play.", "Try the player, lyrics and queue controls. Silent demo.", "Pick how Auralis looks. The preview follows your choice.", "Compare Solid, Glass and Frost, on light or dark. Scroll behind the dock and mini player, and press the glass controls. Your choice is saved.", "Choose how much data your music uses.", "Try every lyrics style, exactly as it plays in Auralis.", "Everything Auralis has to offer for your music journey.", "Allow what works for you. Everything here is optional, and you can change it later.", "Auralis is open source and grows with its community. Your help makes a difference.", "Choose your music region and language. Next, pick your artists.")
+    val accent = Color(0xFF39D6C5)
+    val titles = listOf("Welcome to AulyMusic.", "Your player, your vibe.", "Choose your atmosphere.", "Make the interface yours.", "Sound without compromise.", "Lyrics that move with you.", "More than just listening.", "Your music, your rules.", "Built for music lovers.", "Tune your listening region.")
+    val hints = listOf("Let’s set up your listening space in a few quick steps.", "Preview playback, the queue and your controls. Nothing will play yet.", "Pick a look that feels right for your music.", "Explore the visual styles and save the one you like.", "Set the streaming quality that fits your connection.", "Choose how lyrics appear while your song plays.", "Explore the tools that make AulyMusic more personal.", "Choose optional permissions. You can change these later.", "AulyMusic is made for people who love discovering and collecting music.", "Set your music region and language before choosing your favourite artists.")
     TourBackdrop {
         // Capture the same usable window as the full player, before tour chrome takes space.
         // Insets are consumed here once, so the embedded players cannot subtract them again.
@@ -94,7 +94,7 @@ fun AppTour(
         val playerViewport = IntSize(constraints.maxWidth, constraints.maxHeight)
         Column(Modifier.fillMaxSize().graphicsLayer { alpha = intro.alpha }) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("AURALIS", color = ink, letterSpacing = 4.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text("AULYMUSIC", color = accent, letterSpacing = 3.sp, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
                 TourTouchButton("Skip tour", false, accent, ink, Modifier.width(90.dp).height(38.dp), onFinish)
             }
             // Retain all ten pages: even permission checks and locale controls can
