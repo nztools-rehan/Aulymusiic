@@ -114,7 +114,7 @@ fun ProfileSettingsView(
         )
 
         // ── 7. AURALIS SECTION ──
-        SettingsSectionHeader(title = str(R.string.auralis), icon = Icons.Default.Stars)
+        SettingsSectionHeader(title = "AULYMUSIC", icon = Icons.Default.Stars)
 
         AuralisHubView(
             onNavigateToAccount = onNavigateToAccount
