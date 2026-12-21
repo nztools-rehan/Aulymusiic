@@ -183,7 +183,7 @@ fun ProfileSheet(
                     }
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(profile.displayName.ifBlank { str(R.string.account_ui_listener) },
+                        Text(profile.displayName.ifBlank { "AulyMusic Listener" },
                             fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color.White,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (profile.email.isNotBlank()) Text(profile.email,
@@ -214,12 +214,6 @@ fun ProfileSheet(
                     showDeleteDialog = true
                 }
             }
-        }
-        item(key = "profile_version", contentType = "footer") {
-            Text(str(R.string.account_ui_version, com.auralis.music.BuildConfig.VERSION_NAME),
-                fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                modifier = Modifier.fillMaxWidth())
         }
     }
     if (showDisconnectDialog) {
