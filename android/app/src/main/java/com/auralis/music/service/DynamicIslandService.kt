@@ -33,6 +33,7 @@ import kotlin.math.abs
  * The overlay deliberately snaps only to top corners or the left/right edges, never the lower
  * half or centre of the display.
  */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class DynamicIslandService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var windowManager: WindowManager
