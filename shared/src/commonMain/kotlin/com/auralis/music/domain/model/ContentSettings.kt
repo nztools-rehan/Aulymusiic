@@ -44,9 +44,9 @@ enum class RomanizationScript(val displayName: String) {
 
 data class ContentSettings(
     /** BCP-47 language for YouTube metadata (`hl`), or [SYSTEM]. */
-    val contentLanguage: String = SYSTEM,
+    val contentLanguage: String = "id",
     /** ISO 3166 country for YouTube charts and availability (`gl`), or [SYSTEM]. */
-    val contentCountry: String = SYSTEM,
+    val contentCountry: String = "ID",
     val addToPlaylistPosition: AddToPlaylistPosition = AddToPlaylistPosition.END,
     val showArtistDescription: Boolean = true,
     val showArtistSubscriberCount: Boolean = true,
