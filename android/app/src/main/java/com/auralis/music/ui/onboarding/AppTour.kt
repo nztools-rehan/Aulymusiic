@@ -84,9 +84,9 @@ fun AppTour(
     val isLastPage by remember { derivedStateOf { pager.settledPage == pager.pageCount - 1 } }
     androidx.activity.compose.BackHandler(enabled = hasPreviousPage) { moveTo(pager.settledPage - 1) }
     val ink = Color(0xFFF0F2F7)
-    val accent = Color(0xFF39D6C5)
-    val titles = listOf("Welcome to your music space.", "Every beat, your way.", "Set the mood for listening.", "Shape the look and feel.", "Find your sound quality.", "Follow every lyric.", "Share the moment with friends.", "Make playback work for you.", "A little more than a music player.", "Choose your music region.")
-    val hints = listOf("Let’s set up your listening space in a few quick steps.", "Preview playback, the queue and your controls. Nothing will play yet.", "Pick a look that feels right for your music.", "Explore the visual styles and save the one you like.", "Set the streaming quality that fits your connection.", "Choose how lyrics appear while your song plays.", "Explore the tools that make AulyMusic more personal.", "Choose optional permissions. You can change these later.", "AulyMusic is made for people who love discovering and collecting music.", "Set your music region and language before choosing your favourite artists.")
+    val accent = Color(0xFF8B7CFF)
+    val titles = listOf("Your soundtrack starts here.", "Playback, without the clutter.", "Make every session yours.", "A new look for your library.", "Sound that fits your day.", "Lyrics in your rhythm.", "Listen together, your way.", "Your controls, your rules.", "Made for everyday listening.", "Set your music discovery region.")
+    val hints = listOf("A focused music space built around what you want to hear.", "A quick look at the player, queue and listening controls.", "Choose the playback experience that feels natural to you.", "Explore the AulyMusic interface and its personal touches.", "Balance audio quality with your data connection.", "Keep the words close while the music plays.", "Bring friends into the same listening session.", "Choose only the permissions and behaviours you need.", "Collect favourites, revisit discoveries and build your own flow.", "Your region and language help shape recommendations.")
     TourBackdrop {
         // Capture the same usable window as the full player, before tour chrome takes space.
         // Insets are consumed here once, so the embedded players cannot subtract them again.
@@ -94,7 +94,7 @@ fun AppTour(
         val playerViewport = IntSize(constraints.maxWidth, constraints.maxHeight)
         Column(Modifier.fillMaxSize().graphicsLayer { alpha = intro.alpha }) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("AULYMUSIC", color = accent, letterSpacing = 3.sp, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+                Column(Modifier.weight(1f)) { Text("AULY", color = Color.White, letterSpacing = 5.sp, fontSize = 17.sp, fontWeight = FontWeight.Black); Text("YOUR MUSIC. YOUR SPACE.", color = accent, letterSpacing = 1.4.sp, fontSize = 9.sp, fontWeight = FontWeight.Bold) }
                 TourTouchButton("Skip tour", false, accent, ink, Modifier.width(90.dp).height(38.dp), onFinish)
             }
             // Retain all ten pages: even permission checks and locale controls can
@@ -135,8 +135,9 @@ fun AppTour(
                 CompositionLocalProvider(com.auralis.music.ui.theme.LocalPreviewMotionActive provides active) {
                 Column(Modifier.fillMaxSize().graphicsLayer().then(pageCache.modifier(isScrolling = { pager.isScrollInProgress }, isNearby = { abs((pager.currentPage - page) + pager.currentPageOffsetFraction) < 1.001f })).padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(12.dp))
-                    Text(titles[page], fontSize = 29.sp, lineHeight = 33.sp, fontWeight = FontWeight.Bold, color = ink, textAlign = TextAlign.Center)
-                    Text(hints[page], color = ink.copy(alpha = .6f), fontSize = 13.sp, textAlign = TextAlign.Center, lineHeight = 18.sp, modifier = Modifier.padding(top = 8.dp, bottom = 14.dp))
+                    Text("LISTENING SETUP  /  ${page + 1} OF 10", fontSize = 10.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold, color = accent, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
+                    Text(titles[page], fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, color = ink, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
+                    Text(hints[page], color = ink.copy(alpha = .66f), fontSize = 14.sp, textAlign = TextAlign.Start, lineHeight = 20.sp, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 14.dp))
                     Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                         when (page) {
                             0 -> TourIntroLogo(intro, Modifier.size(208.dp))
@@ -169,15 +170,10 @@ fun AppTour(
                             } }
                         }
                         2 -> {
-                            val themeKeys = listOf("Follow system", "Light Mode", "Dark Mode", "Pure AMOLED Black")
-                            val selectedTheme = when (appearance.appTheme) {
-                                "Light", "Light Mode" -> "Light Mode"
-                                "Dark", "Dark Mode", "Midnight Velvet Dark" -> "Dark Mode"
-                                "AMOLED", "Pure AMOLED Black" -> "Pure AMOLED Black"
-                                else -> "Follow system"
-                            }
+                            val themeKeys = listOf("Dark Mode", "Pure AMOLED Black")
+                            val selectedTheme = if (appearance.appTheme.equals("Pure AMOLED Black", true) || appearance.appTheme.equals("AMOLED", true)) "Pure AMOLED Black" else "Dark Mode"
                             TourChoices(themeKeys, selectedTheme, accent, ink, columns = 2,
-                                label = { when (it) { "Follow system" -> "System"; "Light Mode" -> "Light"; "Dark Mode" -> "Dark"; else -> "Pure black" } }) { value ->
+                                label = { if (it == "Dark Mode") "Midnight" else "AMOLED" }) { value ->
                                 scope.launch { appearanceStore.updateSettings(appearance.copy(appTheme = value)) }
                             }
                         }
@@ -215,20 +211,21 @@ fun AppTour(
             }
             }
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                // Fractional scroll must stay in the layer phase. Reading it here in composition
-                // used to recompose the entire tour and resize its footer on every animation frame.
-                Row(Modifier.weight(1f).padding(end = 14.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     repeat(pager.pageCount) { index ->
-                        Box(Modifier.weight(1f).height(5.dp).graphicsLayer {
+                        Box(Modifier.weight(1f).height(3.dp).graphicsLayer {
                             val proximity = (1f - abs((pager.currentPage - index) + pager.currentPageOffsetFraction)).coerceIn(0f, 1f)
-                            scaleX = .3f + .7f * proximity
-                            alpha = .2f + .6f * proximity
-                        }.clip(RoundedCornerShape(3.dp)).background(ink))
+                            alpha = .18f + .82f * proximity
+                            scaleY = if (proximity > .5f) 1.8f else 1f
+                        }.clip(RoundedCornerShape(4.dp)).background(if (index <= pager.settledPage) accent else ink.copy(alpha = .22f)))
                     }
                 }
-                TourTouchButton(if (isLastPage) "Get started" else "Next", true, accent, ink, Modifier.width(108.dp).height(46.dp)) {
-                    if (isLastPage) onFinish() else moveTo(pager.settledPage + 1)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (hasPreviousPage) TourTouchButton("Back", false, accent, ink, Modifier.weight(1f).height(48.dp)) { moveTo(pager.settledPage - 1) }
+                    TourTouchButton(if (isLastPage) "Start listening  →" else "Continue  →", true, accent, ink, Modifier.weight(if (hasPreviousPage) 1.5f else 1f).height(50.dp)) {
+                        if (isLastPage) onFinish() else moveTo(pager.settledPage + 1)
+                    }
                 }
             }
         }

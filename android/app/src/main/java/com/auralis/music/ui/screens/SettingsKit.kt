@@ -92,10 +92,10 @@ internal class SettingsSection(val icon: ImageVector?, val hint: String?)
 
 internal val LocalSettingsSection = compositionLocalOf { SettingsSection(null, null) }
 
-private val BadgeShape = RoundedCornerShape(11.dp)
-private val LargeBadgeShape = RoundedCornerShape(18.dp)
-private val CardShape = RoundedCornerShape(26.dp)
-private val HeaderHeight = 72.dp
+private val BadgeShape = RoundedCornerShape(9.dp)
+private val LargeBadgeShape = RoundedCornerShape(14.dp)
+private val CardShape = RoundedCornerShape(17.dp)
+private val HeaderHeight = 64.dp
 
 private fun LazyListState.settingsHeaderCollapseProgress(): Float {
     if (firstVisibleItemIndex > 0) return 1f
@@ -161,7 +161,7 @@ internal fun SettingsPage(
                     .then(if (glassStyle != null || showHeaderBlur) Modifier.layerBackdrop(listBackdrop) else Modifier)
                     .rubberBandOverscroll(listState),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = statusBar + HeaderHeight, bottom = bottom),
-                verticalArrangement = Arrangement.spacedBy(22.dp)
+                verticalArrangement = Arrangement.spacedBy(15.dp)
             ) {
                 item(key = "settings_page_header", contentType = "header") {
                     key(titleColor, hintColor, background) {
@@ -269,7 +269,7 @@ internal fun SettingsGroup(title: String?, content: @Composable ColumnScope.() -
         }
         OptionalGlassCard(
             shape = CardShape,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = .07f),
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = .045f),
             border = null,
             modifier = Modifier.fillMaxWidth()
         ) {

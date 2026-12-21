@@ -20,13 +20,13 @@ import com.auralis.music.ui.theme.LocalReducedMotion
 import kotlin.math.cos
 import kotlin.math.sin
 
-private val Base = Color(0xFF06131D)
-private val Brown = Color(0xFF075B68)
-private val Umber = Color(0xFF123C68)
-private val Gold = Color(0xFF16A6A0)
+private val Base = Color(0xFF070812)
+private val Brown = Color(0xFF33246F)
+private val Umber = Color(0xFF102D59)
+private val Gold = Color(0xFF087E8B)
 
 /**
- * AulyMusic onboarding atmosphere: deep ocean navy with moving teal and blue light fields. It is a few gradients on its own layer, redrawn
+ * AulyMusic onboarding atmosphere: midnight ink with violet, electric blue and cyan light fields. It is a few gradients on its own layer, redrawn
  * about 30 times a second, so it never redraws the pages or competes with the live previews.
  */
 @Composable
