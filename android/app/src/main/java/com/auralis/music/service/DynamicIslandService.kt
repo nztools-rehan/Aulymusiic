@@ -1,6 +1,9 @@
 package com.auralis.music.service
 
 import android.app.Service
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import androidx.core.app.NotificationCompat
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -250,6 +253,22 @@ class DynamicIslandService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!Settings.canDrawOverlays(this)) { stopSelf(); return START_NOT_STICKY }
+        val channelId = "auly_dynamic_island"
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(channelId, "Dynamic Island", NotificationManager.IMPORTANCE_LOW).apply {
+                description = "Keeps the AulyMusic floating player available outside the app."
+                setShowBadge(false)
+            }
+            getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+        val notification = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(com.auralis.music.R.drawable.ic_notification_auralis)
+            .setContentTitle("AulyMusic Dynamic Island")
+            .setContentText("Floating music controls are active")
+            .setOngoing(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .build()
+        startForeground(1002, notification)
         return START_STICKY
     }
 
