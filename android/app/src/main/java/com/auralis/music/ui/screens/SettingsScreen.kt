@@ -79,43 +79,57 @@ fun SettingsScreen(
             onBack = onDismiss,
             modifier = Modifier.auralisPushParent(sectionPush)
         ) {
-            item(key = "feature_appearance", contentType = "feature") {
-                SettingsFeatureCard(
-                    icon = Icons.Default.Palette,
-                    title = str(R.string.appearance),
-                    hint = str(R.string.settings_hint_appearance),
-                    destination = sectionPush
-                ) { activeDialog = SettingsDialogType.APPEARANCE }
-            }
-            item(key = "tiles_player", contentType = "tiles") {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SettingsTile(Icons.Default.PlayArrow, str(R.string.player_and_audio), str(R.string.settings_hint_player), Modifier.weight(1f), destination = sectionPush) { activeDialog = SettingsDialogType.PLAYER_AUDIO }
-                    SettingsTile(Icons.Default.LibraryMusic, str(R.string.content), str(R.string.settings_hint_content), Modifier.weight(1f), destination = sectionPush) { activeDialog = SettingsDialogType.CONTENT }
+            item(key = "auly_control_intro", contentType = "intro") {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp),
+                    verticalArrangement = Arrangement.spacedBy(7.dp)
+                ) {
+                    Text(
+                        "AULY CONTROL ROOM",
+                        color = primaryColor,
+                        fontSize = 10.sp,
+                        letterSpacing = 2.4.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Text(
+                        "Make it yours.",
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontSize = 27.sp,
+                        lineHeight = 31.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Text(
+                        "Your playback, discovery and app preferences — all in one place.",
+                        color = onSurfaceVariant,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp
+                    )
                 }
             }
-            item(key = "tiles_lyrics", contentType = "tiles") {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SettingsTile(Icons.Default.Lyrics, "Imported lyrics", str(R.string.settings_hint_imported_lyrics), Modifier.weight(1f)) { showImportedLyrics = true }
-                    SettingsTile(Icons.Default.Translate, str(R.string.ai_lyrics_translation), str(R.string.settings_hint_ai_lyrics), Modifier.weight(1f), destination = sectionPush) { activeDialog = SettingsDialogType.LYRICS_TRANSLATION }
+            item(key = "group_personalize", contentType = "group") {
+                SettingsGroup("PERSONALIZE") {
+                    SettingsNavRow(Icons.Default.Palette, "Appearance", "Interface, motion and Dynamic Island", destination = sectionPush) { activeDialog = SettingsDialogType.APPEARANCE }
+                    SettingsNavRow(Icons.Default.GraphicEq, str(R.string.player_and_audio), str(R.string.settings_hint_player), destination = sectionPush) { activeDialog = SettingsDialogType.PLAYER_AUDIO }
+                    SettingsNavRow(Icons.Default.LibraryMusic, str(R.string.content), str(R.string.settings_hint_content), destination = sectionPush) { activeDialog = SettingsDialogType.CONTENT }
                 }
             }
-            item(key = "tiles_privacy", contentType = "tiles") {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SettingsTile(Icons.Default.Security, str(R.string.privacy), str(R.string.settings_hint_privacy), Modifier.weight(1f), destination = sectionPush) { activeDialog = SettingsDialogType.PRIVACY }
-                    SettingsTile(Icons.Default.Storage, str(R.string.storage), str(R.string.settings_hint_storage), Modifier.weight(1f), destination = sectionPush) { activeDialog = SettingsDialogType.STORAGE }
+            item(key = "group_music_library", contentType = "group") {
+                SettingsGroup("MUSIC & LIBRARY") {
+                    SettingsNavRow(Icons.Default.Lyrics, "Imported lyrics", str(R.string.settings_hint_imported_lyrics)) { showImportedLyrics = true }
+                    SettingsNavRow(Icons.Default.Translate, str(R.string.ai_lyrics_translation), str(R.string.settings_hint_ai_lyrics), destination = sectionPush) { activeDialog = SettingsDialogType.LYRICS_TRANSLATION }
+                    SettingsNavRow(Icons.Default.Download, str(R.string.downloads), str(R.string.settings_hint_downloads), destination = sectionPush) { activeDialog = SettingsDialogType.DOWNLOADS }
+                    SettingsNavRow(Icons.Default.DirectionsCar, "Android Auto", "Driving playlists and playback", destination = sectionPush) { activeDialog = SettingsDialogType.ANDROID_AUTO }
                 }
             }
-            item(key = "tile_downloads", contentType = "tiles") {
-                SettingsTile(Icons.Default.Download, str(R.string.downloads), str(R.string.settings_hint_downloads), Modifier.fillMaxWidth(), destination = sectionPush) { activeDialog = SettingsDialogType.DOWNLOADS }
-            }
-            item(key = "car_settings", contentType = "tiles") {
-                SettingsTile(Icons.Default.DirectionsCar, "Android Auto", "Driving playlists and playback", Modifier.fillMaxWidth(), destination = sectionPush) {
-                    activeDialog = SettingsDialogType.ANDROID_AUTO
+            item(key = "group_privacy_storage", contentType = "group") {
+                SettingsGroup("PRIVACY & STORAGE") {
+                    SettingsNavRow(Icons.Default.Security, str(R.string.privacy), str(R.string.settings_hint_privacy), destination = sectionPush) { activeDialog = SettingsDialogType.PRIVACY }
+                    SettingsNavRow(Icons.Default.Storage, str(R.string.storage), str(R.string.settings_hint_storage), destination = sectionPush) { activeDialog = SettingsDialogType.STORAGE }
                 }
             }
-            item(key = "group_system", contentType = "group") {
-                SettingsGroup(str(R.string.system_about)) {
-                    SettingsNavRow(Icons.Default.Backup, "Backup & restore", "Export or restore all app settings", destination = sectionPush) { activeDialog = SettingsDialogType.BACKUP_RESTORE }
+            item(key = "group_app_device", contentType = "group") {
+                SettingsGroup("APP & DEVICE") {
+                    SettingsNavRow(Icons.Default.Backup, "Backup & restore", "Export or restore your AulyMusic settings", destination = sectionPush) { activeDialog = SettingsDialogType.BACKUP_RESTORE }
                     SettingsNavRow(Icons.Default.SystemUpdate, str(R.string.updater), str(R.string.settings_hint_updater), destination = sectionPush) { activeDialog = SettingsDialogType.UPDATER }
                     SettingsNavRow(Icons.Default.AppSettingsAlt, str(R.string.system_app_settings), str(R.string.settings_hint_system)) {
                         try {
@@ -128,7 +142,7 @@ fun SettingsScreen(
                             Toast.makeText(context, str(R.string.unable_to_open_system_settings), Toast.LENGTH_SHORT).show()
                         }
                     }
-                    SettingsNavRow(Icons.Default.Info, str(R.string.about), str(R.string.settings_hint_about), destination = sectionPush) { activeDialog = SettingsDialogType.ABOUT }
+                    SettingsNavRow(Icons.Default.Info, str(R.string.about), "About AulyMusic and Rayhan Dev", destination = sectionPush) { activeDialog = SettingsDialogType.ABOUT }
                 }
             }
         }
