@@ -278,7 +278,7 @@ private fun LocaleChoice(label: String, choices: Map<String, String>, selected: 
     TourTouchButton("$label: ${choices[selected] ?: "Bawaan (Indonesia)"}", false, accent, ink, Modifier.fillMaxWidth().height(46.dp)) { open = true }
     if (open) AlertDialog(onDismissRequest = { open = false }, title = { Text(label) }, text = {
         androidx.compose.foundation.lazy.LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            item { TourTouchButton("Bawaan (Indonesia)", selected == ContentSettings.SYSTEM, accent, MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth().height(44.dp)) { onSelect(ContentSettings.SYSTEM); open = false } }
+            item { TourTouchButton("Bawaan (Indonesia)", selected == if (label == "Wilayah musik") "ID" else "id", accent, MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth().height(44.dp)) { onSelect(if (label == "Wilayah musik") "ID" else "id"); open = false } }
             choices.forEach { (code, name) -> item(key = code) { TourTouchButton(name, code == selected, accent, MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth().height(44.dp)) { onSelect(code); open = false } } }
         }
     }, confirmButton = { TourTouchButton("Tutup", false, accent, MaterialTheme.colorScheme.onSurface, Modifier.width(80.dp).height(40.dp)) { open = false } })
