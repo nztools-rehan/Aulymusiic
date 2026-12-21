@@ -85,8 +85,8 @@ fun AppTour(
     androidx.activity.compose.BackHandler(enabled = hasPreviousPage) { moveTo(pager.settledPage - 1) }
     val ink = Color(0xFFF0F2F7)
     val accent = Color(0xFF8B7CFF)
-    val titles = listOf("Your soundtrack starts here.", "Playback, without the clutter.", "Make every session yours.", "A new look for your library.", "Sound that fits your day.", "Lyrics in your rhythm.", "Listen together, your way.", "Your controls, your rules.", "Made for everyday listening.", "Set your music discovery region.")
-    val hints = listOf("A focused music space built around what you want to hear.", "A quick look at the player, queue and listening controls.", "Choose the playback experience that feels natural to you.", "Explore the AulyMusic interface and its personal touches.", "Balance audio quality with your data connection.", "Keep the words close while the music plays.", "Bring friends into the same listening session.", "Choose only the permissions and behaviours you need.", "Collect favourites, revisit discoveries and build your own flow.", "Your region and language help shape recommendations.")
+    val titles = listOf("Mulai perjalanan musikmu.", "Putar musik tanpa ribet.", "Atur pengalaman mendengarkan.", "Tampilan yang jadi ciri khasmu.", "Suara yang pas untuk harimu.", "Lirik mengikuti irama.", "Dengarkan bersama teman.", "Kontrol sesuai keinginanmu.", "Lebih dari sekadar pemutar musik.", "Atur wilayah penemuan musik.")
+    val hints = listOf("Ruang musik yang dirancang mengikuti selera dan kebiasaanmu.", "Kenali pemutar, antrean, dan kontrol musik.", "Pilih gaya pemutar yang paling nyaman digunakan.", "Atur tampilan AulyMusic sesuai seleramu.", "Sesuaikan kualitas audio dengan koneksi internet.", "Nikmati lirik yang mengikuti lagu.", "Buat sesi mendengarkan bersama teman.", "Aktifkan hanya izin dan fitur yang kamu perlukan.", "Simpan favorit dan temukan kembali musik pilihanmu.", "Wilayah dan bahasa menentukan rekomendasi awal.")
     TourBackdrop {
         // Capture the same usable window as the full player, before tour chrome takes space.
         // Insets are consumed here once, so the embedded players cannot subtract them again.
@@ -94,8 +94,8 @@ fun AppTour(
         val playerViewport = IntSize(constraints.maxWidth, constraints.maxHeight)
         Column(Modifier.fillMaxSize().graphicsLayer { alpha = intro.alpha }) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) { Text("AULY", color = Color.White, letterSpacing = 5.sp, fontSize = 17.sp, fontWeight = FontWeight.Black); Text("YOUR MUSIC. YOUR SPACE.", color = accent, letterSpacing = 1.4.sp, fontSize = 9.sp, fontWeight = FontWeight.Bold) }
-                TourTouchButton("Skip tour", false, accent, ink, Modifier.width(90.dp).height(38.dp), onFinish)
+                Column(Modifier.weight(1f)) { Text("AULY", color = Color.White, letterSpacing = 5.sp, fontSize = 17.sp, fontWeight = FontWeight.Black); Text("MUSIKMU. RUANGMU.", color = accent, letterSpacing = 1.4.sp, fontSize = 9.sp, fontWeight = FontWeight.Bold) }
+                TourTouchButton("Lewati panduan", false, accent, ink, Modifier.width(90.dp).height(38.dp), onFinish)
             }
             // Retain all ten pages: even permission checks and locale controls can
             // otherwise enter the lazy composition window halfway through a slide.
@@ -135,7 +135,7 @@ fun AppTour(
                 CompositionLocalProvider(com.auralis.music.ui.theme.LocalPreviewMotionActive provides active) {
                 Column(Modifier.fillMaxSize().graphicsLayer().then(pageCache.modifier(isScrolling = { pager.isScrollInProgress }, isNearby = { abs((pager.currentPage - page) + pager.currentPageOffsetFraction) < 1.001f })).padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(12.dp))
-                    Text("AULY SETUP  /  ${page + 1} OF 10", fontSize = 10.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold, color = accent, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
+                    Text("PENGATURAN AULY  /  ${page + 1} DARI 10", fontSize = 10.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold, color = accent, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
                     Text(titles[page], fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, color = ink, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
                     Text(hints[page], color = ink.copy(alpha = .66f), fontSize = 14.sp, textAlign = TextAlign.Start, lineHeight = 20.sp, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 14.dp))
                     Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -201,9 +201,9 @@ fun AppTour(
                                 else -> it
                             } }) { value -> scope.launch { appearanceStore.updateSettings(appearance.copy(lyricsAnimation = value)) } }
                         9 -> {
-                            LocaleChoice("Music region", YouTubeLocales.countries, content.contentCountry, accent, ink) { value -> scope.launch { contentStore.update { it.copy(contentCountry = value) } } }
+                            LocaleChoice("Wilayah musik", YouTubeLocales.countries, content.contentCountry, accent, ink) { value -> scope.launch { contentStore.update { it.copy(contentCountry = value) } } }
                             Spacer(Modifier.height(8.dp))
-                            LocaleChoice("Content language", YouTubeLocales.languages, content.contentLanguage, accent, ink) { value -> scope.launch { contentStore.update { it.copy(contentLanguage = value) } } }
+                            LocaleChoice("Bahasa konten", YouTubeLocales.languages, content.contentLanguage, accent, ink) { value -> scope.launch { contentStore.update { it.copy(contentLanguage = value) } } }
                         }
                     }
                     Spacer(Modifier.height(8.dp))
@@ -222,8 +222,8 @@ fun AppTour(
                     }
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (hasPreviousPage) TourTouchButton("Back", false, accent, ink, Modifier.weight(1f).height(48.dp)) { moveTo(pager.settledPage - 1) }
-                    TourTouchButton(if (isLastPage) "Start listening  →" else "Continue  →", true, accent, ink, Modifier.weight(if (hasPreviousPage) 1.5f else 1f).height(50.dp)) {
+                    if (hasPreviousPage) TourTouchButton("Kembali", false, accent, ink, Modifier.weight(1f).height(48.dp)) { moveTo(pager.settledPage - 1) }
+                    TourTouchButton(if (isLastPage) "Mulai dengarkan  →" else "Lanjutkan  →", true, accent, ink, Modifier.weight(if (hasPreviousPage) 1.5f else 1f).height(50.dp)) {
                         if (isLastPage) onFinish() else moveTo(pager.settledPage + 1)
                     }
                 }
@@ -275,11 +275,11 @@ private fun TourChoices(values: List<String>, selected: String, accent: Color, i
 @Composable
 private fun LocaleChoice(label: String, choices: Map<String, String>, selected: String, accent: Color, ink: Color, onSelect: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    TourTouchButton("$label: ${choices[selected] ?: "System default"}", false, accent, ink, Modifier.fillMaxWidth().height(46.dp)) { open = true }
+    TourTouchButton("$label: ${choices[selected] ?: "Bawaan (Indonesia)"}", false, accent, ink, Modifier.fillMaxWidth().height(46.dp)) { open = true }
     if (open) AlertDialog(onDismissRequest = { open = false }, title = { Text(label) }, text = {
         androidx.compose.foundation.lazy.LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            item { TourTouchButton("System default", selected == ContentSettings.SYSTEM, accent, MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth().height(44.dp)) { onSelect(ContentSettings.SYSTEM); open = false } }
+            item { TourTouchButton("Bawaan (Indonesia)", selected == ContentSettings.SYSTEM, accent, MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth().height(44.dp)) { onSelect(ContentSettings.SYSTEM); open = false } }
             choices.forEach { (code, name) -> item(key = code) { TourTouchButton(name, code == selected, accent, MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth().height(44.dp)) { onSelect(code); open = false } } }
         }
-    }, confirmButton = { TourTouchButton("Close", false, accent, MaterialTheme.colorScheme.onSurface, Modifier.width(80.dp).height(40.dp)) { open = false } })
+    }, confirmButton = { TourTouchButton("Tutup", false, accent, MaterialTheme.colorScheme.onSurface, Modifier.width(80.dp).height(40.dp)) { open = false } })
 }
