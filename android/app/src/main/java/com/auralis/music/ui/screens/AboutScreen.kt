@@ -33,9 +33,9 @@ import com.auralis.music.ui.theme.dynamicOnBackground
 import com.auralis.music.ui.theme.dynamicPrimary
 
 private const val GITHUB_REPO_URL = "https://github.com/nztools-rehan/Aulymusiic"
-private const val AURALIS_WEBSITE_URL = "https://auralis-self-nu.vercel.app/"
+private const val AURALIS_WEBSITE_URL = "https://github.com/nztools-rehan/Aulymusiic"
 private const val DEVELOPER_GITHUB_URL = "https://github.com/nztools-rehan"
-private const val DEVELOPER_AVATAR_URL = "https://avatars.githubusercontent.com/u/319473344?v=4&s=200"
+private const val DEVELOPER_AVATAR_URL = "https://avatars.githubusercontent.com/u/363896897?v=4&s=200"
 private const val BUY_ME_A_CHAI_URL = "https://buymeachai.in/shreyanshh071"
 private const val DEVELOPER_DISCORD_URL = "https://discordapp.com/users/1494604092083802263"
 
