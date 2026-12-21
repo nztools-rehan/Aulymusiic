@@ -45,13 +45,22 @@ jobs:
 
           res = Path("android/app/src/main/res")
           logo_path = Path("logo-dalam-aulymusic.png")
-          if not logo_path.is_file():
-              raise SystemExit("Brand asset missing: expected logo-dalam-aulymusic.png")
+          icon_path = Path("logo/icon-apl.png")
+          if not logo_path.is_file() or not icon_path.is_file():
+              raise SystemExit("Brand assets missing: expected logo-dalam-aulymusic.png and logo/icon-apl.png")
 
-          logo = Image.open(logo_path).convert("RGBA")
+          logo = Image.open(icon_path).convert("RGBA")
           (res / "drawable").mkdir(parents=True, exist_ok=True)
           logo.save(res / "drawable" / "ic_auralis_logo.png")
           logo.save(res / "drawable" / "ic_auralis_header_logo.png")
+          mipmap = res / "mipmap-mdpi"
+          mipmap.mkdir(parents=True, exist_ok=True)
+          for density, size in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
+              folder = res / f"mipmap-{density}"
+              folder.mkdir(parents=True, exist_ok=True)
+              fitted = ImageOps.fit(logo, (size, size), method=Image.Resampling.LANCZOS)
+              fitted.save(folder / "ic_launcher.png")
+              fitted.save(folder / "ic_launcher_round.png")
           for density, size in {"mdpi": 160, "hdpi": 240, "xhdpi": 320, "xxhdpi": 480, "xxxhdpi": 640}.items():
               folder = res / f"drawable-{density}"
               folder.mkdir(parents=True, exist_ok=True)
