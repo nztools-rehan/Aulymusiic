@@ -103,7 +103,8 @@
 
         <service
             android:name=".service.DynamicIslandService"
-            android:exported="false" />
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <service
             android:name=".service.AuralisMediaService"
