@@ -186,7 +186,9 @@ fun AppTour(
                                 appearance.frostGlass -> "Frost"
                                 else -> "Glass"
                             },
-                            accent, ink, columns = 2) { value ->
+                            accent, ink, columns = 2, label = { when (it) {
+                                "Solid (default)" -> "Solid (bawaan)"; "Glass" -> "Kaca"; "Frost" -> "Buram"; "Light Glass" -> "Kaca terang"; else -> it
+                            } }) { value ->
                             scope.launch {
                                 appearanceStore.updateSettings(appearance.copy(
                                     liquidGlass = value != "Solid (default)",
@@ -196,11 +198,11 @@ fun AppTour(
                             }
                         }
                         4 -> TourChoices(AudioQuality.entries.map { it.displayName }, settings.audioQuality.displayName, accent, ink, columns = 2,
-                            label = { value -> AudioQuality.entries.first { it.displayName == value }.name.lowercase().replaceFirstChar { it.uppercase() } }) { value -> scope.launch { settingsStore.setAudioQuality(AudioQuality.entries.first { it.displayName == value }) } }
+                            label = { value -> when (AudioQuality.entries.first { it.displayName == value }.name.lowercase().replace("_", " ")) { "low" -> "Rendah"; "medium" -> "Sedang"; "high" -> "Tinggi"; "very high" -> "Sangat tinggi"; "auto" -> "Otomatis"; else -> value } }) { value -> scope.launch { settingsStore.setAudioQuality(AudioQuality.entries.first { it.displayName == value }) } }
                         5 -> TourChoices(LyricsAnimationMode.entries.map { it.displayName }, appearance.lyricsAnimation, accent, ink, columns = 4,
-                            label = { when (LyricsAnimationMode.fromDisplayName(it)) {
-                                LyricsAnimationMode.APPLE_MUSIC_V2 -> "Apple V2"
-                                else -> it
+                            label = { when (it) {
+                                "None" -> "Nonaktif"; "Fade" -> "Memudar"; "Apple Music (Letter by Letter)" -> "Per huruf"
+                                "Spicy Lyrics" -> "Lirik Spicy"; "Auly Flow" -> "Auly Flow"; else -> it
                             } }) { value -> scope.launch { appearanceStore.updateSettings(appearance.copy(lyricsAnimation = value)) } }
                         9 -> {
                             LocaleChoice("Wilayah musik", YouTubeLocales.countries, content.contentCountry, accent, ink) { value -> scope.launch { contentStore.update { it.copy(contentCountry = value) } } }
