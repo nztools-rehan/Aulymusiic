@@ -82,9 +82,9 @@ internal fun TourLyricsPreview(appearance: AppearanceSettings, active: Boolean, 
 internal fun TourPlayerPreview(appearance: AppearanceSettings, active: Boolean, viewport: IntSize, modifier: Modifier = Modifier) {
     val reduced = LocalReducedMotion.current
     val sampleQueue = remember { listOf(
-        Track("PvM79DJ2PmM", "The Less I Know the Better", "Tame Impala", album = "Currents", duration = 217, thumbnail = "https://i.ytimg.com/vi/PvM79DJ2PmM/hqdefault.jpg"),
-        Track("rymYToIEL9o", "Borderline", "Tame Impala", album = "The Slow Rush", duration = 238, thumbnail = "https://i.ytimg.com/vi/rymYToIEL9o/hqdefault.jpg"),
-        Track("NMRhx71bGo4", "Let It Happen", "Tame Impala", album = "Currents", duration = 468, thumbnail = "https://i.ytimg.com/vi/NMRhx71bGo4/hqdefault.jpg")
+        Track("9II3OGZETo4", "Hati-Hati di Jalan", "Tulus", album = "Manusia", duration = 262, thumbnail = "https://i.ytimg.com/vi/9II3OGZETo4/hqdefault.jpg"),
+        Track("cWrSjCZ5AeE", "Evaluasi", "Hindia", album = "Menari Dengan Bayangan", duration = 194, thumbnail = "https://i.ytimg.com/vi/cWrSjCZ5AeE/hqdefault.jpg"),
+        Track("QqJ-Vp8mvbk", "Monokrom", "Tulus", album = "Monokrom", duration = 220, thumbnail = "https://i.ytimg.com/vi/QqJ-Vp8mvbk/hqdefault.jpg")
     ) }
     var queue by remember { mutableStateOf(sampleQueue) }
     var trackId by remember { mutableStateOf(sampleQueue.first().id) }
