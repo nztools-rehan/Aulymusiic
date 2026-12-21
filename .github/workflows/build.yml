@@ -45,9 +45,8 @@ jobs:
 
           res = Path("android/app/src/main/res")
           logo_path = Path("logo-dalam-aulymusic.png")
-          icon_path = Path("logo/icon-apl.png")
-          if not logo_path.is_file() or not icon_path.is_file():
-              raise SystemExit("Brand assets missing: expected logo-dalam-aulymusic.png and logo/icon-apl.png")
+          if not logo_path.is_file():
+              raise SystemExit("Brand asset missing: expected logo-dalam-aulymusic.png")
 
           logo = Image.open(logo_path).convert("RGBA")
           (res / "drawable").mkdir(parents=True, exist_ok=True)
@@ -59,23 +58,6 @@ jobs:
               fitted = ImageOps.contain(logo, (size, size), Image.Resampling.LANCZOS)
               fitted.save(folder / "ic_auralis_header_logo.png")
 
-          icon = Image.open(icon_path).convert("RGBA")
-          sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
-          for density, size in sizes.items():
-              folder = res / f"mipmap-{density}"
-              folder.mkdir(parents=True, exist_ok=True)
-              fitted = ImageOps.fit(icon, (size, size), method=Image.Resampling.LANCZOS)
-              fitted.save(folder / "ic_launcher.png")
-              fitted.save(folder / "ic_launcher_round.png")
-
-          # Adaptive-icon foreground: keep the complete artwork inside Android's safe zone.
-          square = ImageOps.fit(icon, (1024, 1024), method=Image.Resampling.LANCZOS)
-          artwork = ImageOps.contain(square, (680, 680), Image.Resampling.LANCZOS)
-          foreground = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
-          foreground.alpha_composite(artwork, ((1024 - artwork.width) // 2, (1024 - artwork.height) // 2))
-          folder = res / "drawable-nodpi"
-          folder.mkdir(parents=True, exist_ok=True)
-          foreground.save(folder / "aulymusic_launcher_foreground.png")
           PY
 
       - name: Set up Gradle
