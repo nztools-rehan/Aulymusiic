@@ -943,7 +943,9 @@ class HomeViewModel(
             val allUserTracks = (history + heavyRotation + topPlayed + likedSeeds).distinctBy { it.id }
 
             if (allUserTracks.isEmpty()) {
-                val seedPicks = NewUserSeedProvider.fetchSeedQuickPicks(searchRepository)
+                val seedPicks = if (NewUserSeedProvider.SEED_ARTISTS.isEmpty()) {
+                    runCatching { searchRepository.search("Lagu Indonesia populer").songs.take(24) }.getOrDefault(emptyList())
+                } else NewUserSeedProvider.fetchSeedQuickPicks(searchRepository)
                 if (seedPicks.isNotEmpty()) {
                     backgroundWork.awaitIdle()
                     _uiState.update { it.copy(quickPicks = seedPicks) }
