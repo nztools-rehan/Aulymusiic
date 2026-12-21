@@ -183,7 +183,7 @@ fun ProfileSheet(
                     }
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(profile.displayName.ifBlank { "AulyMusic Listener" },
+                        Text(profile.displayName.ifBlank { "Pendengar AulyMusic" },
                             fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color.White,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (profile.email.isNotBlank()) Text(profile.email,
@@ -198,8 +198,8 @@ fun ProfileSheet(
             }
         }
         item(key = "profile_integrations", contentType = "group") {
-            SettingsGroup("MAKE AULYMUSIC YOURS") {
-                SettingsNavRow(Icons.Default.SwapHoriz, "Bring your music", "Import playlists from YouTube Music or Spotify", destination = subPagePush) {
+            SettingsGroup("ATUR AULYMUSIC SESUKAMU") {
+                SettingsNavRow(Icons.Default.SwapHoriz, "Bawa musikmu", "Impor playlist dari YouTube Music atau Spotify", destination = subPagePush) {
                     isImportPlaylistsOpen = true
                 }
             }
