@@ -145,12 +145,12 @@ fun ArtistPicker(repository: SearchRepository, onComplete: () -> Unit) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("AULYMUSIC", color = PickerInk, letterSpacing = 4.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                TourTouchButton("Skip", false, PickerAccent, PickerInk, Modifier.width(72.dp).height(38.dp)) {
+                TourTouchButton("Lewati", false, PickerAccent, PickerInk, Modifier.width(72.dp).height(38.dp)) {
                     if (!saving) { OnboardingStore.skipPicker(); onComplete() }
                 }
             }
             Column(Modifier.padding(horizontal = 22.dp)) {
-                Text("Who do you love?", color = PickerInk, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold,
+                Text("Penyanyi siapa yang kamu suka?", color = PickerInk, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 10.dp))
                 Text("Pilih minimal ${OnboardingFlow.MIN_PICKS} penyanyi. Beranda awalmu akan dibuat dari pilihan ini.",
                     color = PickerInk.copy(alpha = .6f), fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp, bottom = 16.dp))
@@ -288,7 +288,7 @@ private fun PickerFooter(count: Int, saving: Boolean, enabled: Boolean, onFinish
                 }
             }
         }
-        TourTouchButton(if (saving) "Building…" else "Let’s listen", enabled || saving, PickerAccent, PickerInk,
+        TourTouchButton(if (saving) "Menyiapkan..." else "Mulai dengarkan", enabled || saving, PickerAccent, PickerInk,
             Modifier.width(132.dp).height(50.dp)) { if (enabled) onFinish() }
     }
 }
