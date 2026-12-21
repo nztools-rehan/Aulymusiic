@@ -51,9 +51,7 @@ jobs:
           if not app_logo_source.is_file():
               raise SystemExit(f"In-app/splash logo missing: {app_logo_source}")
 
-          # The uploaded WEBP is ONLY the launcher/app icon.
           launcher_icon = Image.open(launcher_source).convert("RGBA")
-          # Keep the existing AulyMusic logo for splash and in-app branding.
           app_logo = Image.open(app_logo_source).convert("RGBA")
 
           for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
@@ -84,35 +82,26 @@ jobs:
 
       - name: Build release and debug APKs
         run: ./gradlew :app:assembleRelease :app:assembleDebug --no-daemon --stacktrace
+        working-directory: android
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: AulyMusic-release
-          path: android/app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Upload diagnostic debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: AulyMusic-debug-diagnostic
-          path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Read app version
+      - name: Prepare versioned APK files
         id: version
         run: |
           VERSION=$(grep -m1 'versionName = ' android/app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          test -n "$VERSION"
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/AulyMusic-v${VERSION}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/AulyMusic-v${VERSION}-debug.apk"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release with direct APK assets
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
           name: AulyMusic v${{ steps.version.outputs.version }}
           generate_release_notes: true
-          files: android/app/build/outputs/apk/release/*.apk
+          files: |
+            dist/AulyMusic-v${{ steps.version.outputs.version }}.apk
+            dist/AulyMusic-v${{ steps.version.outputs.version }}-debug.apk
           fail_on_unmatched_files: true
