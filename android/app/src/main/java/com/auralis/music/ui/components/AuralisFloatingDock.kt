@@ -142,9 +142,10 @@ fun AuralisFloatingDock(
     val collapseProgress: () -> Float = { collapse?.value ?: 0f }
     val appearance = com.auralis.music.ui.theme.LocalAppearanceSettings.current
     val isSlim = appearance.slimBottomNavigationBar
-    val dockHeight = if (isSlim) 46.dp else 56.dp
-    val buttonSize = if (isSlim) 46.dp else 56.dp
-    val pillShape = RoundedCornerShape(30.dp)
+    val dockHeight = if (isSlim) 50.dp else 62.dp
+    val buttonSize = if (isSlim) 50.dp else 62.dp
+    val pillShape = RoundedCornerShape(18.dp)
+    val actionShape = RoundedCornerShape(18.dp)
     // Liquid glass only: holding or sliding across the dock (or its button) makes it swell.
     val dockPress = com.auralis.music.ui.glass.rememberGlassPress()
     var dockPillWidthPx by remember { mutableIntStateOf(0) }
@@ -308,22 +309,22 @@ fun AuralisFloatingDock(
                             .size(buttonSize)
                             .then(
                                 if (glass != null) {
-                                    Modifier.liquidGlass(glass, CircleShape, tint = com.auralis.music.ui.glass.glassBarTint(glass.isDark), press = buttonPress, pressedScale = CIRCLE_PRESSED_SCALE).clip(CircleShape)
+                                    Modifier.liquidGlass(glass, actionShape, tint = com.auralis.music.ui.glass.glassBarTint(glass.isDark), press = buttonPress, pressedScale = CIRCLE_PRESSED_SCALE).clip(actionShape)
                                 } else Modifier
                                     .shadow(
                                         elevation = 16.dp,
-                                        shape = CircleShape,
+                                        shape = actionShape,
                                         ambientColor = shadowAmbient,
                                         spotColor = shadowSpot
                                     )
-                                    .clip(CircleShape)
+                                    .clip(actionShape)
                             )
                             .then(
                                 if (glass != null) Modifier else Modifier.background(solidDockColor)
                             )
                             .then(
                                 if (glass != null) Modifier
-                                else Modifier.border(width = 1.dp, color = solidDockBorder, shape = CircleShape)
+                                else Modifier.border(width = 1.dp, color = solidDockBorder, shape = actionShape)
                             )
                             // A hold only swells the glass; only a tap opens the menu (or new playlist).
                             .combinedClickable(

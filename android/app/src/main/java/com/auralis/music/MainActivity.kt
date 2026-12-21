@@ -405,6 +405,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        stopService(android.content.Intent(this, com.auralis.music.service.DynamicIslandService::class.java))
         com.auralis.music.data.connect.AuralisConnect.refresh()
         android.util.Log.d("AuralisPlayback", "[MainActivity] onResume")
         intent?.let { handleRetryIntent(it) }
@@ -428,6 +429,15 @@ class MainActivity : ComponentActivity() {
         super.onStop()
         com.auralis.music.data.AppVisibility.set(false)
         com.auralis.music.data.connect.AuralisConnect.setForeground(false)
+        val islandPrefs = getSharedPreferences("auly_dynamic_island", MODE_PRIVATE)
+        val audio = com.auralis.music.data.service.AuralisAudioPlayer.getInstance(applicationContext)
+        if (islandPrefs.getBoolean("enabled", false) && audio.currentTrack.value != null && audio.isPlaying.value &&
+            android.provider.Settings.canDrawOverlays(this)) {
+            runCatching {
+                val islandIntent = android.content.Intent(this, com.auralis.music.service.DynamicIslandService::class.java)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(islandIntent) else startService(islandIntent)
+            }
+        }
         android.util.Log.d("AuralisPlayback", "[MainActivity] onStop")
     }
 

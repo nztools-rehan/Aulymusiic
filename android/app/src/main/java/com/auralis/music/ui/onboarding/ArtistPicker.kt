@@ -75,27 +75,25 @@ fun ArtistPicker(repository: SearchRepository, onComplete: () -> Unit) {
         loading = true
         try {
             artists = withTimeout(15_000) { coroutineScope {
-                val regional = async { ChartsArtistsSource.topArtists(ContentLocale.gl(), ContentLocale.hl()) }
-                val international = async { ChartsArtistsSource.topArtists("US", "en") }
-                OnboardingFlow.suggestions(regional.await(), international.await())
+                ChartsArtistsSource.topArtists("ID", "id")
             } }
-            if (artists.isEmpty()) notice = "Artist suggestions are unavailable. Search for your favorites above."
-        } catch (e: CancellationException) { if (e !is TimeoutCancellationException) throw e; notice = "Suggestions timed out. Try searching for an artist." }
-        catch (_: Exception) { notice = "Artist suggestions are unavailable. Search for your favorites above." }
+            if (artists.isEmpty()) notice = "Rekomendasi penyanyi belum tersedia. Cari penyanyi favoritmu di atas."
+        } catch (e: CancellationException) { if (e !is TimeoutCancellationException) throw e; notice = "Pemuatan rekomendasi terlalu lama. Coba cari nama penyanyi." }
+        catch (_: Exception) { notice = "Rekomendasi penyanyi belum tersedia. Cari penyanyi favoritmu di atas." }
         finally { loading = false }
         if (artists.isEmpty()) {
             loading = true
             try {
                 artists = withTimeoutOrNull(15_000) {
                     coroutineScope {
-                        (ChartsArtistsSource.fallbackNames(ContentLocale.gl()) + ChartsArtistsSource.fallbackNames("US")).distinct().map { name -> async {
+                        ChartsArtistsSource.fallbackNames("ID").distinct().map { name -> async {
                             try { repository.searchArtists(name).firstOrNull() }
                             catch (e: CancellationException) { throw e }
                             catch (_: Exception) { null }
                         } }.awaitAll().filterNotNull().distinctBy { it.id }
                     }
                 }.orEmpty()
-                if (artists.isNotEmpty()) notice = "Some artists to get you started. Search above to find anyone."
+                if (artists.isNotEmpty()) notice = "Beberapa penyanyi untuk memulai. Kamu juga bisa mencari penyanyi lain."
             } finally { loading = false }
         }
     }
@@ -105,7 +103,7 @@ fun ArtistPicker(repository: SearchRepository, onComplete: () -> Unit) {
         delay(350)
         try { results = withTimeout(12_000) { repository.searchArtists(query.trim()) } }
         catch (e: CancellationException) { if (e !is TimeoutCancellationException) throw e }
-        catch (_: Exception) { notice = "Search could not load. Please try again." }
+        catch (_: Exception) { notice = "Pencarian belum berhasil. Coba lagi." }
     }
     fun finish() {
         if (saving || picks.size < OnboardingFlow.MIN_PICKS) return
@@ -121,7 +119,7 @@ fun ArtistPicker(repository: SearchRepository, onComplete: () -> Unit) {
                     } }.awaitAll()
                 }
                 val songs = OnboardingFlow.seedTracks(pool)
-                if (songs.isEmpty()) { notice = "Could not load your artists' songs. Check your connection and try again."; return@launch }
+                if (songs.isEmpty()) { notice = "Lagu dari penyanyi pilihan belum bisa dimuat. Periksa koneksi lalu coba lagi."; return@launch }
                 OnboardingStore.savePicks(picks, songs)
                 onComplete()
             } finally { saving = false }
@@ -146,15 +144,15 @@ fun ArtistPicker(repository: SearchRepository, onComplete: () -> Unit) {
     TourBackdrop {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("AURALIS", color = PickerInk, letterSpacing = 4.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                TourTouchButton("Skip", false, PickerAccent, PickerInk, Modifier.width(72.dp).height(38.dp)) {
+                Text("AULYMUSIC", color = PickerInk, letterSpacing = 4.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TourTouchButton("Lewati", false, PickerAccent, PickerInk, Modifier.width(72.dp).height(38.dp)) {
                     if (!saving) { OnboardingStore.skipPicker(); onComplete() }
                 }
             }
             Column(Modifier.padding(horizontal = 22.dp)) {
-                Text("Who do you love?", color = PickerInk, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold,
+                Text("Penyanyi siapa yang kamu suka?", color = PickerInk, fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(top = 10.dp))
-                Text("Pick at least ${OnboardingFlow.MIN_PICKS} artists. Your first Home is built from them.",
+                Text("Pilih minimal ${OnboardingFlow.MIN_PICKS} penyanyi. Beranda awalmu akan dibuat dari pilihan ini.",
                     color = PickerInk.copy(alpha = .6f), fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp, bottom = 16.dp))
                 PickerSearchField(query, enabled = !saving) { query = it }
             }
@@ -214,7 +212,7 @@ private fun PickerSearchField(query: String, enabled: Boolean, onChange: (String
         Icon(Icons.Rounded.Search, null, tint = PickerInk.copy(alpha = .6f), modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(12.dp))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (query.isEmpty()) Text("Search any artist", color = PickerInk.copy(alpha = .45f), fontSize = 15.sp)
+            if (query.isEmpty()) Text("Cari penyanyi apa saja", color = PickerInk.copy(alpha = .45f), fontSize = 15.sp)
             BasicTextField(query, onChange, enabled = enabled, singleLine = true,
                 textStyle = TextStyle(color = PickerInk, fontSize = 15.sp), cursorBrush = SolidColor(PickerAccent),
                 modifier = Modifier.fillMaxWidth())
@@ -290,7 +288,7 @@ private fun PickerFooter(count: Int, saving: Boolean, enabled: Boolean, onFinish
                 }
             }
         }
-        TourTouchButton(if (saving) "Building…" else "Let’s listen", enabled || saving, PickerAccent, PickerInk,
+        TourTouchButton(if (saving) "Menyiapkan..." else "Mulai dengarkan", enabled || saving, PickerAccent, PickerInk,
             Modifier.width(132.dp).height(50.dp)) { if (enabled) onFinish() }
     }
 }

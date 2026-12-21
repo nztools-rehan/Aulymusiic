@@ -8,6 +8,7 @@
 
     <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
@@ -72,124 +73,21 @@
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|smallestScreenSize|screenLayout|uiMode|navigation|density"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity-alias
-            android:name=".LauncherWinter"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity-alias>
+        </activity>
 
-        <activity-alias
-            android:name=".LauncherClassic"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_classic"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherGlass"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_glass"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherKawaii"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_kawaii"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherComic"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_comic"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherFestive"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_festive"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherCloudy"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_cloudy"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherAurora"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_aurora"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".LauncherFrost"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/launcher_frost"
-            android:label="@string/title_activity_main"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
+
 
         <service
             android:name=".service.ConnectPresenceService"
@@ -202,6 +100,11 @@
             android:authorities="${applicationId}.carart"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <service
+            android:name=".service.DynamicIslandService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <service
             android:name=".service.AuralisMediaService"

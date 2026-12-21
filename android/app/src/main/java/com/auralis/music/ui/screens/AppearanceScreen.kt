@@ -57,6 +57,8 @@ import androidx.compose.material.icons.filled.ViewModule
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -110,7 +112,6 @@ fun AppearanceScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var launcherIcon by remember(context) { mutableStateOf(LauncherIcon.current(context)) }
     val scope = rememberCoroutineScope()
     val activityScope = LocalLifecycleOwner.current.lifecycleScope
     val dataStore = remember { AppearanceSettingsDataStore(context.applicationContext) }
@@ -133,9 +134,16 @@ fun AppearanceScreen(
     val spotifySignedIn by com.auralis.music.data.network.SpotifySession.signedIn.collectAsState()
     var showSpotifySignInPrompt by remember { mutableStateOf(false) }
     var showSpotifySignIn by remember { mutableStateOf(false) }
+    val islandPrefs = remember(context) { context.getSharedPreferences("auly_dynamic_island", android.content.Context.MODE_PRIVATE) }
+    var dynamicIslandEnabled by remember { mutableStateOf(islandPrefs.getBoolean("enabled", false)) }
+    var dynamicIslandShape by remember { mutableStateOf(islandPrefs.getString("shape", "pill") ?: "pill") }
+    var dynamicIslandLyrics by remember { mutableStateOf(islandPrefs.getBoolean("show_lyrics", false)) }
+    var showIslandCustomize by remember { mutableStateOf(false) }
 
     androidx.activity.compose.BackHandler(enabled = true) {
-        if (showMotion) {
+        if (showIslandCustomize) {
+            showIslandCustomize = false
+        } else if (showMotion) {
             showMotion = false
         } else if (showSpotifySignIn) {
             showSpotifySignIn = false
@@ -149,6 +157,15 @@ fun AppearanceScreen(
             activeDialog = null
         } else {
             onDismiss()
+        }
+    }
+
+    LaunchedEffect(settings.appTheme) {
+        if (settings.appTheme.equals("Follow system", ignoreCase = true) ||
+            settings.appTheme.equals("Light Mode", ignoreCase = true) ||
+            settings.appTheme.equals("Dynamic Material You", ignoreCase = true)
+        ) {
+            update { copy(appTheme = "Midnight Velvet Dark") }
         }
     }
 
@@ -199,12 +216,6 @@ fun AppearanceScreen(
                     destination = themePush,
                     onClick = { showThemeAndColors = true }
                 )
-                AppearanceClickableItem(
-                    icon = Icons.Default.GridView,
-                    title = str(R.string.appearance_app_icon),
-                    subtitle = str(launcherIcon.label),
-                    onClick = { activeDialog = AppearanceDialogType.APP_ICON }
-                )
                 SettingsNavRow(
                     Icons.Default.Animation,
                     "Motion & animations",
@@ -240,6 +251,37 @@ fun AppearanceScreen(
                     subtitle = str(R.string.snowfall_animation_description),
                     isChecked = settings.snowfallAnimation,
                     onCheckedChange = { update { copy(snowfallAnimation = it) } }
+                )
+            }
+        }
+
+        item(key = "hdr_dynamic_island") {
+            SettingsGroup("DYNAMIC ISLAND") {
+                AppearanceSwitchItem(
+                    icon = Icons.Default.PictureInPictureAlt,
+                    title = "Dynamic Island",
+                    subtitle = "Show a floating mini-player outside AulyMusic",
+                    isChecked = dynamicIslandEnabled,
+                    onCheckedChange = { enabled ->
+                        dynamicIslandEnabled = enabled
+                        islandPrefs.edit().putBoolean("enabled", enabled).apply()
+                        if (enabled && !android.provider.Settings.canDrawOverlays(context)) {
+                            val intent = android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                android.net.Uri.parse("package:" + context.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            context.startActivity(intent)
+                        } else if (enabled) {
+                            val serviceIntent = android.content.Intent(context, com.auralis.music.service.DynamicIslandService::class.java)
+                            if (android.os.Build.VERSION.SDK_INT >= 26) context.startForegroundService(serviceIntent) else context.startService(serviceIntent)
+                        } else {
+                            context.stopService(android.content.Intent(context, com.auralis.music.service.DynamicIslandService::class.java))
+                        }
+                    }
+                )
+                AppearanceClickableItem(
+                    icon = Icons.Default.GraphicEq,
+                    title = "Customize Dynamic Island",
+                    subtitle = "${dynamicIslandShape.replaceFirstChar { it.uppercase() }} · ${if (dynamicIslandLyrics) "Lyrics preview on" else "Artist info"}",
+                    onClick = { showIslandCustomize = true }
                 )
             }
         }
@@ -574,55 +616,53 @@ fun AppearanceScreen(
         )
     }
 
+    if (showIslandCustomize) {
+        AlertDialog(
+            onDismissRequest = { showIslandCustomize = false },
+            title = { Text("Customize Dynamic Island", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Shape", fontWeight = FontWeight.SemiBold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("pill" to "Pill", "card" to "Card", "cassette" to "Cassette").forEach { (key, label) ->
+                            FilterChip(
+                                selected = dynamicIslandShape == key,
+                                onClick = {
+                                    dynamicIslandShape = key
+                                    islandPrefs.edit().putString("shape", key).apply()
+                                },
+                                label = { Text(label) }
+                            )
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Show lyrics")
+                            Text("Display the current lyric line instead of artist name.", style = MaterialTheme.typography.bodySmall, color = onSurfaceVariant)
+                        }
+                        Switch(
+                            checked = dynamicIslandLyrics,
+                            onCheckedChange = {
+                                dynamicIslandLyrics = it
+                                islandPrefs.edit().putBoolean("show_lyrics", it).apply()
+                            }
+                        )
+                    }
+                    Text("Position: automatic edge snap. Drag to top or bottom for a horizontal capsule, or to either side for a vertical capsule.", style = MaterialTheme.typography.bodySmall, color = onSurfaceVariant)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showIslandCustomize = false }) { Text("Done") }
+            }
+        )
+    }
+
     // ── OPTION SELECTION DIALOGS ──
     when (activeDialog) {
-        AppearanceDialogType.APP_ICON -> {
-            val changeFailed = str(R.string.app_icon_change_failed)
-            val preferences = remember(context) {
-                context.getSharedPreferences("launcher_icon", android.content.Context.MODE_PRIVATE)
-            }
-            var showNotice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-            LauncherIconPicker(
-                selected = launcherIcon,
-                onSelect = { icon ->
-                    if (icon == launcherIcon) return@LauncherIconPicker
-                    try {
-                        icon.enable(context)
-                        launcherIcon = icon
-                        showNotice = !preferences.getBoolean("hide_refresh_notice", false)
-                    } catch (error: IllegalArgumentException) {
-                        Toast.makeText(context, changeFailed, Toast.LENGTH_SHORT).show()
-                    } catch (error: SecurityException) {
-                        Toast.makeText(context, changeFailed, Toast.LENGTH_SHORT).show()
-                    }
-                },
-                onDismiss = { activeDialog = null }
-            )
-            if (showNotice) {
-                com.auralis.music.ui.components.AuralisAlertDialog(
-                    onDismissRequest = { showNotice = false },
-                    title = { Text(str(R.string.app_icon_refresh_title)) },
-                    text = { Text(str(R.string.app_icon_refresh_message)) },
-                    confirmButton = {
-                        TextButton(onClick = { showNotice = false }) {
-                            Text(str(R.string.got_it))
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = {
-                            preferences.edit().putBoolean("hide_refresh_notice", true).apply()
-                            showNotice = false
-                        }) {
-                            Text(str(R.string.app_icon_hide_notice))
-                        }
-                    }
-                )
-            }
-        }
         AppearanceDialogType.THEME -> {
             AppearanceOptionsDialog(
                 title = str(R.string.theme),
-                options = listOf("Follow system", "Pure AMOLED Black", "Midnight Velvet Dark", "Light Mode", "Dynamic Material You"),
+                options = listOf("Pure AMOLED Black", "Midnight Velvet Dark"),
                 selectedOption = settings.appTheme,
                 onSelect = {
                     update { copy(appTheme = it) }
@@ -923,7 +963,6 @@ fun AppearanceScreen(
 }
 
 private enum class AppearanceDialogType {
-    APP_ICON,
     THEME,
     MINI_PLAYER_DESIGN,
     MINI_PLAYER_BG,

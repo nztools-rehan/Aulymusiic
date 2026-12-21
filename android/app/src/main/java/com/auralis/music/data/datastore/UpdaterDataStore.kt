@@ -12,8 +12,8 @@ import java.io.IOException
 val Context.updaterDataStore: DataStore<Preferences> by preferencesDataStore(name = "auralis_updater")
 
 data class UpdaterSettings(
-    val autoCheckUpdates: Boolean = true,
-    val enableNotifications: Boolean = true
+    val autoCheckUpdates: Boolean = false,
+    val enableNotifications: Boolean = false
 )
 
 class UpdaterDataStore(private val context: Context) {
@@ -30,8 +30,8 @@ class UpdaterDataStore(private val context: Context) {
         }
         .map { preferences ->
             UpdaterSettings(
-                autoCheckUpdates = preferences[AUTO_CHECK_UPDATES] ?: true,
-                enableNotifications = preferences[ENABLE_NOTIFICATIONS] ?: true
+                autoCheckUpdates = preferences[AUTO_CHECK_UPDATES] ?: false,
+                enableNotifications = preferences[ENABLE_NOTIFICATIONS] ?: false
             )
         }
 

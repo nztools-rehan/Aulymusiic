@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Compatible translations adapted from ViviMusic (GPL-3.0). Unlisted strings fall back to Auralis English. -->
+<!-- Terjemahan bahasa Indonesia AulyMusic. -->
 <resources>
     <string name="shuffle">Acak</string>
     <string name="save">Simpan</string>
@@ -218,4 +218,56 @@
     <string name="opt_translation">Terjemahan</string>
     <string name="opt_transcription">Transkripsi</string>
     <string name="opt_search">Mencari</string>
+    <string name="update_version_label">AULYMUSIC V%1$s</string>
+    <string name="your_x_wrapped">Rangkuman musikmu tahun %1$s</string>
+    <string name="wrapped_x">RANGKUMAN %1$s</string>
+    <string name="see_you_next_year_on_auralis">Sampai jumpa tahun depan di AulyMusic</string>
+    <string name="listen_to_some_music_in_x_and_your_wrapp">Dengarkan musik di %1$s dan rangkuman musikmu akan muncul di sini.</string>
+    <string name="your_top_songs_of_the_year">LAGU TERATAS TAHUN INI</string>
+    <string name="your_top_album_is">ALBUM TERATASMU</string>
+    <string name="your_top_5_albums">5 ALBUM TERATASMU</string>
+    <string name="your_top_artists_of_the_year">PENYANYI TERATAS TAHUN INI</string>
+    <string name="you_ve_listened_for">Kamu sudah mendengarkan selama</string>
+    <string name="you_ve_listened_to_this_album_for">Kamu sudah mendengarkan album ini selama</string>
+    <string name="you_ve_listened_to_them_for">Kamu sudah mendengarkan mereka selama</string>
+    <string name="wrapped_tease_1">Mari lihat seberapa dekat musik menemanimu...</string>
+    <string name="wrapped_reveal_1" formatted="false">Kamu mendengarkan selama **%d menit**. Ini baru permulaan!</string>
+    <string name="wrapped_tease_2">Kamu sedang menjelajahi banyak lagu?</string>
+    <string name="wrapped_reveal_2" formatted="false">Ada **%d menit** cerita dalam setiap irama.</string>
+    <string name="wrapped_tease_3">Seberapa sibuk tahunmu kali ini?</string>
+    <string name="wrapped_reveal_3" formatted="false">Kamu menghabiskan **%d menit** bersama musik.</string>
+    <string name="wrapped_tease_4">Hening memang menyenangkan...</string>
+    <string name="wrapped_reveal_4" formatted="false">Tapi kamu memilih **%d menit** penuh musik.</string>
+    <string name="wrapped_tease_5">Sepertinya kita baru bertemu tahun ini...</string>
+    <string name="wrapped_reveal_5" formatted="false">Dan kamu sudah mendengarkan selama **%d menit**.</string>
+    <string name="wrapped_tease_6">Musik bukan satu-satunya bagian hidupmu.</string>
+    <string name="wrapped_reveal_6" formatted="false">**%d menit** adalah keseimbangan yang baik.</string>
+    <string name="wrapped_tease_7">Tidak terlalu sepi, tidak terlalu ramai.</string>
+    <string name="wrapped_reveal_7" formatted="false">Pas untuk **%d menit** penuh suasana.</string>
+    <string name="wrapped_tease_8">Singgah sebentar dalam perjalanan musikmu.</string>
+    <string name="wrapped_reveal_8" formatted="false">Terima kasih sudah hadir selama **%d menit**.</string>
+    <string name="wrapped_tease_9">Musik memang bagian dari harimu.</string>
+    <string name="wrapped_reveal_9" formatted="false">**%d menit** menjadi soundtrack tahunmu.</string>
+    <string name="wrapped_tease_10">Kami sering melihatmu memutar lagu.</string>
+    <string name="wrapped_reveal_10" formatted="false">Kamu mengisi **%d menit** dengan irama.</string>
+    <string name="wrapped_tease_11">Perjalananmu pasti punya soundtrack.</string>
+    <string name="wrapped_reveal_11" formatted="false">Ada **%d menit** melodi di sepanjang tahun.</string>
+    <string name="wrapped_tease_12">Konsisten dan penuh irama.</string>
+    <string name="wrapped_reveal_12" formatted="false">Kamu tahu apa yang kamu suka selama **%d menit**.</string>
+    <string name="wrapped_tease_13">Apakah headphone pernah kamu lepaskan?</string>
+    <string name="wrapped_reveal_13" formatted="false">**%d menit** membuktikan musik selalu menemanimu.</string>
+    <string name="wrapped_tease_14">Bateraimu mungkin butuh istirahat.</string>
+    <string name="wrapped_reveal_14" formatted="false">Telingamu menikmati **%d menit** musik.</string>
+    <string name="wrapped_tease_15">Energi pemeran utama terdeteksi.</string>
+    <string name="wrapped_reveal_15" formatted="false">Hidupmu punya soundtrack selama **%d menit**.</string>
+    <string name="wrapped_tease_16">Berjalan, bekerja, hingga beristirahat...</string>
+    <string name="wrapped_reveal_16" formatted="false">Selalu ada lagu selama **%d menit** itu.</string>
+    <string name="wrapped_tease_17">Kamu baik-baik saja, kan?</string>
+    <string name="wrapped_reveal_17" formatted="false">Kamu menghabiskan **%d menit** bersama musik di sini.</string>
+    <string name="wrapped_tease_18">Antusiasme mendengarkanmu luar biasa.</string>
+    <string name="wrapped_reveal_18" formatted="false">**%d menit** yang layak dikenang!</string>
+    <string name="wrapped_tease_19">Apakah suasana hening terasa aneh?</string>
+    <string name="wrapped_reveal_19" formatted="false">Ada **%d menit** musik sepanjang tahun.</string>
+    <string name="wrapped_tease_20">Pendengar tangguh terdeteksi.</string>
+    <string name="wrapped_reveal_20" formatted="false">Kamu membuat musik menemanimu selama **%d menit**.</string>
 </resources>

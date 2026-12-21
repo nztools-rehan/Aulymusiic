@@ -65,10 +65,13 @@ class AppearanceSettingsDataStore(
             val defaults = AppearanceSettings()
             val legacyExpLyrics = preferences[EXPERIMENTAL_LYRICS] ?: defaults.experimentalLyrics
             val storedAnimation = preferences[LYRICS_ANIMATION]
-            val resolvedAnimation = if (legacyExpLyrics && (storedAnimation == null || storedAnimation == "Auralis (Default)")) {
-                LyricsAnimationMode.METRO_LYRICS.displayName
-            } else {
-                storedAnimation ?: defaults.lyricsAnimation
+            val resolvedAnimation = when {
+                legacyExpLyrics && (storedAnimation == null || storedAnimation == "Auralis (Default)") ->
+                    LyricsAnimationMode.METRO_LYRICS.displayName
+                storedAnimation.equals("Auralis Lyrics", ignoreCase = true) ||
+                    storedAnimation.equals("ViviMusic", ignoreCase = true) ->
+                    LyricsAnimationMode.VIVIMUSIC.displayName
+                else -> storedAnimation ?: defaults.lyricsAnimation
             }
 
             return AppearanceSettings(

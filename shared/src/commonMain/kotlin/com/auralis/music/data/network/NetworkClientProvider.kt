@@ -6,6 +6,14 @@ import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 
 object NetworkClientProvider {
+    /** Keep WEB_REMIX's request identity in step with YouTube Music's current web client. */
+    val webRemixClientVersion: String by lazy {
+        val formatter = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).apply {
+            timeZone = java.util.TimeZone.getTimeZone("UTC")
+        }
+        "1.${formatter.format(java.util.Date())}.01.00"
+    }
+
     private val customStreamHeaders = java.util.concurrent.ConcurrentHashMap<String, Map<String, String>>()
 
     fun registerStreamHeaders(url: String, headers: Map<String, String>) {
@@ -28,7 +36,11 @@ object NetworkClientProvider {
             .addInterceptor { chain ->
                 val original = chain.request()
                 val builder = original.newBuilder()
-                    .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+                    .header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
+                    .header("X-YouTube-Client-Name", "67")
+                    .header("X-YouTube-Client-Version", webRemixClientVersion)
+                    .header("X-Goog-Api-Format-Version", "1")
+                    .header("x-origin", "https://music.youtube.com")
                 customStreamHeaders[original.url.toString()]?.forEach { (k, v) -> builder.header(k, v) }
                 chain.proceed(builder.build())
             }

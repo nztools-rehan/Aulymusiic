@@ -37,7 +37,7 @@ android {
     ndkVersion = "27.2.12479018"
 
     defaultConfig {
-        applicationId = "com.auralis.music"
+        applicationId = "com.rehan.aulymusic"
         minSdk = 24
         targetSdk = 35
         versionCode = 14

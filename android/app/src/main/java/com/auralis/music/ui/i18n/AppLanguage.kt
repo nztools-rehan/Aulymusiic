@@ -28,6 +28,7 @@ import java.util.Locale
 object AppLanguage {
     private const val PREFS = "auralis_app_language"
     private const val KEY_TAG = "tag"
+    private const val KEY_DEFAULT_LANGUAGE_INITIALIZED = "default_language_initialized"
 
     /** Read the same locale config Android uses for the system per-app language picker. */
     fun available(context: Context): List<String> {
@@ -86,7 +87,8 @@ object AppLanguage {
     /** Pre-33: a context whose resources use the stored language. 33+: [base] unchanged. */
     fun wrap(base: Context): Context {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-        val tag = storedTag(base).ifBlank { return base }
+        val hasExplicitChoice = base.getSharedPreferences(PREFS, Context.MODE_PRIVATE).contains(KEY_TAG)
+        val tag = storedTag(base).ifBlank { if (hasExplicitChoice) return base else "id" }
         val locale = Locale.forLanguageTag(tag)
         Locale.setDefault(locale)
         val config = Configuration(base.resources.configuration)
@@ -102,6 +104,19 @@ object AppLanguage {
 
     fun init(application: Context) {
         appContext = application
+        val prefs = application.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(KEY_DEFAULT_LANGUAGE_INITIALIZED, false)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val manager = application.getSystemService(android.app.LocaleManager::class.java)
+                if (manager?.applicationLocales?.isEmpty != false) {
+                    manager?.applicationLocales = LocaleList.forLanguageTags("id")
+                }
+            } else if (!prefs.contains(KEY_TAG)) {
+                prefs.edit().putString(KEY_TAG, "id").apply()
+            }
+            prefs.edit().putBoolean(KEY_DEFAULT_LANGUAGE_INITIALIZED, true).apply()
+            cachedTag = null
+        }
     }
 
     fun attach(activity: Activity) {

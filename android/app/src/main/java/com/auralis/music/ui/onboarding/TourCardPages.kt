@@ -37,10 +37,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.auralis.music.ui.theme.LocalReducedMotion
 
-internal const val AURALIS_GITHUB_URL = "https://github.com/Shreyanshh071/Auralis"
-internal const val AURALIS_LICENSE_URL = "$AURALIS_GITHUB_URL/blob/main/LICENSE"
-internal const val AURALIS_CHAI_URL = "https://www.buymeachai.in/shreyanshh071"
-internal const val AURALIS_DISCORD_URL = "https://discord.gg/6Q2YKz73S"
+internal const val AULY_GITHUB_URL = "https://github.com/nztools-rehan/Aulymusiic"
+internal const val AULY_LICENSE_URL = "$AULY_GITHUB_URL/blob/main/LICENSE"
+internal const val AULY_ISSUES_URL = "$AULY_GITHUB_URL/issues"
+
 
 /** Trailing control of a tour card: a chevron for links, a switch for permissions, or nothing. */
 internal sealed interface TourCardTrailing {
@@ -136,43 +136,43 @@ internal fun Context.openTourLink(url: String) {
     }
 }
 
-/** What Auralis offers, with its licence and source one tap away. */
+/** Fitur utama AulyMusic. */
 @Composable
 internal fun TourFeaturesPage(ink: Color, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val cards = remember(context) {
         listOf(
-            TourCard(Icons.Rounded.FormatAlignCenter, TourTiles.Pink, "Smart lyrics",
-                "Synced, word-by-word lyrics for millions of songs.", TourCardTrailing.None),
-            TourCard(Icons.Rounded.Download, TourTiles.Green, "Offline playback",
-                "Tap ⋮ beside a song or playlist → Download. Play it from Library, even without internet.", TourCardTrailing.None),
-            TourCard(Icons.Rounded.Hd, TourTiles.Orange, "Premium quality",
-                "Stream and download in the best quality available.", TourCardTrailing.None),
-            TourCard(Icons.Rounded.Update, TourTiles.Blue, "Dynamic updates",
-                "Always up to date with the built-in updater.", TourCardTrailing.None),
-            TourCard(Icons.Rounded.Gavel, TourTiles.Indigo, "License",
+            TourCard(Icons.Rounded.FormatAlignCenter, TourTiles.Pink, "Lirik tersinkron",
+                "Ikuti lirik lagu dengan sinkronisasi yang nyaman.", TourCardTrailing.None),
+            TourCard(Icons.Rounded.Download, TourTiles.Green, "Putar offline",
+                "Unduh lagu atau playlist, lalu putar kapan saja tanpa internet.", TourCardTrailing.None),
+            TourCard(Icons.Rounded.Hd, TourTiles.Orange, "Kualitas audio",
+                "Pilih kualitas streaming dan unduhan sesuai perangkatmu.", TourCardTrailing.None),
+            TourCard(Icons.Rounded.Update, TourTiles.Blue, "Pembaruan AulyMusic",
+                "Dapatkan fitur dan perbaikan terbaru dari AulyMusic.", TourCardTrailing.None),
+            TourCard(Icons.Rounded.Gavel, TourTiles.Indigo, "Lisensi",
                 "GNU General Public License v3.0", TourCardTrailing.None),
-            TourCard(Icons.Rounded.Code, TourTiles.Lavender, "GitHub",
-                "Open-source project", TourCardTrailing.None),
+            TourCard(Icons.Rounded.Code, TourTiles.Lavender, "Kode sumber",
+                "Repositori resmi AulyMusic.", TourCardTrailing.None),
         )
     }
     TourCardList(cards, ink, modifier)
 }
 
-/** Stars, chai and Discord: the ways to help Auralis grow. */
+/** Hubungi pengembang dan lihat proyek AulyMusic. */
 @Composable
 internal fun TourCommunityPage(ink: Color, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val cards = remember(context) {
         listOf(
-            TourCard(Icons.Rounded.Star, TourTiles.Yellow, "Star on GitHub",
-                "Help more people find Auralis by starring the repository.") { context.openTourLink(AURALIS_GITHUB_URL) },
-            TourCard(Icons.Rounded.Forum, TourTiles.Indigo, "Join our Discord",
-                "Get the latest updates and chat with the community.") { context.openTourLink(AURALIS_DISCORD_URL) },
-            TourCard(Icons.Rounded.EmojiFoodBeverage, TourTiles.Coral, "Buy me a chai",
-                "Support development directly.") { context.openTourLink(AURALIS_CHAI_URL) },
+            TourCard(Icons.Rounded.Star, TourTiles.Yellow, "Repositori resmi",
+                "Lihat kode sumber dan perkembangan aplikasi.") { context.openTourLink(AULY_GITHUB_URL) },
+            TourCard(Icons.Rounded.Forum, TourTiles.Indigo, "Laporkan masalah",
+                "Kirim laporan bug atau usulan fitur.") { context.openTourLink(AULY_ISSUES_URL) },
+            TourCard(Icons.Rounded.Code, TourTiles.Coral, "Pengembang",
+                "Dikembangkan oleh Rayhan Dev.", TourCardTrailing.None),
         )
     }
     TourCardList(cards, ink, modifier,
-        footer = "Auralis is free and open source. Every star, message and chai keeps it going.")
+        footer = "AulyMusic dikembangkan oleh Rayhan Dev.")
 }

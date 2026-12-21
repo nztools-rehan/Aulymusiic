@@ -2,7 +2,7 @@ name: Build AulyMusic APK
 
 on:
   push:
-    branches: [main, remove-login-discord-local-library]
+    branches: [main, remove-login-discord-local-library, branding-and-oppo-a12-diagnostics]
   pull_request:
   workflow_dispatch:
 
@@ -35,6 +35,62 @@ jobs:
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - name: Prepare AulyMusic brand images
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+
+          res = Path("android/app/src/main/res")
+          logo_path = Path("logo-dalam-aulymusic.png")
+          icon_path = Path("icon-apl.jpg")
+          if not logo_path.is_file():
+              raise SystemExit("Brand asset missing: expected logo-dalam-aulymusic.png")
+          if not icon_path.is_file():
+              raise SystemExit("Brand asset missing: expected icon-apl.jpg")
+
+          # Keep brand surfaces separate: launcher uses icon-apl.jpg;
+          # splash and in-app brand marks use logo-dalam-aulymusic.png.
+          app_logo = Image.open(logo_path).convert("RGBA")
+          launcher_icon = Image.open(icon_path).convert("RGBA")
+          (res / "drawable").mkdir(parents=True, exist_ok=True)
+          app_logo.save(res / "drawable" / "ic_auralis_logo.png")
+          app_logo.save(res / "drawable" / "ic_auralis_header_logo.png")
+          mipmap = res / "mipmap-mdpi"
+          mipmap.mkdir(parents=True, exist_ok=True)
+          for density, size in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
+              folder = res / f"mipmap-{density}"
+              folder.mkdir(parents=True, exist_ok=True)
+              fitted = ImageOps.fit(launcher_icon, (size, size), method=Image.Resampling.LANCZOS)
+              fitted.save(folder / "ic_launcher.png")
+              fitted.save(folder / "ic_launcher_round.png")
+          for density, size in {"mdpi": 160, "hdpi": 240, "xhdpi": 320, "xxhdpi": 480, "xxxhdpi": 640}.items():
+              folder = res / f"drawable-{density}"
+              folder.mkdir(parents=True, exist_ok=True)
+              fitted = ImageOps.contain(app_logo, (size, size), Image.Resampling.LANCZOS)
+              fitted.save(folder / "ic_auralis_header_logo.png")
+
+          # Android 8+ launchers and APK file managers prefer adaptive icons.
+          # Point both regular and round variants at the exact same uploaded icon.
+          drawable = res / "drawable-nodpi"
+          drawable.mkdir(parents=True, exist_ok=True)
+          ImageOps.contain(launcher_icon, (432, 432), Image.Resampling.LANCZOS).save(
+              drawable / "ic_launcher_foreground_image.png"
+          )
+          adaptive_dir = res / "mipmap-anydpi-v26"
+          adaptive_dir.mkdir(parents=True, exist_ok=True)
+          adaptive_xml = '''<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/black" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground_image" />
+          </adaptive-icon>
+          '''
+          (adaptive_dir / "ic_launcher.xml").write_text(adaptive_xml)
+          (adaptive_dir / "ic_launcher_round.xml").write_text(adaptive_xml)
+
+          PY
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4

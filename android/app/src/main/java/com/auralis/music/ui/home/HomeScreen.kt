@@ -497,7 +497,7 @@ fun HomeScreen(
                                     .border(1.dp, themeOnBackground.copy(alpha = 0.25f), RoundedCornerShape(20.dp))
                                     .clickable {
                                         if (uiState.quickPicks.isNotEmpty()) {
-                                            val shown = uiState.quickPicks.take(16)
+                                            val shown = uiState.quickPicks.take(28)
                                             onTrackClick(shown.first(), shown)
                                         }
                                     }
@@ -512,9 +512,9 @@ fun HomeScreen(
                             }
                         }
 
-                        // Exactly 4 pages of 4 (16 songs), even when more picks were fetched.
+                        // Seven pages of four (up to 28 songs) so the first Home feed has room to explore.
                         val quickPickPages = remember(uiState.quickPicks) {
-                            uiState.quickPicks.take(16).chunked(4)
+                            uiState.quickPicks.take(28).chunked(4)
                         }
                         val quickPicksPagerState = rememberPagerState { quickPickPages.size }
 
@@ -682,6 +682,58 @@ fun HomeScreen(
                             }
                         }
                         Spacer(modifier = Modifier.height(18.dp))
+                    } }
+                }
+
+                if (uiState.dailyDiscover.isNotEmpty()) {
+                    item(key = "home_daily_discover", contentType = "daily_discover") { Column {
+                        Text("Discover today", style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold, color = themePrimary, fontSize = 20.sp,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
+                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            items(uiState.dailyDiscover.map { it.recommendation }.distinctBy { it.id }, key = { it.id }) { track ->
+                                Column(modifier = Modifier.width(120.dp).clip(RoundedCornerShape(12.dp))
+                                    .combinedClickable(onClick = { onTrackClick(track, listOf(track)) },
+                                        onLongClick = { selectedTrackForMenu = track }).padding(4.dp)) {
+                                    ArtworkCard(url = track.thumbnail, fallbackTrack = track,
+                                        modifier = Modifier.size(120.dp).clip(RoundedCornerShape(12.dp)),
+                                        cornerRadius = 12.dp, contentDescription = track.title)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(track.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                                        color = themeOnBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(track.artist, style = MaterialTheme.typography.labelSmall,
+                                        color = themeOnBackground.copy(alpha = .65f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(18.dp))
+                    } }
+                }
+
+                if (uiState.forgottenFavorites.isNotEmpty()) {
+                    item(key = "home_forgotten_favorites", contentType = "forgotten_favorites") { Column {
+                        Text("Rediscover your favorites", style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold, color = themePrimary, fontSize = 20.sp,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
+                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            items(uiState.forgottenFavorites.distinctBy { it.id }, key = { it.id }) { track ->
+                                Column(modifier = Modifier.width(120.dp).clip(RoundedCornerShape(12.dp))
+                                    .combinedClickable(onClick = { onTrackClick(track, listOf(track)) },
+                                        onLongClick = { selectedTrackForMenu = track }).padding(4.dp)) {
+                                    ArtworkCard(url = track.thumbnail, fallbackTrack = track,
+                                        modifier = Modifier.size(120.dp).clip(RoundedCornerShape(12.dp)),
+                                        cornerRadius = 12.dp, contentDescription = track.title)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(track.title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold,
+                                        color = themeOnBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(track.artist, style = MaterialTheme.typography.labelSmall,
+                                        color = themeOnBackground.copy(alpha = .65f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(18.dp))
                     } }
                 }
 
@@ -921,6 +973,31 @@ fun HomeScreen(
                         } }
                         }
                     }
+                }
+                if (uiState.communityPlaylists.isNotEmpty()) {
+                    item(key = "home_playlist_suggestions", contentType = "playlist_suggestions") { Column {
+                        Text("Playlist suggestions", style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold, color = themePrimary, fontSize = 20.sp,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp))
+                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                            items(uiState.communityPlaylists.distinctBy { it.id }, key = { it.id }) { playlist ->
+                                Column(modifier = Modifier.width(132.dp).clip(RoundedCornerShape(14.dp))
+                                    .clickable { onAlbumClick(playlist) }.padding(4.dp)) {
+                                    ArtworkCard(url = playlist.thumbnail ?: "",
+                                        modifier = Modifier.size(132.dp).clip(RoundedCornerShape(14.dp)),
+                                        cornerRadius = 14.dp, contentDescription = playlist.title)
+                                    Spacer(Modifier.height(7.dp))
+                                    Text(playlist.title, style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.Bold, color = themeOnBackground,
+                                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    Text(playlist.author ?: "AulyMusic picks", style = MaterialTheme.typography.labelSmall,
+                                        color = themeOnBackground.copy(alpha = .65f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(22.dp))
+                    } }
                 }
             }
             }
