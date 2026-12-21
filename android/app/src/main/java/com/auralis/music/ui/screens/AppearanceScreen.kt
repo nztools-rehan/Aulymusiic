@@ -110,7 +110,6 @@ fun AppearanceScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var launcherIcon by remember(context) { mutableStateOf(LauncherIcon.current(context)) }
     val scope = rememberCoroutineScope()
     val activityScope = LocalLifecycleOwner.current.lifecycleScope
     val dataStore = remember { AppearanceSettingsDataStore(context.applicationContext) }
@@ -198,12 +197,6 @@ fun AppearanceScreen(
                     subtitle = "${com.auralis.music.ui.i18n.UiLabels.of(settings.appTheme)} • ${com.auralis.music.ui.i18n.UiLabels.of(settings.colorPalette)}",
                     destination = themePush,
                     onClick = { showThemeAndColors = true }
-                )
-                AppearanceClickableItem(
-                    icon = Icons.Default.GridView,
-                    title = str(R.string.appearance_app_icon),
-                    subtitle = str(launcherIcon.label),
-                    onClick = { activeDialog = AppearanceDialogType.APP_ICON }
                 )
                 SettingsNavRow(
                     Icons.Default.Animation,
@@ -576,49 +569,6 @@ fun AppearanceScreen(
 
     // ── OPTION SELECTION DIALOGS ──
     when (activeDialog) {
-        AppearanceDialogType.APP_ICON -> {
-            val changeFailed = str(R.string.app_icon_change_failed)
-            val preferences = remember(context) {
-                context.getSharedPreferences("launcher_icon", android.content.Context.MODE_PRIVATE)
-            }
-            var showNotice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-            LauncherIconPicker(
-                selected = launcherIcon,
-                onSelect = { icon ->
-                    if (icon == launcherIcon) return@LauncherIconPicker
-                    try {
-                        icon.enable(context)
-                        launcherIcon = icon
-                        showNotice = !preferences.getBoolean("hide_refresh_notice", false)
-                    } catch (error: IllegalArgumentException) {
-                        Toast.makeText(context, changeFailed, Toast.LENGTH_SHORT).show()
-                    } catch (error: SecurityException) {
-                        Toast.makeText(context, changeFailed, Toast.LENGTH_SHORT).show()
-                    }
-                },
-                onDismiss = { activeDialog = null }
-            )
-            if (showNotice) {
-                com.auralis.music.ui.components.AuralisAlertDialog(
-                    onDismissRequest = { showNotice = false },
-                    title = { Text(str(R.string.app_icon_refresh_title)) },
-                    text = { Text(str(R.string.app_icon_refresh_message)) },
-                    confirmButton = {
-                        TextButton(onClick = { showNotice = false }) {
-                            Text(str(R.string.got_it))
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = {
-                            preferences.edit().putBoolean("hide_refresh_notice", true).apply()
-                            showNotice = false
-                        }) {
-                            Text(str(R.string.app_icon_hide_notice))
-                        }
-                    }
-                )
-            }
-        }
         AppearanceDialogType.THEME -> {
             AppearanceOptionsDialog(
                 title = str(R.string.theme),
@@ -923,7 +873,6 @@ fun AppearanceScreen(
 }
 
 private enum class AppearanceDialogType {
-    APP_ICON,
     THEME,
     MINI_PLAYER_DESIGN,
     MINI_PLAYER_BG,
