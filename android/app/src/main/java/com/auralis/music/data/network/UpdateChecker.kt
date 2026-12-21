@@ -34,7 +34,7 @@ data class AppRelease(val version: String, val publishedAt: String, val notes: S
 
 object UpdateChecker {
     private const val TAG = "UpdateChecker"
-    private const val GITHUB_REPO = "Shreyanshh071/Auralis"
+    private const val GITHUB_REPO = "nztools-rehan/Aulymusiic"
     // The list, not /releases/latest: the repository also publishes desktop releases, and the one
     // marked Latest may be one of those.
     private const val RELEASES_API = "https://api.github.com/repos/$GITHUB_REPO/releases?per_page=30"
@@ -59,7 +59,7 @@ object UpdateChecker {
             val request = Request.Builder()
                 .url(RELEASES_API)
                 .header("Accept", "application/vnd.github.v3+json")
-                .header("User-Agent", "Auralis-Android-App")
+                .header("User-Agent", "AulyMusic-Android-App")
                 .build()
 
             client.newCall(request).execute().use { response ->
@@ -70,7 +70,7 @@ object UpdateChecker {
                             currentVersion = currentVer,
                             latestVersion = currentVer,
                             releaseTitle = "Up to date",
-                            releaseNotes = "You are currently running the latest version of Auralis."
+                            releaseNotes = "You are currently running the latest version of AulyMusic."
                         )
                     }
                     return@withContext UpdateInfo(
@@ -93,7 +93,7 @@ object UpdateChecker {
                     currentVersion = currentVer,
                     latestVersion = currentVer,
                     releaseTitle = "Up to date",
-                    releaseNotes = "You are currently running the latest version of Auralis."
+                    releaseNotes = "You are currently running the latest version of AulyMusic."
                 )
 
                 UpdateInfo(
@@ -125,7 +125,7 @@ object UpdateChecker {
             val request = Request.Builder()
                 .url("https://api.github.com/repos/$GITHUB_REPO/releases?per_page=30")
                 .header("Accept", "application/vnd.github.v3+json")
-                .header("User-Agent", "Auralis-Android-App")
+                .header("User-Agent", "AulyMusic-Android-App")
                 .build()
             client.newCall(request).execute().use { response ->
                 if (response.isSuccessful) response.body?.string() else null
@@ -239,11 +239,11 @@ object UpdateChecker {
         try {
             val request = Request.Builder()
                 .url(downloadUrl)
-                .header("User-Agent", "Auralis-Android-App")
+                .header("User-Agent", "AulyMusic-Android-App")
                 .build()
 
             val updateDir = File(context.cacheDir, "updates").apply { mkdirs() }
-            val apkFile = File(updateDir, "Auralis-v$versionName.apk")
+            val apkFile = File(updateDir, "AulyMusic-v$versionName.apk")
             if (apkFile.exists()) apkFile.delete()
 
             client.newCall(request).execute().use { response ->
@@ -294,8 +294,8 @@ object UpdateChecker {
         onProgress: (downloadedBytes: Long, totalBytes: Long) -> Unit
     ): File = withContext(Dispatchers.IO) {
         val updateDir = File(context.cacheDir, "updates").apply { mkdirs() }
-        val apkFile = File(updateDir, "Auralis-v$versionName.apk")
-        val partFile = File(updateDir, "Auralis-v$versionName.apk.part")
+        val apkFile = File(updateDir, "AulyMusic-v$versionName.apk")
+        val partFile = File(updateDir, "AulyMusic-v$versionName.apk.part")
         // Older versions' leftovers are never resumed into this one.
         updateDir.listFiles()?.forEach { if (it != apkFile && it != partFile) it.delete() }
         if (apkFile.exists()) {
@@ -311,7 +311,7 @@ object UpdateChecker {
         val already = if (partFile.exists()) partFile.length() else 0L
         val request = Request.Builder()
             .url(downloadUrl)
-            .header("User-Agent", "Auralis-Android-App")
+            .header("User-Agent", "AulyMusic-Android-App")
             .apply { if (already > 0L) header("Range", "bytes=$already-") }
             .build()
         client.newCall(request).execute().use { response ->
@@ -351,12 +351,12 @@ object UpdateChecker {
         apkFile
     }
 
-    /** True when the user still has to allow Auralis to install apps before [installApk] works. */
+    /** True when the user still has to allow AulyMusic to install apps before [installApk] works. */
     fun needsInstallPermission(context: Context): Boolean =
         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O &&
             !context.packageManager.canRequestPackageInstalls()
 
-    /** Opens the system "Install unknown apps" page for Auralis. */
+    /** Opens the system "Install unknown apps" page for AulyMusic. */
     fun openInstallPermissionSettings(context: Context) {
         if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return
         val manageIntent = Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
@@ -369,7 +369,7 @@ object UpdateChecker {
     fun installApk(context: Context, apkFile: File) {
         try {
             if (needsInstallPermission(context)) {
-                Toast.makeText(context, "Please allow Auralis to install unknown apps", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, "Please allow AulyMusic to install unknown apps", Toast.LENGTH_LONG).show()
                 openInstallPermissionSettings(context)
                 return
             }
@@ -436,7 +436,7 @@ object UpdateChecker {
                     "App Updates",
                     android.app.NotificationManager.IMPORTANCE_HIGH
                 ).apply {
-                    description = "Notifications when a new version of Auralis is available"
+                    description = "Notifications when a new version of AulyMusic is available"
                 }
                 notificationManager.createNotificationChannel(channel)
             }
@@ -456,8 +456,8 @@ object UpdateChecker {
             val notification = NotificationCompat.Builder(context, UPDATE_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification_auralis)
                 .setContentTitle("New Update Available: v${updateInfo.latestVersion}")
-                .setContentText("Auralis v${updateInfo.latestVersion} is ready to download.")
-                .setStyle(NotificationCompat.BigTextStyle().bigText("Auralis v${updateInfo.latestVersion} is now available!\n${updateInfo.releaseTitle ?: ""}\nTap to download and install."))
+                .setContentText("AulyMusic v${updateInfo.latestVersion} is ready to download.")
+                .setStyle(NotificationCompat.BigTextStyle().bigText("AulyMusic v${updateInfo.latestVersion} is now available!\n${updateInfo.releaseTitle ?: ""}\nTap to download and install."))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
