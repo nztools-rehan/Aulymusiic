@@ -433,7 +433,10 @@ class MainActivity : ComponentActivity() {
         val audio = com.auralis.music.data.service.AuralisAudioPlayer.getInstance(applicationContext)
         if (islandPrefs.getBoolean("enabled", false) && audio.currentTrack.value != null && audio.isPlaying.value &&
             android.provider.Settings.canDrawOverlays(this)) {
-            runCatching { startService(android.content.Intent(this, com.auralis.music.service.DynamicIslandService::class.java)) }
+            runCatching {
+                val islandIntent = android.content.Intent(this, com.auralis.music.service.DynamicIslandService::class.java)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(islandIntent) else startService(islandIntent)
+            }
         }
         android.util.Log.d("AuralisPlayback", "[MainActivity] onStop")
     }
