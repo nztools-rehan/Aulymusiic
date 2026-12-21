@@ -45,14 +45,16 @@ jobs:
 
           res = Path("android/app/src/main/res")
           logo_path = Path("logo-dalam-aulymusic.png")
-          icon_path = Path("icon-apl.png")
+          icon_path = Path("icon-apl.jpg")
+          if not logo_path.is_file():
+              raise SystemExit("Brand asset missing: expected logo-dalam-aulymusic.png")
           if not icon_path.is_file():
-              raise SystemExit("Brand asset missing: expected icon-apl.png")
+              raise SystemExit("Brand asset missing: expected icon-apl.jpg")
 
-          # Use the exact approved AulyMusic app icon consistently for launcher,
-          # splash screen, and in-app brand mark. Do not substitute the legacy logo.
+          # Keep brand surfaces separate: launcher uses icon-apl.jpg;
+          # splash and in-app brand marks use logo-dalam-aulymusic.png.
+          app_logo = Image.open(logo_path).convert("RGBA")
           launcher_icon = Image.open(icon_path).convert("RGBA")
-          app_logo = launcher_icon.copy()
           (res / "drawable").mkdir(parents=True, exist_ok=True)
           app_logo.save(res / "drawable" / "ic_auralis_logo.png")
           app_logo.save(res / "drawable" / "ic_auralis_header_logo.png")
