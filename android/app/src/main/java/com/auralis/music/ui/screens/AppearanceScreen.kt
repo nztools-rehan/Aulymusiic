@@ -139,7 +139,9 @@ fun AppearanceScreen(
     var showIslandCustomize by remember { mutableStateOf(false) }
 
     androidx.activity.compose.BackHandler(enabled = true) {
-        if (showMotion) {
+        if (showIslandCustomize) {
+            showIslandCustomize = false
+        } else if (showMotion) {
             showMotion = false
         } else if (showSpotifySignIn) {
             showSpotifySignIn = false
@@ -256,7 +258,10 @@ fun AppearanceScreen(
                             val intent = android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                                 android.net.Uri.parse("package:" + context.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
                             context.startActivity(intent)
-                        } else if (!enabled) {
+                        } else if (enabled) {
+                            val serviceIntent = android.content.Intent(context, com.auralis.music.service.DynamicIslandService::class.java)
+                            if (android.os.Build.VERSION.SDK_INT >= 26) context.startForegroundService(serviceIntent) else context.startService(serviceIntent)
+                        } else {
                             context.stopService(android.content.Intent(context, com.auralis.music.service.DynamicIslandService::class.java))
                         }
                     }
@@ -600,12 +605,53 @@ fun AppearanceScreen(
         )
     }
 
+    if (showIslandCustomize) {
+        AlertDialog(
+            onDismissRequest = { showIslandCustomize = false },
+            title = { Text("Customize Dynamic Island", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Shape", fontWeight = FontWeight.SemiBold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("pill" to "Pill", "card" to "Card", "cassette" to "Cassette").forEach { (key, label) ->
+                            FilterChip(
+                                selected = dynamicIslandShape == key,
+                                onClick = {
+                                    dynamicIslandShape = key
+                                    islandPrefs.edit().putString("shape", key).apply()
+                                },
+                                label = { Text(label) }
+                            )
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Show lyrics")
+                            Text("Display the current lyric line instead of artist name.", style = MaterialTheme.typography.bodySmall, color = onSurfaceVariant)
+                        }
+                        Switch(
+                            checked = dynamicIslandLyrics,
+                            onCheckedChange = {
+                                dynamicIslandLyrics = it
+                                islandPrefs.edit().putBoolean("show_lyrics", it).apply()
+                            }
+                        )
+                    }
+                    Text("Position: automatic edge snap. Drag to top or bottom for a horizontal capsule, or to either side for a vertical capsule.", style = MaterialTheme.typography.bodySmall, color = onSurfaceVariant)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showIslandCustomize = false }) { Text("Done") }
+            }
+        )
+    }
+
     // ── OPTION SELECTION DIALOGS ──
     when (activeDialog) {
         AppearanceDialogType.THEME -> {
             AppearanceOptionsDialog(
                 title = str(R.string.theme),
-                options = listOf("Follow system", "Pure AMOLED Black", "Midnight Velvet Dark", "Light Mode", "Dynamic Material You"),
+                options = listOf("Pure AMOLED Black", "Midnight Velvet Dark", "Dynamic Material You"),
                 selectedOption = settings.appTheme,
                 onSelect = {
                     update { copy(appTheme = it) }
