@@ -126,9 +126,9 @@ fun WrappedIntroPage(isVisible: Boolean, onNext: () -> Unit) {
                 // Offset grey copies behind the white title give it a stacked, extruded look.
                 Box(Modifier.padding(horizontal = 16.dp)) {
                     val base = TextStyle(fontFamily = WrappedDisplayFont, fontSize = 50.sp, letterSpacing = 2.sp, textAlign = TextAlign.Center)
-                    AutoResizingText("AURALIS", base.copy(color = Color.DarkGray), Modifier.padding(start = 2.dp, top = 2.dp))
-                    AutoResizingText("AURALIS", base.copy(color = Color.Gray), Modifier.padding(start = 1.dp, top = 1.dp))
-                    AutoResizingText("AURALIS", base.copy(color = Color.White))
+                    AutoResizingText("AULYMUSIC", base.copy(color = Color.DarkGray), Modifier.padding(start = 2.dp, top = 2.dp))
+                    AutoResizingText("AULYMUSIC", base.copy(color = Color.Gray), Modifier.padding(start = 1.dp, top = 1.dp))
+                    AutoResizingText("AULYMUSIC", base.copy(color = Color.White))
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -408,7 +408,7 @@ private fun WrappedCover(year: Int, coverUrls: List<String?>) {
             .padding(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("AURALIS", fontFamily = WrappedDisplayFont, fontSize = 22.sp, color = Color(0xFFE8C27A))
+        Text("AULYMUSIC", fontFamily = WrappedDisplayFont, fontSize = 22.sp, color = Color(0xFFE8C27A))
         Text(str(R.string.wrapped_x, year), fontFamily = WrappedDisplayFont, fontSize = 12.sp, color = Color(0xFFE8C27A).copy(alpha = 0.7f))
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
