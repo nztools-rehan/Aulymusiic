@@ -109,8 +109,10 @@ class DynamicIslandService : Service() {
         fun dp(value: Int) = (value * density).toInt()
         val style = pref().getString("shape", "pill") ?: "pill"
         val radius = when (style) { "card" -> dp(18).toFloat(); "cassette" -> dp(12).toFloat(); else -> dp(40).toFloat() }
+        val savedPosition = pref().getString("position", "top") ?: "top"
+        val vertical = savedPosition == "left" || savedPosition == "right"
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
+            orientation = if (vertical) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14), dp(9), dp(12), dp(9))
             setBackgroundColor(Color.TRANSPARENT)
@@ -147,6 +149,7 @@ class DynamicIslandService : Service() {
         subtitleView = subtitle
         labels.addView(title)
         labels.addView(subtitle)
+        labels.visibility = if (vertical) View.GONE else View.VISIBLE
         root.addView(labels, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         val play = TextView(this).apply {
             text = if (isPlaying) "Ⅱ" else "▶"
@@ -170,14 +173,20 @@ class DynamicIslandService : Service() {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE
         val p = WindowManager.LayoutParams(
-            dp(270), dp(58), type,
+            if (vertical) dp(62) else dp(270), if (vertical) dp(166) else dp(58), type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            val prefs = pref()
-            x = prefs.getInt("x", dp(12))
-            y = prefs.getInt("y", dp(36))
+            val display = resources.displayMetrics
+            val maxX = (display.widthPixels - width).coerceAtLeast(0)
+            val maxY = (display.heightPixels - height - dp(24)).coerceAtLeast(0)
+            when (savedPosition) {
+                "bottom" -> { x = (display.widthPixels - width) / 2; y = maxY }
+                "left" -> { x = 0; y = (display.heightPixels - height) / 2 }
+                "right" -> { x = maxX; y = (display.heightPixels - height) / 2 }
+                else -> { x = (display.widthPixels - width) / 2; y = statusBarHeight() }
+            }
         }
         params = p
         island = root
@@ -226,24 +235,40 @@ class DynamicIslandService : Service() {
 
     private fun snapToAllowedEdge(view: View, p: WindowManager.LayoutParams) {
         val dm = resources.displayMetrics
-        val width = view.width.coerceAtLeast((270 * dm.density).toInt())
-        val height = view.height.coerceAtLeast((58 * dm.density).toInt())
-        val maxX = (dm.widthPixels - width).coerceAtLeast(0)
-        val minY = statusBarHeight()
-        val maxY = (dm.heightPixels - height - (96 * dm.density).toInt()).coerceAtLeast(minY)
-        val leftDistance = p.x
-        val rightDistance = maxX - p.x
-        val topDistance = p.y - minY
-        // Top edge has priority only when the drag ends in the upper third; otherwise snap to side.
-        when {
-            topDistance < dm.heightPixels / 3 -> {
-                p.x = if (p.x + width / 2 < dm.widthPixels / 2) 0 else maxX
-                p.y = minY
-            }
-            leftDistance <= rightDistance -> { p.x = 0; p.y = p.y.coerceIn(minY, maxY) }
-            else -> { p.x = maxX; p.y = p.y.coerceIn(minY, maxY) }
+        val density = dm.density
+        val horizontalWidth = (270 * density).toInt()
+        val horizontalHeight = (58 * density).toInt()
+        val verticalWidth = (62 * density).toInt()
+        val verticalHeight = (166 * density).toInt()
+        val topY = statusBarHeight()
+        val bottomY = (dm.heightPixels - horizontalHeight - 24 * density).toInt().coerceAtLeast(topY)
+        val sideY = ((dm.heightPixels - verticalHeight) / 2).coerceAtLeast(topY)
+        val anchors = listOf(
+            Triple("top", (dm.widthPixels - horizontalWidth) / 2, topY),
+            Triple("bottom", (dm.widthPixels - horizontalWidth) / 2, bottomY),
+            Triple("left", 0, sideY),
+            Triple("right", dm.widthPixels - verticalWidth, sideY)
+        )
+        val currentCenterX = p.x + view.width / 2f
+        val currentCenterY = p.y + view.height / 2f
+        val chosen = anchors.minByOrNull { anchor ->
+            val side = anchor.first == "left" || anchor.first == "right"
+            val targetWidth = if (side) verticalWidth else horizontalWidth
+            val targetHeight = if (side) verticalHeight else horizontalHeight
+            val dx = currentCenterX - (anchor.second + targetWidth / 2f)
+            val dy = currentCenterY - (anchor.third + targetHeight / 2f)
+            dx * dx + dy * dy
+        } ?: anchors.first()
+        val vertical = chosen.first == "left" || chosen.first == "right"
+        island?.apply {
+            orientation = if (vertical) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            getChildAt(1)?.visibility = if (vertical) View.GONE else View.VISIBLE
         }
-        pref().edit().putInt("x", p.x).putInt("y", p.y).apply()
+        p.width = if (vertical) verticalWidth else horizontalWidth
+        p.height = if (vertical) verticalHeight else horizontalHeight
+        p.x = chosen.second.coerceAtLeast(0)
+        p.y = chosen.third.coerceAtLeast(topY)
+        pref().edit().putString("position", chosen.first).putInt("x", p.x).putInt("y", p.y).apply()
         runCatching { windowManager.updateViewLayout(view, p) }
     }
 
