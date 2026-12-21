@@ -146,7 +146,7 @@ fun ArtistPicker(repository: SearchRepository, onComplete: () -> Unit) {
     TourBackdrop {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("AURALIS", color = PickerInk, letterSpacing = 4.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text("AULYMUSIC", color = PickerInk, letterSpacing = 4.sp, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 TourTouchButton("Skip", false, PickerAccent, PickerInk, Modifier.width(72.dp).height(38.dp)) {
                     if (!saving) { OnboardingStore.skipPicker(); onComplete() }
                 }
