@@ -85,7 +85,7 @@ fun AppTour(
     androidx.activity.compose.BackHandler(enabled = hasPreviousPage) { moveTo(pager.settledPage - 1) }
     val ink = Color(0xFFF0F2F7)
     val accent = Color(0xFF39D6C5)
-    val titles = listOf("Welcome to AulyMusic.", "Your player, your vibe.", "Choose your atmosphere.", "Make the interface yours.", "Sound without compromise.", "Lyrics that move with you.", "More than just listening.", "Your music, your rules.", "Built for music lovers.", "Tune your listening region.")
+    val titles = listOf("Welcome to your music space.", "Every beat, your way.", "Set the mood for listening.", "Shape the look and feel.", "Find your sound quality.", "Follow every lyric.", "Share the moment with friends.", "Make playback work for you.", "A little more than a music player.", "Choose your music region.")
     val hints = listOf("Let’s set up your listening space in a few quick steps.", "Preview playback, the queue and your controls. Nothing will play yet.", "Pick a look that feels right for your music.", "Explore the visual styles and save the one you like.", "Set the streaming quality that fits your connection.", "Choose how lyrics appear while your song plays.", "Explore the tools that make AulyMusic more personal.", "Choose optional permissions. You can change these later.", "AulyMusic is made for people who love discovering and collecting music.", "Set your music region and language before choosing your favourite artists.")
     TourBackdrop {
         // Capture the same usable window as the full player, before tour chrome takes space.
