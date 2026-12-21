@@ -42,13 +42,13 @@ class DynamicIslandService : Service() {
     private var titleView: TextView? = null
     private var subtitleView: TextView? = null
     private var playView: TextView? = null
-    private var vinylView: TextView? = null
+    private var vinylView: View? = null
+    private var cassetteReelView: CassetteReelView? = null
     private var params: WindowManager.LayoutParams? = null
     private var lastTrack: Track? = null
     private var isPlaying = false
     private var lyricLines: List<com.auralis.music.domain.model.LyricLine> = emptyList()
-    private var vinylAnimator: android.animation.ObjectAnimator? = null
-    private var downX = 0f
+        private var downX = 0f
     private var downY = 0f
     private var startX = 0
     private var startY = 0
@@ -84,13 +84,8 @@ class DynamicIslandService : Service() {
             player.isPlaying.collectLatest { playing ->
                 isPlaying = playing
                 playView?.text = if (playing) "Ⅱ" else "▶"
-                vinylView?.alpha = if (playing) 1f else .55f
-                if (playing) {
-                    if (vinylAnimator == null) {
-                        vinylAnimator = android.animation.ObjectAnimator.ofFloat(vinylView, View.ROTATION, 0f, 360f).apply { duration = 4200L; repeatCount = android.animation.ValueAnimator.INFINITE }
-                    }
-                    vinylAnimator?.start()
-                } else vinylAnimator?.pause()
+                vinylView?.alpha = if (playing) 1f else .72f
+                cassetteReelView?.setPlaying(playing)
             }
         }
         scope.launch {
@@ -123,14 +118,18 @@ class DynamicIslandService : Service() {
             }
             elevation = dp(8).toFloat()
         }
-        val vinyl = TextView(this).apply {
-            text = if (style == "cassette") "▣" else "◉"
-            textSize = 22f
-            setTextColor(Color.rgb(69, 221, 202))
-            typeface = Typeface.DEFAULT_BOLD
+        val vinyl: View = if (style == "cassette") {
+            CassetteReelView(this).also { cassetteReelView = it }
+        } else {
+            TextView(this).apply {
+                text = "◉"
+                textSize = 22f
+                setTextColor(Color.rgb(69, 221, 202))
+                typeface = Typeface.DEFAULT_BOLD
+            }
         }
         vinylView = vinyl
-        root.addView(vinyl, LinearLayout.LayoutParams(dp(32), dp(32)))
+        root.addView(vinyl, LinearLayout.LayoutParams(dp(38), dp(32)))
         val labels = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(7), 0, dp(8), 0) }
         val title = TextView(this).apply {
             text = lastTrack?.title ?: "AulyMusic"
@@ -301,11 +300,79 @@ class DynamicIslandService : Service() {
     override fun onDestroy() {
         island?.let { runCatching { windowManager.removeView(it) } }
         island = null
-        vinylAnimator?.cancel()
-        vinylAnimator = null
+        cassetteReelView?.setPlaying(false)
+        cassetteReelView = null
         scope.cancel()
         super.onDestroy()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+}
+
+
+/** A tiny cassette illustration with two independently drawn spinning reels. */
+private class CassetteReelView(context: Context) : View(context) {
+    private val shell = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(35, 43, 58) }
+    private val face = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(82, 96, 118) }
+    private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(14, 20, 32) }
+    private val reel = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(205, 222, 232) }
+    private val hub = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(36, 194, 190) }
+    private val tape = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(22, 28, 42); strokeWidth = 2.2f; style = Paint.Style.STROKE }
+    private var angle = 0f
+    private var animator: ValueAnimator? = null
+
+    fun setPlaying(playing: Boolean) {
+        if (playing) {
+            if (animator == null) {
+                animator = ValueAnimator.ofFloat(0f, 360f).apply {
+                    duration = 1900L
+                    repeatCount = ValueAnimator.INFINITE
+                    interpolator = LinearInterpolator()
+                    addUpdateListener {
+                        angle = it.animatedValue as Float
+                        invalidate()
+                    }
+                }
+            }
+            if (animator?.isStarted != true) animator?.start() else animator?.resume()
+        } else animator?.pause()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        val outer = RectF(w * .035f, h * .07f, w * .965f, h * .93f)
+        canvas.drawRoundRect(outer, h * .16f, h * .16f, shell)
+        val inner = RectF(w * .09f, h * .14f, w * .91f, h * .86f)
+        canvas.drawRoundRect(inner, h * .11f, h * .11f, face)
+        canvas.drawRoundRect(w * .22f, h * .22f, w * .78f, h * .39f, h * .045f, h * .045f, label)
+        canvas.drawCircle(w * .50f, h * .30f, h * .025f, hub)
+        val cy = h * .61f
+        val radius = h * .19f
+        val centers = listOf(w * .32f, w * .68f)
+        centers.forEach { cx ->
+            canvas.drawCircle(cx, cy, radius * 1.18f, label)
+            canvas.drawCircle(cx, cy, radius, reel)
+            canvas.drawCircle(cx, cy, radius * .29f, hub)
+            canvas.save()
+            canvas.rotate(angle, cx, cy)
+            val spoke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = Color.rgb(48, 65, 82)
+                strokeWidth = h * .035f
+                strokeCap = Paint.Cap.ROUND
+            }
+            repeat(3) { index ->
+                val a = Math.toRadians((index * 120.0))
+                val x1 = cx + kotlin.math.cos(a).toFloat() * radius * .34f
+                val y1 = cy + kotlin.math.sin(a).toFloat() * radius * .34f
+                val x2 = cx + kotlin.math.cos(a).toFloat() * radius * .78f
+                val y2 = cy + kotlin.math.sin(a).toFloat() * radius * .78f
+                canvas.drawLine(x1, y1, x2, y2, spoke)
+            }
+            canvas.restore()
+        }
+        canvas.drawLine(w * .32f, cy, w * .68f, cy, tape)
+        canvas.drawRoundRect(w * .40f, h * .78f, w * .60f, h * .84f, h * .025f, h * .025f, label)
+    }
 }
