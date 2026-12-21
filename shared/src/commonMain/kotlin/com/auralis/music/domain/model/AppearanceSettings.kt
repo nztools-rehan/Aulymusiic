@@ -118,7 +118,7 @@ enum class LyricsAnimationMode(val displayName: String) {
     NONE("None"),
     FADE("Fade"),
     APPLE_MUSIC_V2("Apple Music (Letter by Letter)"),
-    VIVIMUSIC("Auralis Lyrics"),
+    VIVIMUSIC("Auly Flow"),
     METRO_LYRICS("MetroLyrics"),
     SPICY_LYRICS("Spicy Lyrics");
 
@@ -128,8 +128,7 @@ enum class LyricsAnimationMode(val displayName: String) {
             if (name.equals("Beautiful Lyrics", ignoreCase = true) || name.equals("BEAUTIFUL_LYRICS", ignoreCase = true)) return SPICY_LYRICS
             return entries.firstOrNull { it.displayName.equals(name, ignoreCase = true) || it.name.equals(name, ignoreCase = true) }
                 ?: when {
-                    // Removed styles (Glow, Slide, Karaoke, Apple Music, Lyrics V2, the old Auralis
-                    // ones) and the former "ViviMusic" name all open as Auralis Lyrics.
+                    // Removed legacy styles and the former upstream preset name resolve to Auly Flow.
                     name.contains("letter", ignoreCase = true) || name.contains("apple_v2", ignoreCase = true) -> APPLE_MUSIC_V2
                     name.contains("spicy", ignoreCase = true) -> SPICY_LYRICS
                     name.contains("metro", ignoreCase = true) -> METRO_LYRICS
