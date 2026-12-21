@@ -31,8 +31,8 @@
     <string name="app_icon_refresh_title">App icon changed</string>
     <string name="app_icon_refresh_message">Your new icon will appear when your Android launcher refreshes. This can take a little while.</string>
     <string name="app_icon_hide_notice">Don’t show again</string>
-    <string name="package_name">com.auralis.music</string>
-    <string name="custom_url_scheme">com.auralis.music</string>
+    <string name="package_name">com.rehan.aulymusic</string>
+    <string name="custom_url_scheme">com.rehan.aulymusic</string>
     <string name="activity_not_found_for_google_sign_in">Activity not found for Google Sign-In</string>
     <string name="added_x_to_room_queue">Added \"%1$s\" to room queue</string>
     <string name="room_x_x_connected">Room: %1$s (%2$s connected)</string>
@@ -853,7 +853,7 @@
     <string name="update_downloading_title">Downloading update…</string>
     <string name="update_paused_title">Download paused</string>
     <string name="update_ready_title">Update ready to install</string>
-    <string name="update_version_label">AURALIS V%1$s</string>
+    <string name="update_version_label">AULYMUSIC V%1$s</string>
     <string name="update_size_x">Size: %1$s</string>
     <string name="update_downloading_progress">Downloading update · %1$d%%</string>
     <string name="update_downloading_starting">Starting download…</string>
