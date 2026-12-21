@@ -126,14 +126,14 @@
     <string name="downloaded">Downloaded</string>
     <string name="favorite">Favorite</string>
     <string name="options">Options</string>
-    <string name="search_auralis">Search Auralis...</string>
+    <string name="search_auralis">Search AulyMusic...</string>
     <string name="clear_search">Clear search</string>
     <string name="speak_to_search">Speak to search</string>
     <string name="top_songs">Top Songs</string>
     <string name="history">History</string>
     <string name="top_result">Top result</string>
     <string name="update_offer_title">Update available</string>
-    <string name="update_offer_message">Auralis v%1$s is ready to download.</string>
+    <string name="update_offer_message">AulyMusic v%1$s is ready to download.</string>
     <string name="update_offer_update">Update</string>
     <string name="update_offer_later">Later</string>
     <string name="changelog">Changelog</string>
@@ -181,7 +181,7 @@
     <string name="x_recently_played_songs">%1$s recently played songs</string>
     <string name="clear_listening_history">Clear Listening History?</string>
     <string name="this_will_remove_all_played_tracks_from">This will remove all played tracks from your listening history.</string>
-    <string name="auralis_logo">Auralis Logo</string>
+    <string name="auralis_logo">AulyMusic Logo</string>
     <string name="home">Home</string>
     <string name="stats">Stats</string>
     <string name="listen_together">Listen Together</string>
@@ -310,7 +310,7 @@
     <string name="lyrics_not_available">Lyrics not available</string>
     <string name="customize_colors">Customize colors</string>
     <string name="player_background_style">Player background style</string>
-    <string name="auralis">Auralis</string>
+    <string name="auralis">AulyMusic</string>
     <string name="edit_lyric">Edit Lyric</string>
     <string name="background_color">Background color</string>
     <string name="text_color">Text color</string>
@@ -410,7 +410,7 @@
     <string name="audio_output_quality">Audio Output &amp; Quality</string>
     <string name="end_of_song">End of song</string>
     <string name="reset">Reset</string>
-    <string name="auralis_modular_hub">Auralis Modular Hub</string>
+    <string name="auralis_modular_hub">AulyMusic Modular Hub</string>
     <string name="a_dedicated_modular_space_where_custom_a">A dedicated modular space where custom audio, interface, and experimental settings are imported step-by-step.</string>
     <string name="active_imported_settings">Active Imported Settings</string>
     <string name="cloud_sync_google_integration">Cloud Sync &amp; Google Integration</string>
@@ -504,7 +504,7 @@
     <string name="lossless_audio">Lossless Audio</string>
     <string name="cloud_backup_active_label">Cloud Backup Active</string>
     <string name="delete_your_account">Delete your account?</string>
-    <string name="this_permanently_deletes_your_auralis_ac">This permanently deletes your Auralis account and everything backed up to it: </string>
+    <string name="this_permanently_deletes_your_auralis_ac">This permanently deletes your AulyMusic account and everything backed up to it: </string>
     <string name="you_ll_be_asked_to_sign_in_with_google_a">You\'ll be asked to sign in with Google again to confirm it\'s you.</string>
     <string name="deleting">Deleting…</string>
     <string name="unable_to_open_link">Unable to open link</string>
@@ -662,9 +662,9 @@
     <string name="large_text">Large Text</string>
     <string name="small_image">Small Image</string>
     <string name="preview">Preview</string>
-    <string name="auralis_app_logo">Auralis App Logo</string>
+    <string name="auralis_app_logo">AulyMusic App Logo</string>
     <string name="listen_on_youtube_music">Listen on YouTube Music</string>
-    <string name="go_to_auralis">Go to Auralis</string>
+    <string name="go_to_auralis">Go to AulyMusic</string>
     <string name="custom_interval">Custom Interval</string>
     <string name="enter_update_interval_in_seconds_e_g_3_t">Enter update interval in seconds (e.g. 3 to 600):</string>
     <string name="seconds">Seconds</string>
@@ -688,7 +688,7 @@
     <string name="youtube_music">YouTube Music</string>
     <string name="youtube_music_account">YouTube Music Account</string>
     <string name="import_liked_music_and_playlists_directl">Import Liked Music and playlists directly from your YouTube account—including private playlists—without pasting links or setting them to public.</string>
-    <string name="sign_in_to_your_youtube_account_to_pick">Sign in to your YouTube account to pick and import any of your playlists (including private ones) and Liked Music directly into Auralis.</string>
+    <string name="sign_in_to_your_youtube_account_to_pick">Sign in to your YouTube account to pick and import any of your playlists (including private ones) and Liked Music directly into AulyMusic.</string>
     <string name="sign_in_to_youtube">Sign in to YouTube</string>
     <string name="youtube_music_link">YouTube Music Link</string>
     <string name="paste_a_youtube_music_playlist_link_to_i">Paste a YouTube Music playlist link to import songs directly into your library.</string>
@@ -699,11 +699,11 @@
     <string name="import_yt_music_playlist">Import YT Music Playlist</string>
     <string name="tip_make_sure_your_playlist_is_set_to_pu">Tip: Make sure your playlist is set to Public or Unlisted in YouTube Music. Normal YouTube video links are blocked to keep your library pure music.</string>
     <string name="spotify_link">Spotify Link</string>
-    <string name="paste_any_spotify_playlist_album_or_trac">Paste any Spotify playlist, album, or track link to import songs into Auralis.</string>
+    <string name="paste_any_spotify_playlist_album_or_trac">Paste any Spotify playlist, album, or track link to import songs into AulyMusic.</string>
     <string name="paste_open_spotify_com_playlist">Paste open.spotify.com/playlist/...</string>
     <string name="pasted_spotify_link">Pasted Spotify link</string>
     <string name="import_spotify_playlist">Import Spotify Playlist</string>
-    <string name="tip_if_your_playlist_is_private_briefly">Tip: If your playlist is private, briefly toggle it to Public in Spotify to import. Once imported, you can make it Private again anytime — your songs stay saved in Auralis forever!</string>
+    <string name="tip_if_your_playlist_is_private_briefly">Tip: If your playlist is private, briefly toggle it to Public in Spotify to import. Once imported, you can make it Private again anytime — your songs stay saved in AulyMusic forever!</string>
     <string name="your_youtube_music_playlists">Your YouTube Music playlists</string>
     <string name="select_all">Select all</string>
     <string name="private_playlists_included_liked_music_i">Private playlists included. Liked Music is added to your liked songs; importing a playlist you already have updates it.</string>
@@ -833,10 +833,10 @@
     <string name="enable_update_notifications">Enable update notifications</string>
     <string name="check_for_updates_2">Check for updates</string>
     <string name="update_check_x">Update check: %1$s</string>
-    <string name="auralis_is_up_to_date_v_x">Auralis is up to date (v%1$s)</string>
+    <string name="auralis_is_up_to_date_v_x">AulyMusic is up to date (v%1$s)</string>
     <string name="checking_for_updates">Checking for updates...</string>
     <string name="new_version_available">New Version Available</string>
-    <string name="auralis_v_x_is_ready_to_install">Auralis v%1$s is ready to install.</string>
+    <string name="auralis_v_x_is_ready_to_install">AulyMusic v%1$s is ready to install.</string>
     <string name="downloading_update_x">Downloading update... %1$s%%</string>
     <string name="starting_download">Starting download...</string>
     <string name="download_failed_x">Download failed: %1$s</string>
@@ -846,7 +846,7 @@
     <string name="later">Later</string>
     <string name="update_checking_title">Checking for update…</string>
     <string name="update_checking_body">Please wait while we check for the latest features.</string>
-    <string name="update_up_to_date_title">Auralis is up to date</string>
+    <string name="update_up_to_date_title">AulyMusic is up to date</string>
     <string name="update_up_to_date_body">You\'re on the latest version, v%1$s.</string>
     <string name="update_check_failed_title">Couldn\'t check for updates</string>
     <string name="update_available_title">Update available</string>
@@ -859,7 +859,7 @@
     <string name="update_downloading_starting">Starting download…</string>
     <string name="update_paused_progress">Paused at %1$d%%</string>
     <string name="update_ready_body">Downloaded. Install it to finish updating.</string>
-    <string name="update_permission_hint">Allow Auralis to install apps, then tap Install.</string>
+    <string name="update_permission_hint">Allow AulyMusic to install apps, then tap Install.</string>
     <string name="update_download_and_install">Download and install</string>
     <string name="update_install">Install</string>
     <string name="update_resume">Resume</string>
@@ -869,7 +869,7 @@
     <string name="signed_in_to_youtube">Signed in to YouTube</string>
     <string name="not_signed_in_to_youtube">Not signed in to YouTube</string>
     <string name="sign_out_of_youtube">Sign out of YouTube</string>
-    <string name="your_youtube_sign_in_stays_on_this_devic">Your YouTube sign-in stays on this device. Auralis uses it with YouTube for Premium audio, age-restricted music, and your playlists.</string>
+    <string name="your_youtube_sign_in_stays_on_this_devic">Your YouTube sign-in stays on this device. AulyMusic uses it with YouTube for Premium audio, age-restricted music, and your playlists.</string>
     <string name="instrumental">♪ Instrumental ♪</string>
     <string name="sync_offset_x_ms">Sync Offset: %1$sms</string>
     <string name="t_500ms">-500ms</string>
@@ -881,7 +881,7 @@
     <string name="create_playlist_2">Create playlist</string>
     <string name="wrapped_x">WRAPPED %1$s</string>
     <string name="thank_you_for_listening">Thank you for listening</string>
-    <string name="see_you_next_year_on_auralis">See you next year on Auralis</string>
+    <string name="see_you_next_year_on_auralis">See you next year on AulyMusic</string>
     <string name="listen_to_some_music_in_x_and_your_wrapp">Listen to some music in %1$s and your Wrapped will show up here.</string>
     <string name="speak_to_search_2">Speak to Search</string>
     <string name="microphone_permission_required">Microphone permission required</string>
@@ -933,7 +933,7 @@
     <string name="auto_load_more_songs">Auto load more songs</string>
     <string name="add_recommendations_as_your_radio_queue">Keep adding songs related to the current song as any queue runs low</string>
     <string name="stop_music_on_task_clear">Stop music on task clear</string>
-    <string name="stop_playback_when_auralis_is_swiped_awa">Stop playback when Auralis is swiped away from recent apps</string>
+    <string name="stop_playback_when_auralis_is_swiped_awa">Stop playback when AulyMusic is swiped away from recent apps</string>
     <string name="pause_music_when_media_is_muted">Pause music when media is muted</string>
     <string name="pause_when_device_media_volume_reaches_z">Pause when device media volume reaches zero</string>
     <string name="resume_on_bluetooth_connect">Resume on Bluetooth connect</string>
@@ -1039,7 +1039,7 @@
     <string name="opt_artist_name">Artist name</string>
     <string name="opt_album_name">Album name</string>
     <string name="opt_song_title">Song title</string>
-    <string name="opt_auralis">Auralis</string>
+    <string name="opt_auralis">AulyMusic</string>
     <string name="opt_listening">Listening</string>
     <string name="opt_playing">Playing</string>
     <string name="opt_streaming">Streaming</string>
@@ -1055,8 +1055,8 @@
     <string name="opt_trending_hits_2026">Trending Hits 2026</string>
     <string name="opt_youtube_music_playlists">YouTube Music Playlists</string>
     <string name="opt_global_top_liked_songs">Global Top Liked Songs</string>
-    <string name="opt_auralis_default">Auralis (Default)</string>
-    <string name="opt_auralis_fluid">Auralis (Fluid)</string>
+    <string name="opt_auralis_default">AulyMusic (Default)</string>
+    <string name="opt_auralis_fluid">AulyMusic (Fluid)</string>
     <string name="opt_fade">Fade</string>
     <string name="opt_glow">Glow</string>
     <string name="opt_apple_music_letter_by_letter">Apple Music (Letter by Letter)</string>
@@ -1112,7 +1112,7 @@
     <string name="opt_glow_motion">Glow motion</string>
     <string name="opt_liquid_glass">Liquid glass</string>
     <string name="opt_live_mesh">Live Mesh</string>
-    <string name="opt_auralis_lime">Auralis Lime</string>
+    <string name="opt_auralis_lime">AulyMusic Lime</string>
     <string name="opt_crimson_amber">Crimson Amber</string>
     <string name="opt_rose_gold">Rose Gold</string>
     <string name="opt_purple_lilac">Purple Lilac</string>
@@ -1192,8 +1192,8 @@
     <string name="added_x_to_the_room_s_queue">Added \"%1$s\" to the room\'s queue</string>
     <string name="couldn_t_add_x">Couldn\'t add \"%1$s\"</string>
     <string name="couldn_t_load_that_exact_song_here_playi">Couldn\'t load that exact song here — playing our own copy instead</string>
-    <string name="notifications_when_new_auralis_releases">Notifications when new Auralis releases and features are available</string>
-    <string name="media_playback_and_lock_screen_controls">Media playback and lock-screen controls for Auralis</string>
+    <string name="notifications_when_new_auralis_releases">Notifications when new AulyMusic releases and features are available</string>
+    <string name="media_playback_and_lock_screen_controls">Media playback and lock-screen controls for AulyMusic</string>
     <string name="text_plain">text/plain</string>
     <string name="utf_8">UTF-8</string>
     <string name="wrapped_tease_1" formatted="false">I really hope you are not disappointed...</string>
@@ -1204,7 +1204,7 @@
     <string name="wrapped_reveal_3" formatted="false">**%d minutes** is short, sweet, and to the point.</string>
     <string name="wrapped_tease_4" formatted="false">Silence is golden, they say...</string>
     <string name="wrapped_reveal_4" formatted="false">But you preferred **%d minutes** of noise.</string>
-    <string name="wrapped_tease_5" formatted="false">It seems like you found Auralis recently...</string>
+    <string name="wrapped_tease_5" formatted="false">It seems like you found AulyMusic recently...</string>
     <string name="wrapped_reveal_5" formatted="false">And you dedicated **%d minutes** to the tunes.</string>
     <string name="wrapped_tease_6" formatted="false">You have a life outside of music.</string>
     <string name="wrapped_reveal_6" formatted="false">**%d minutes** is a healthy balance. We respect that.</string>
@@ -1293,7 +1293,7 @@
     <string name="lyrics_display">Display</string>
     <string name="lyrics_behaviour">Behaviour</string>
     <string name="import_page_description">Bring your playlists over from YouTube Music, Spotify, Deezer, Tidal, Apple Music, Amazon Music, or a playlist file.</string>
-    <string name="import_link_any_service">Paste a public playlist or album link from any of these services. Auralis recognises which one it is.</string>
+    <string name="import_link_any_service">Paste a public playlist or album link from any of these services. AulyMusic recognises which one it is.</string>
     <string name="import_playlist_link">Playlist link</string>
     <string name="import_link_x">%1$s link</string>
     <string name="import_amazon_tip">Amazon Music often hides playlist songs from other apps. If the import fails, export the playlist to CSV (for example with TuneMyMusic or Soundiiz) and import the file below.</string>
@@ -1336,7 +1336,7 @@
     <string name="lt_slow_link">Slow link</string>
     <string name="lt_room_code">Room code</string>
     <string name="lt_invite">Invite</string>
-    <string name="lt_invite_message">Join my Auralis Listen Together room with code %1$s</string>
+    <string name="lt_invite_message">Join my AulyMusic Listen Together room with code %1$s</string>
     <string name="lt_you">You</string>
     <string name="lt_live">LIVE</string>
     <string name="lt_hosted_by_x">Hosted by %1$s</string>
@@ -1346,7 +1346,7 @@
     <string name="reduce_effects">Battery Saver mode</string>
     <string name="reduce_effects_description">Simplifies glass, blur and animations, pauses animated artwork, and follows Android’s refresh-rate setting.</string>
     <string name="reduce_effects_battery_saver">Use with Android Battery Saver</string>
-    <string name="reduce_effects_battery_saver_description">Enable Auralis Battery Saver mode automatically when Android Battery Saver is on.</string>
+    <string name="reduce_effects_battery_saver_description">Enable AulyMusic Battery Saver mode automatically when Android Battery Saver is on.</string>
     <string name="snowfall_animation">Snowfall animation</string>
     <string name="snowfall_animation_description">Show animated falling snow across the app</string>
     <string name="lt_connect_timeout_x">Couldn\'t start Listen Together. Reason: %1$s</string>
@@ -1397,7 +1397,7 @@
     <string name="unknown_artist">Unknown Artist</string>
     <string name="songs_albums">Songs &amp; Albums</string>
     <string name="various_artists">Various Artists</string>
-    <string name="listen_to_x_on_auralis_music_x_songs_dow">Listen to \'%1$s\' on Auralis Music (%2$s songs)\n\nDownload Auralis App: https://auralis-self-nu.vercel.app/</string>
+    <string name="listen_to_x_on_auralis_music_x_songs_dow">Listen to \'%1$s\' on AulyMusic Music (%2$s songs)\n\nDownload Auralis App: https://auralis-self-nu.vercel.app/</string>
     <string name="spotify">Spotify</string>
     <string name="solid">Solid</string>
     <string name="bluetooth_audio">Bluetooth Audio</string>
@@ -1423,15 +1423,15 @@
     <string name="unlimited">Unlimited</string>
     <string name="glass_dock_and_mini_player_scrolling_dow">Glass on the dock, mini player and pages.</string>
     <string name="glass_dock_and_mini_player_live_blur_nee">Glass dock and mini player. Live blur needs Android 12, so this phone gets a simpler look.</string>
-    <string name="auralis_wrapped_x">Auralis Wrapped %1$s</string>
+    <string name="auralis_wrapped_x">AulyMusic Wrapped %1$s</string>
     <string name="tap_to_listen_2">Tap to listen</string>
     <string name="processing">Processing...</string>
     <string name="listening">Listening...</string>
     <string name="your_youtube_account_is_connected_you_ca">Your YouTube account is connected. You can now download age-restricted music and directly import your YouTube Music playlists—including private ones—without needing to set them to public. (Make sure your account is age-verified on YouTube).</string>
     <string name="couldn_t_finish_signing_in_make_sure_you">Couldn\'t finish signing in. Make sure you completed Google\'s sign-in, then try again.</string>
-    <string name="listen_to_x_by_x_on_auralis_music_downlo">Listen to %1$s by %2$s on Auralis Music\n\nDownload Auralis: https://auralis-self-nu.vercel.app/</string>
-    <string name="check_out_the_album_x_by_x_on_auralis_mu">Check out the album \'%1$s\' by %2$s on Auralis Music!\nhttps://music.youtube.com/playlist?list=%3$s\n\nDownload Auralis App: https://auralis-self-nu.vercel.app/</string>
-    <string name="listen_to_x_on_auralis_music_https_music">Listen to %1$s on Auralis Music\nhttps://music.youtube.com/channel/%2$s\n\nDownload Auralis App: https://auralis-self-nu.vercel.app/</string>
+    <string name="listen_to_x_by_x_on_auralis_music_downlo">Listen to %1$s by %2$s on AulyMusic Music\n\nDownload Auralis: https://auralis-self-nu.vercel.app/</string>
+    <string name="check_out_the_album_x_by_x_on_auralis_mu">Check out the album \'%1$s\' by %2$s on AulyMusic Music!\nhttps://music.youtube.com/playlist?list=%3$s\n\nDownload Auralis App: https://auralis-self-nu.vercel.app/</string>
+    <string name="listen_to_x_on_auralis_music_https_music">Listen to %1$s on AulyMusic Music\nhttps://music.youtube.com/channel/%2$s\n\nDownload Auralis App: https://auralis-self-nu.vercel.app/</string>
     <string name="couldn_t_delete_your_account_x">Couldn\'t delete your account: %1$s</string>
     <string name="liked">Liked</string>
     <string name="x_offline_songs">%1$s offline songs</string>
@@ -1515,13 +1515,13 @@
     <string name="connect_cant_play">Can\'t play audio</string>
     <string name="connect_current_output">Current device</string>
     <string name="connect_sign_in">Sign in to listen across your devices.</string>
-    <string name="connect_no_other_devices">Open Auralis on another device signed in to this account to see it here.</string>
+    <string name="connect_no_other_devices">Open AulyMusic on another device signed in to this account to see it here.</string>
     <string name="connect_phone_sound_output">Sound output on this phone</string>
     <string name="connect_devices">Devices</string>
     <string name="connect_close_mini_player_blocked">Switch playback to this phone or close the PC app to close the mini player.</string>
 
     <!-- Native account and playlist import pages -->
-    <string name="account_ui_listener">Auralis Listener</string>
+    <string name="account_ui_listener">AulyMusic Listener</string>
     <string name="account_ui_cloud_active">Cloud Sync Active</string>
     <string name="account_ui_local_library">Local library</string>
     <string name="account_ui_stored">%1$s stored</string>
@@ -1536,7 +1536,7 @@
     <string name="account_ui_disconnect_description">Switch library profile or sign out</string>
     <string name="account_ui_delete_data">Delete Account &amp; Data</string>
     <string name="account_ui_delete_description">Permanently delete your account and backed-up data</string>
-    <string name="account_ui_version">Auralis Native Client · v%1$s</string>
+    <string name="account_ui_version">AulyMusic Native Client · v%1$s</string>
     <string name="account_ui_connected">Connected</string>
     <string name="account_ui_unlinked">Unlinked</string>
     <string name="account_ui_age_access">Age-restricted music with a YouTube age-verified account</string>
@@ -1559,10 +1559,10 @@
     <string name="account_ui_spotify_link_tip">Spotify links can import public playlists, albums, or tracks. Connect your account above to import private playlists and Liked Songs.</string>
     <string name="account_ui_transfer_status">Transfer status</string>
     <string name="account_ui_disconnect_confirmation_title">Disconnect account?</string>
-    <string name="account_ui_disconnect_confirmation_message">You will be signed out of Auralis and taken to the sign-in screen. Your account will not be deleted.</string>
-    <string name="connect_presence_channel">Auralis Connect</string>
+    <string name="account_ui_disconnect_confirmation_message">You will be signed out of AulyMusic and taken to the sign-in screen. Your account will not be deleted.</string>
+    <string name="connect_presence_channel">AulyMusic Connect</string>
     <string name="connect_presence_title">Available on your devices</string>
-    <string name="connect_presence_description">Ready to receive music. Close Auralis from Recents to disconnect.</string>
+    <string name="connect_presence_description">Ready to receive music. Close AulyMusic from Recents to disconnect.</string>
     <string name="latest_album">Latest album</string>
     <string name="latest_single">Latest single</string>
     <string name="pin_to_library">Pin to Library</string>
