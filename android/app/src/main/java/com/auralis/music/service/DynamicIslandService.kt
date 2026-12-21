@@ -200,7 +200,20 @@ class DynamicIslandService : Service() {
                 return true
             }
             MotionEvent.ACTION_UP -> {
-                if (dragged) snapToAllowedEdge(view, p) else view.performClick()
+                if (dragged) {
+                    snapToAllowedEdge(view, p)
+                } else {
+                    val density = resources.displayMetrics.density
+                    when {
+                        event.x >= view.width - 34 * density -> player.next()
+                        event.x >= view.width - 82 * density -> player.togglePlayPause()
+                        else -> {
+                            val launch = packageManager.getLaunchIntentForPackage(packageName)
+                            launch?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                            if (launch != null) startActivity(launch)
+                        }
+                    }
+                }
                 return true
             }
         }
