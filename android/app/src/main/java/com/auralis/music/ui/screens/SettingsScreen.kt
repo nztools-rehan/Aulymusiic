@@ -92,7 +92,7 @@ fun SettingsScreen(
                         fontWeight = FontWeight.ExtraBold
                     )
                     Text(
-                        "Make it yours.",
+                        "Tune your listening space.",
                         color = MaterialTheme.colorScheme.onBackground,
                         fontSize = 27.sp,
                         lineHeight = 31.sp,
