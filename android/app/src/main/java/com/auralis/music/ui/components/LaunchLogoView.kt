@@ -225,8 +225,6 @@ internal class LaunchLogoView(
         removeCallbacks(finishDrawing)
         removeCallbacks(fadeOverlay)
         removeCallbacks(removeOverlay)
-        mark.unregisterAnimationCallback(callback)
-        mark.stop()
         animate().cancel()
         glide?.cancel()
         onRemoved()
