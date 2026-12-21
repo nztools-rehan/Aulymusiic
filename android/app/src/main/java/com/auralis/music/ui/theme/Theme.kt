@@ -1025,15 +1025,11 @@ fun AuralisTheme(
     val context = LocalContext.current
     val systemInDark = isSystemInDarkTheme()
 
-    // 1. Resolve Light / Dark mode
-    val isDark = when (appearanceSettings.appTheme) {
-        "Light Mode", "Light" -> false
-        "Pure AMOLED Black", "AMOLED", "Midnight Velvet Dark", "Dark Mode", "Dark" -> true
-        "Dynamic Material You", "Follow system", "System" -> systemInDark
-        else -> systemInDark
-    }
+    // AulyMusic is intentionally dark-only. Ignore legacy Auralis light/system preferences.
+    val isDark = true
 
-    val isAmoled = appearanceSettings.appTheme == "Pure AMOLED Black" || appearanceSettings.appTheme == "AMOLED"
+    // Keep the deep-black appearance from the AulyMusic reference design.
+    val isAmoled = true
 
     // 2. Resolve Dynamic vs Static palette selection
     val isCuratedPalette = remember(appearanceSettings.colorPalette) {
