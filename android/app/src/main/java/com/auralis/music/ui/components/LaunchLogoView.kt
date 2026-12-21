@@ -2,8 +2,6 @@ package com.auralis.music.ui.components
 
 import android.animation.ValueAnimator
 import android.content.Context
-import android.graphics.drawable.Animatable2
-import android.graphics.drawable.AnimatedVectorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.SystemClock
@@ -75,10 +73,9 @@ internal class LaunchLogoView(
     private val onHeaderHandoff: () -> Unit = {},
     private val onRemoved: () -> Unit
 ) : FrameLayout(context) {
-    private val mark = (context.getDrawable(R.drawable.launch_mark_animated) as AnimatedVectorDrawable).mutate()
-        as AnimatedVectorDrawable
+    // Use the real AulyMusic brand mark on the splash instead of the inherited Auralis “A”.
     private val icon = ImageView(context).apply {
-        setImageDrawable(mark)
+        setImageResource(R.drawable.ic_auralis_logo)
         scaleType = ImageView.ScaleType.FIT_CENTER
     }
     private var requested = false
@@ -118,23 +115,17 @@ internal class LaunchLogoView(
                 // Reduced motion still presents the complete identity, rather than just three dots.
                 postDelayed(finishDrawing, 160L)
             } else {
-                mark.start()
-                // A missing platform callback must show the final mark, never cut off its drawing.
-                postDelayed(finishDrawing, (850L * scale.coerceAtLeast(1f)).toLong() + 1_000L)
+                // Hold the full AulyMusic logo briefly, then hand off to the first app frame.
+                postDelayed(finishDrawing, (850L * scale.coerceAtLeast(1f)).toLong())
             }
         }
     }
-    private val callback = object : Animatable2.AnimationCallback() {
-        override fun onAnimationEnd(drawable: Drawable?) { completeDrawing() }
-    }
-
     init {
         setBackgroundColor(context.getColor(R.color.launch_background))
         isClickable = true
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         val side = (288f * resources.displayMetrics.density).toInt()
         addView(icon, LayoutParams(side, side, Gravity.CENTER))
-        mark.registerAnimationCallback(callback)
     }
 
     fun reveal() {
@@ -164,9 +155,7 @@ internal class LaunchLogoView(
         if (finished || detached) return
         finished = true
         removeCallbacks(finishDrawing)
-        mark.unregisterAnimationCallback(callback)
-        mark.stop()
-        icon.setImageResource(R.drawable.launch_mark_complete)
+        icon.setImageResource(R.drawable.ic_auralis_logo)
         completedAt = SystemClock.uptimeMillis()
         onDrawingComplete?.invoke()
         fadeIfReady()
