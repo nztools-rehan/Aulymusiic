@@ -18,6 +18,7 @@ object ChartsArtistsSource {
 
     /** Search terms used only if charts cannot load; results still come from real artist searches. */
     fun fallbackNames(country: String): List<String> = when (country.uppercase()) {
+        "ID" -> listOf("Tulus", "Hindia", "Nadin Amizah", "Mahalini", "Bernadya", "Pamungkas", "Juicy Luicy", "Rizky Febian", "Tiara Andini", "Lyodra", "NOAH", "Sheila On 7", "Dewa 19", "Fourtwnty", "Sal Priadi", "Idgitaf")
         "IN" -> listOf("Arijit Singh", "Shreya Ghoshal", "Karan Aujla", "A R Rahman", "Diljit Dosanjh", "Sunidhi Chauhan")
         "KR" -> listOf("BTS", "BLACKPINK", "IU", "SEVENTEEN", "TWICE", "aespa")
         "JP" -> listOf("YOASOBI", "Ado", "Kenshi Yonezu", "Fujii Kaze", "Mrs. GREEN APPLE", "LiSA")
