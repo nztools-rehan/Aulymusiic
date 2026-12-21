@@ -70,8 +70,8 @@ import kotlin.random.Random
 /** Wide display face used for Wrapped headlines and the big outlined numbers. */
 val WrappedDisplayFont = FontFamily(Font(R.font.bbh_bartle_regular, FontWeight.Normal))
 
-// Taken from the Auralis logo: near-black brown base, light and dark browns, black, a little dark gold.
-private val BaseColor = Color(0xFF120B07)
+// AulyMusic's midnight-violet and electric-cyan visual identity.
+private val BaseColor = Color(0xFF070812)
 
 /** A soft colour glow that wanders on its own looping path. Positions and radius are fractions of width/height. */
 private class Glow(
@@ -92,12 +92,12 @@ private class Glow(
 }
 
 private val Glows = listOf(
-    Glow(Color(0xFF4A2C15), 0.85f, 1.00f, 0.70f, 0.25f, 0.30f, 0.20f, 1, 2, 0.0f, 1.0f), // dark brown
-    Glow(Color(0xFFA0703F), 0.55f, 0.85f, 0.30f, 0.35f, 0.30f, 0.25f, 2, 1, 2.1f, 0.3f), // light brown
-    Glow(Color(0xFFC9971C), 0.32f, 0.75f, 0.60f, 0.75f, 0.35f, 0.20f, 1, 3, 4.0f, 2.2f), // dark gold
-    Glow(Color(0xFF7A4E26), 0.60f, 0.90f, 0.25f, 0.85f, 0.25f, 0.15f, 3, 2, 1.3f, 5.0f), // caramel
+    Glow(Color(0xFF342A85), 0.85f, 1.00f, 0.70f, 0.25f, 0.30f, 0.20f, 1, 2, 0.0f, 1.0f), // dark brown
+    Glow(Color(0xFF1C4F8C), 0.55f, 0.85f, 0.30f, 0.35f, 0.30f, 0.25f, 2, 1, 2.1f, 0.3f), // light brown
+    Glow(Color(0xFF00A8B8), 0.32f, 0.75f, 0.60f, 0.75f, 0.35f, 0.20f, 1, 3, 4.0f, 2.2f), // dark gold
+    Glow(Color(0xFF5138A8), 0.60f, 0.90f, 0.25f, 0.85f, 0.25f, 0.15f, 3, 2, 1.3f, 5.0f), // caramel
     Glow(Color(0xFF050302), 0.75f, 0.80f, 0.50f, 0.55f, 0.40f, 0.30f, 2, 3, 3.3f, 0.7f), // black
-    Glow(Color(0xFFE6B45A), 0.16f, 0.55f, 0.50f, 0.45f, 0.45f, 0.35f, 3, 1, 5.2f, 3.9f)  // gold highlight
+    Glow(Color(0xFF8C7BFF), 0.16f, 0.55f, 0.50f, 0.45f, 0.45f, 0.35f, 3, 1, 5.2f, 3.9f)  // gold highlight
 )
 
 private val SheenStops = arrayOf(
