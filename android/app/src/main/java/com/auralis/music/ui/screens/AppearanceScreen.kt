@@ -158,6 +158,15 @@ fun AppearanceScreen(
         }
     }
 
+    LaunchedEffect(settings.appTheme) {
+        if (settings.appTheme.equals("Follow system", ignoreCase = true) ||
+            settings.appTheme.equals("Light Mode", ignoreCase = true) ||
+            settings.appTheme.equals("Dynamic Material You", ignoreCase = true)
+        ) {
+            update { copy(appTheme = "Midnight Velvet Dark") }
+        }
+    }
+
     LaunchedEffect(settings.playerBackgroundStyle) {
         if (PlayerBackgroundStyle.fromKey(settings.playerBackgroundStyle) == PlayerBackgroundStyle.APPLE_MUSIC) {
             update { copy(playerBackgroundStyle = PlayerBackgroundStyle.GRADIENT.displayName) }
@@ -651,7 +660,7 @@ fun AppearanceScreen(
         AppearanceDialogType.THEME -> {
             AppearanceOptionsDialog(
                 title = str(R.string.theme),
-                options = listOf("Pure AMOLED Black", "Midnight Velvet Dark", "Dynamic Material You"),
+                options = listOf("Pure AMOLED Black", "Midnight Velvet Dark"),
                 selectedOption = settings.appTheme,
                 onSelect = {
                     update { copy(appTheme = it) }
