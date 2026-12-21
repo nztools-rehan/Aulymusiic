@@ -78,7 +78,7 @@ private fun rememberShown(isVisible: Boolean, delayMs: Long = 0): Boolean {
 
 private fun minutesOf(ms: Long) = ms / 60_000L
 
-private fun minutesLabel(minutes: Long) = if (minutes == 1L) "1 minute" else "$minutes minutes"
+private fun minutesLabel(minutes: Long) = if (minutes == 1L) "1 menit" else "$minutes menit"
 
 @Composable
 private fun DisplayTitle(text: String, fontSize: Int = 40) {
