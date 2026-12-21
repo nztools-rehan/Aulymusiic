@@ -48,22 +48,5 @@ class AppUpdateWorker(
         }
     }
 
-    override suspend fun doWork(): Result {
-        return try {
-            val updaterStore = UpdaterDataStore(applicationContext)
-            val settings = updaterStore.settingsFlow.first()
-
-            if (settings.autoCheckUpdates && settings.enableNotifications) {
-                val updateInfo = UpdateChecker.checkForUpdates(applicationContext)
-                if (updateInfo.hasUpdate) {
-                    Log.d(TAG, "Background update check found new version: v${updateInfo.latestVersion}")
-                    UpdateChecker.notifyOnce(applicationContext, updateInfo)
-                }
-            }
-            Result.success()
-        } catch (e: Exception) {
-            Log.w(TAG, "Background update check failed: ${e.message}")
-            Result.retry()
-        }
-    }
+    override suspend fun doWork(): Result = Result.success()
 }
