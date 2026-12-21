@@ -42,6 +42,8 @@ class DynamicIslandService : Service() {
     private var params: WindowManager.LayoutParams? = null
     private var lastTrack: Track? = null
     private var isPlaying = false
+    private var lyricLines: List<com.auralis.music.domain.model.LyricLine> = emptyList()
+    private var vinylAnimator: android.animation.ObjectAnimator? = null
     private var downX = 0f
     private var downY = 0f
     private var startX = 0
@@ -58,7 +60,19 @@ class DynamicIslandService : Service() {
             player.currentTrack.collectLatest { track ->
                 lastTrack = track
                 titleView?.text = track?.title ?: "AulyMusic"
-                subtitleView?.text = if (showLyricsPreview()) "♫  ${track?.artist.orEmpty()}" else track?.artist.orEmpty()
+                subtitleView?.text = track?.artist.orEmpty()
+                lyricLines = emptyList()
+                if (track != null && showLyricsPreview()) {
+                    scope.launch {
+                        val result = runCatching {
+                            com.auralis.music.data.network.LyricsClient().getLyrics(track.title, track.artist, track.duration.takeIf { it > 0 })
+                        }.getOrNull()
+                        if (lastTrack?.id == track.id) {
+                            lyricLines = result?.lines.orEmpty()
+                            updateSubtitle(0L)
+                        }
+                    }
+                }
                 if (track == null) stopSelf()
             }
         }
@@ -67,12 +81,25 @@ class DynamicIslandService : Service() {
                 isPlaying = playing
                 playView?.text = if (playing) "Ⅱ" else "▶"
                 vinylView?.alpha = if (playing) 1f else .55f
+                if (playing) {
+                    if (vinylAnimator == null) {
+                        vinylAnimator = android.animation.ObjectAnimator.ofFloat(vinylView, View.ROTATION, 0f, 360f).apply { duration = 4200L; repeatCount = android.animation.ValueAnimator.INFINITE }
+                    }
+                    vinylAnimator?.start()
+                } else vinylAnimator?.pause()
             }
+        }
+        scope.launch {
+            player.playbackPositionMs.collectLatest { position -> updateSubtitle(position) }
         }
     }
 
     private fun pref() = getSharedPreferences("auly_dynamic_island", Context.MODE_PRIVATE)
     private fun showLyricsPreview() = pref().getBoolean("show_lyrics", false)
+    private fun updateSubtitle(positionMs: Long) {
+        val lyric = if (showLyricsPreview()) lyricLines.lastOrNull { it.time <= positionMs }?.text else null
+        subtitleView?.text = lyric?.takeIf { it.isNotBlank() } ?: lastTrack?.artist.orEmpty()
+    }
     private fun createIsland() {
         val density = resources.displayMetrics.density
         fun dp(value: Int) = (value * density).toInt()
@@ -216,6 +243,8 @@ class DynamicIslandService : Service() {
     override fun onDestroy() {
         island?.let { runCatching { windowManager.removeView(it) } }
         island = null
+        vinylAnimator?.cancel()
+        vinylAnimator = null
         scope.cancel()
         super.onDestroy()
     }
