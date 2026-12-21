@@ -135,7 +135,7 @@ fun AppTour(
                 CompositionLocalProvider(com.auralis.music.ui.theme.LocalPreviewMotionActive provides active) {
                 Column(Modifier.fillMaxSize().graphicsLayer().then(pageCache.modifier(isScrolling = { pager.isScrollInProgress }, isNearby = { abs((pager.currentPage - page) + pager.currentPageOffsetFraction) < 1.001f })).padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(12.dp))
-                    Text("LISTENING SETUP  /  ${page + 1} OF 10", fontSize = 10.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold, color = accent, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
+                    Text("AULY SETUP  /  ${page + 1} OF 10", fontSize = 10.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold, color = accent, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp))
                     Text(titles[page], fontSize = 30.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold, color = ink, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
                     Text(hints[page], color = ink.copy(alpha = .66f), fontSize = 14.sp, textAlign = TextAlign.Start, lineHeight = 20.sp, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 14.dp))
                     Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
