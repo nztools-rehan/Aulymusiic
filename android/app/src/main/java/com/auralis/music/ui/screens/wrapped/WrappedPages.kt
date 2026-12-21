@@ -397,7 +397,7 @@ fun WrappedPlaylistPage(
     }
 }
 
-/** 2×2 collage of the year's top artwork under an "AURALIS WRAPPED" banner. */
+/** 2×2 collage of the year's top artwork under an "AULYMUSIC WRAPPED" banner. */
 @Composable
 private fun WrappedCover(year: Int, coverUrls: List<String?>) {
     Column(
