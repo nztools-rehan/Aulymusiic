@@ -70,6 +70,24 @@ jobs:
               fitted = ImageOps.contain(app_logo, (size, size), Image.Resampling.LANCZOS)
               fitted.save(folder / "ic_auralis_header_logo.png")
 
+          # Android 8+ launchers and APK file managers prefer adaptive icons.
+          # Point both regular and round variants at the exact same uploaded icon.
+          drawable = res / "drawable-nodpi"
+          drawable.mkdir(parents=True, exist_ok=True)
+          ImageOps.contain(launcher_icon, (432, 432), Image.Resampling.LANCZOS).save(
+              drawable / "ic_launcher_foreground_image.png"
+          )
+          adaptive_dir = res / "mipmap-anydpi-v26"
+          adaptive_dir.mkdir(parents=True, exist_ok=True)
+          adaptive_xml = '''<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/black" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground_image" />
+          </adaptive-icon>
+          '''
+          (adaptive_dir / "ic_launcher.xml").write_text(adaptive_xml)
+          (adaptive_dir / "ic_launcher_round.xml").write_text(adaptive_xml)
+
           PY
 
       - name: Set up Gradle
