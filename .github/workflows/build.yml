@@ -2,7 +2,7 @@ name: Build AulyMusic APK
 
 on:
   push:
-    branches: [main, remove-login-discord-local-library]
+    branches: [main, remove-login-discord-local-library, branding-and-oppo-a12-diagnostics]
   pull_request:
   workflow_dispatch:
 
@@ -46,13 +46,13 @@ jobs:
           res = Path("android/app/src/main/res")
           logo_path = Path("logo-dalam-aulymusic.png")
           icon_path = Path("icon-apl.png")
-          if not logo_path.is_file():
-              raise SystemExit("Brand asset missing: expected logo-dalam-aulymusic.png")
+          if not icon_path.is_file():
+              raise SystemExit("Brand asset missing: expected icon-apl.png")
 
-          # The in-app brand mark is used on the splash screen and inside the app.
-          app_logo = Image.open(logo_path).convert("RGBA")
-          # The launcher/file icon uses the dedicated app icon when present.
-          launcher_icon = Image.open(icon_path).convert("RGBA") if icon_path.is_file() else app_logo
+          # Use the exact approved AulyMusic app icon consistently for launcher,
+          # splash screen, and in-app brand mark. Do not substitute the legacy logo.
+          launcher_icon = Image.open(icon_path).convert("RGBA")
+          app_logo = launcher_icon.copy()
           (res / "drawable").mkdir(parents=True, exist_ok=True)
           app_logo.save(res / "drawable" / "ic_auralis_logo.png")
           app_logo.save(res / "drawable" / "ic_auralis_header_logo.png")
