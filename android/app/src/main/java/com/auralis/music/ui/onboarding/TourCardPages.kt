@@ -151,7 +151,7 @@ internal fun TourFeaturesPage(ink: Color, modifier: Modifier = Modifier) {
             TourCard(Icons.Rounded.Update, TourTiles.Blue, "Pembaruan AulyMusic",
                 "Dapatkan fitur dan perbaikan terbaru dari AulyMusic.", TourCardTrailing.None),
             TourCard(Icons.Rounded.Gavel, TourTiles.Indigo, "Lisensi",
-                "GNU General Public Lisensi v3.0", TourCardTrailing.None),
+                "GNU General Public License v3.0", TourCardTrailing.None),
             TourCard(Icons.Rounded.Code, TourTiles.Lavender, "Kode sumber",
                 "Repositori resmi AulyMusic.", TourCardTrailing.None),
         )
@@ -165,7 +165,7 @@ internal fun TourCommunityPage(ink: Color, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val cards = remember(context) {
         listOf(
-            TourCard(Icons.Rounded.Star, TourTiles.Yellow, "Star on Kode sumber",
+            TourCard(Icons.Rounded.Star, TourTiles.Yellow, "Repositori resmi",
                 "Lihat kode sumber dan perkembangan aplikasi.") { context.openTourLink(AULY_GITHUB_URL) },
             TourCard(Icons.Rounded.Forum, TourTiles.Indigo, "Laporkan masalah",
                 "Kirim laporan bug atau usulan fitur.") { context.openTourLink(AULY_ISSUES_URL) },
