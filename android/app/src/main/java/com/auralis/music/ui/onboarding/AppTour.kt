@@ -165,7 +165,9 @@ fun AppTour(
                     Spacer(Modifier.height(16.dp))
                     when(page) {
                         1 -> {
-                            TourChoices(PlayerDesign.entries.map { it.displayName }, appearance.playerDesign, accent, ink, columns = 3) { value -> scope.launch {
+                            TourChoices(PlayerDesign.entries.map { it.displayName }, appearance.playerDesign, accent, ink, columns = 3, label = {
+                                when (it) { "Old player" -> "Pemutar klasik"; "New player" -> "Pemutar baru"; "Immersive player" -> "Pemutar imersif"; else -> it }
+                            }) { value -> scope.launch {
                                 appearanceStore.updateSettings(appearance.copy(playerDesign = value, newPlayerDesign = value != "Old player"))
                             } }
                         }
@@ -173,7 +175,7 @@ fun AppTour(
                             val themeKeys = listOf("Dark Mode", "Pure AMOLED Black")
                             val selectedTheme = if (appearance.appTheme.equals("Pure AMOLED Black", true) || appearance.appTheme.equals("AMOLED", true)) "Pure AMOLED Black" else "Dark Mode"
                             TourChoices(themeKeys, selectedTheme, accent, ink, columns = 2,
-                                label = { if (it == "Dark Mode") "Midnight" else "AMOLED" }) { value ->
+                                label = { if (it == "Dark Mode") "Gelap" else "Hitam AMOLED" }) { value ->
                                 scope.launch { appearanceStore.updateSettings(appearance.copy(appTheme = value)) }
                             }
                         }
