@@ -132,6 +132,11 @@ fun AppearanceScreen(
     val spotifySignedIn by com.auralis.music.data.network.SpotifySession.signedIn.collectAsState()
     var showSpotifySignInPrompt by remember { mutableStateOf(false) }
     var showSpotifySignIn by remember { mutableStateOf(false) }
+    val islandPrefs = remember(context) { context.getSharedPreferences("auly_dynamic_island", android.content.Context.MODE_PRIVATE) }
+    var dynamicIslandEnabled by remember { mutableStateOf(islandPrefs.getBoolean("enabled", false)) }
+    var dynamicIslandShape by remember { mutableStateOf(islandPrefs.getString("shape", "pill") ?: "pill") }
+    var dynamicIslandLyrics by remember { mutableStateOf(islandPrefs.getBoolean("show_lyrics", false)) }
+    var showIslandCustomize by remember { mutableStateOf(false) }
 
     androidx.activity.compose.BackHandler(enabled = true) {
         if (showMotion) {
@@ -233,6 +238,34 @@ fun AppearanceScreen(
                     subtitle = str(R.string.snowfall_animation_description),
                     isChecked = settings.snowfallAnimation,
                     onCheckedChange = { update { copy(snowfallAnimation = it) } }
+                )
+            }
+        }
+
+        item(key = "hdr_dynamic_island") {
+            SettingsGroup("DYNAMIC ISLAND") {
+                AppearanceSwitchItem(
+                    icon = Icons.Default.PictureInPictureAlt,
+                    title = "Dynamic Island",
+                    subtitle = "Show a floating mini-player outside AulyMusic",
+                    isChecked = dynamicIslandEnabled,
+                    onCheckedChange = { enabled ->
+                        dynamicIslandEnabled = enabled
+                        islandPrefs.edit().putBoolean("enabled", enabled).apply()
+                        if (enabled && !android.provider.Settings.canDrawOverlays(context)) {
+                            val intent = android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                android.net.Uri.parse("package:" + context.packageName)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            context.startActivity(intent)
+                        } else if (!enabled) {
+                            context.stopService(android.content.Intent(context, com.auralis.music.service.DynamicIslandService::class.java))
+                        }
+                    }
+                )
+                AppearanceClickableItem(
+                    icon = Icons.Default.GraphicEq,
+                    title = "Customize Dynamic Island",
+                    subtitle = "${dynamicIslandShape.replaceFirstChar { it.uppercase() }} · ${if (dynamicIslandLyrics) "Lyrics preview on" else "Artist info"}",
+                    onClick = { showIslandCustomize = true }
                 )
             }
         }
