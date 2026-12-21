@@ -45,7 +45,7 @@ jobs:
 
           res = Path("android/app/src/main/res")
           logo_path = Path("logo-dalam-aulymusic.png")
-          icon_path = Path("logo/icon-apl.png")
+          icon_path = Path("icon-apl.png")
           if not logo_path.is_file():
               raise SystemExit("Brand asset missing: expected logo-dalam-aulymusic.png")
 
