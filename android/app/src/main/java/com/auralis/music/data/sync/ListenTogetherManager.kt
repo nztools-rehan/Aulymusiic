@@ -224,8 +224,10 @@ private suspend fun clearSubcollection(roomDoc: com.google.firebase.firestore.Do
 }
 
 class ListenTogetherManager(
-    private val auth: FirebaseAuth = FirebaseAuth.getInstance(),
-    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+    // Firebase is optional in local-only builds. Resolve SDK clients only when the
+    // Firestore-backed room path is actually used, not while creating the ViewModel.
+    private val auth: FirebaseAuth by lazy(LazyThreadSafetyMode.NONE) { FirebaseAuth.getInstance() },
+    private val firestore: FirebaseFirestore by lazy(LazyThreadSafetyMode.NONE) { FirebaseFirestore.getInstance() }
 ) {
     companion object {
         private val _activeRoomCodeFlow = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)

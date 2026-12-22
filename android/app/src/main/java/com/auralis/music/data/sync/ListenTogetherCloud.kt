@@ -33,7 +33,11 @@ object ListenTogetherCloud {
 
     fun open(code: String): TogetherRoomSocket = sockets.getOrPut(code) {
         TogetherRoomSocket("${baseUrl.trimEnd('/')}/v1/together", code, scope, http, log = { android.util.Log.d(TAG, it) }) { refresh ->
-            FirebaseAuth.getInstance().currentUser?.getIdToken(refresh)?.await()?.token
+            runCatching {
+                FirebaseAuth.getInstance().currentUser?.getIdToken(refresh)?.await()?.token
+            }.onFailure {
+                android.util.Log.w(TAG, "Firebase auth is unavailable for Listen Together token refresh.", it)
+            }.getOrNull()
         }.also { it.start() }
     }
 
