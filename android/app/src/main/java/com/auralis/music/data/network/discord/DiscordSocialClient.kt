@@ -11,8 +11,17 @@ object DiscordSocialClient {
 
     data class UserProfile(val username: String, val avatarUrl: String)
 
-    init {
+    // The Discord Social SDK bridge is optional. Some builds do not bundle its native
+    // SDK/library, so loading this object must never crash the whole music app.
+    private val nativeAvailable: Boolean = try {
         System.loadLibrary("auralis_discord_bridge")
+        true
+    } catch (error: UnsatisfiedLinkError) {
+        Log.w("AuralisDiscord", "Discord native bridge is unavailable; Discord integration is disabled.", error)
+        false
+    } catch (error: SecurityException) {
+        Log.w("AuralisDiscord", "Discord native bridge could not be loaded; Discord integration is disabled.", error)
+        false
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -24,7 +33,8 @@ object DiscordSocialClient {
     @Volatile private var tokenStore: DiscordOAuthTokenStore? = null
 
     fun initialize(context: Context): Boolean {
-        if (!nativeInitialize(APPLICATION_ID)) return false
+        if (!nativeAvailable) return false
+        if (!runCatching { nativeInitialize(APPLICATION_ID) }.getOrDefault(false)) return false
         val store = tokenStore ?: DiscordOAuthTokenStore(context.applicationContext).also { tokenStore = it }
         store.load()?.let { tokens ->
             nativeResumeAuthorization(tokens.accessToken, tokens.refreshToken, tokens.expiresAtMs)
@@ -32,26 +42,48 @@ object DiscordSocialClient {
         return true
     }
 
-    fun updatePresence(p: DiscordPresence) = nativeUpdatePresence(
-        p.name, p.details, p.state, p.largeImage, p.largeText, p.smallImage, p.smallText,
-        p.activityType, p.isPlaying, p.positionMs, p.durationMs, p.showWhenPaused, p.listenUrl
-    )
-
-    /** [status] is a discordpp::StatusType: 0 Online, 3 Idle, 4 Do Not Disturb, 5 Invisible. */
-    fun setOnlineStatus(status: Int) = nativeSetOnlineStatus(status)
-
-    fun authorize(onResult: (Boolean, String, String) -> Unit) {
-        authorizationListener = onResult
-        nativeAuthorize()
+    fun updatePresence(p: DiscordPresence) {
+        if (!nativeAvailable) return
+        runCatching {
+            nativeUpdatePresence(
+                p.name, p.details, p.state, p.largeImage, p.largeText, p.smallImage, p.smallText,
+                p.activityType, p.isPlaying, p.positionMs, p.durationMs, p.showWhenPaused, p.listenUrl
+            )
+        }.onFailure { Log.w("AuralisDiscord", "Discord presence update failed.", it) }
     }
 
-    fun clearPresence() = nativeClearPresence()
+    /** [status] is a discordpp::StatusType: 0 Online, 3 Idle, 4 Do Not Disturb, 5 Invisible. */
+    fun setOnlineStatus(status: Int) {
+        if (nativeAvailable) runCatching { nativeSetOnlineStatus(status) }
+            .onFailure { Log.w("AuralisDiscord", "Discord status update failed.", it) }
+    }
+
+    fun authorize(onResult: (Boolean, String, String) -> Unit) {
+        if (!nativeAvailable) {
+            onResult(false, "", "Discord integration is unavailable in this build.")
+            return
+        }
+        authorizationListener = onResult
+        runCatching { nativeAuthorize() }.onFailure {
+            authorizationListener = null
+            Log.w("AuralisDiscord", "Discord authorization could not start.", it)
+            onResult(false, "", "Discord integration is unavailable.")
+        }
+    }
+
+    fun clearPresence() {
+        if (nativeAvailable) runCatching { nativeClearPresence() }
+            .onFailure { Log.w("AuralisDiscord", "Discord presence could not be cleared.", it) }
+    }
 
     fun forgetAuthorization() {
         tokenStore?.clear()
     }
 
-    fun pumpCallbacks() = nativePumpCallbacks()
+    fun pumpCallbacks() {
+        if (nativeAvailable) runCatching { nativePumpCallbacks() }
+            .onFailure { Log.w("AuralisDiscord", "Discord callbacks could not be processed.", it) }
+    }
 
     @JvmStatic
     fun onAuthorizationResult(success: Boolean, username: String, detail: String) {
