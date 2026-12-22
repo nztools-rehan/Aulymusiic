@@ -126,7 +126,7 @@
     <string name="downloaded">Downloaded</string>
     <string name="favorite">Favorite</string>
     <string name="options">Options</string>
-    <string name="search_AulyMusic">Search AulyMusic...</string>
+    <string name="search_auralis">Search AulyMusic...</string>
     <string name="clear_search">Clear search</string>
     <string name="speak_to_search">Speak to search</string>
     <string name="top_songs">Top Songs</string>
@@ -181,7 +181,7 @@
     <string name="x_recently_played_songs">%1$s recently played songs</string>
     <string name="clear_listening_history">Clear Listening History?</string>
     <string name="this_will_remove_all_played_tracks_from">This will remove all played tracks from your listening history.</string>
-    <string name="AulyMusic_logo">AulyMusic Logo</string>
+    <string name="auralis_logo">AulyMusic Logo</string>
     <string name="home">Home</string>
     <string name="stats">Stats</string>
     <string name="listen_together">Listen Together</string>
@@ -310,7 +310,7 @@
     <string name="lyrics_not_available">Lyrics not available</string>
     <string name="customize_colors">Customize colors</string>
     <string name="player_background_style">Player background style</string>
-    <string name="AulyMusic">AulyMusic</string>
+    <string name="auralis">AulyMusic</string>
     <string name="edit_lyric">Edit Lyric</string>
     <string name="background_color">Background color</string>
     <string name="text_color">Text color</string>
@@ -410,7 +410,7 @@
     <string name="audio_output_quality">Audio Output &amp; Quality</string>
     <string name="end_of_song">End of song</string>
     <string name="reset">Reset</string>
-    <string name="AulyMusic_modular_hub">AulyMusic Modular Hub</string>
+    <string name="auralis_modular_hub">AulyMusic Modular Hub</string>
     <string name="a_dedicated_modular_space_where_custom_a">A dedicated modular space where custom audio, interface, and experimental settings are imported step-by-step.</string>
     <string name="active_imported_settings">Active Imported Settings</string>
     <string name="cloud_sync_google_integration">Cloud Sync &amp; Google Integration</string>
@@ -504,7 +504,7 @@
     <string name="lossless_audio">Lossless Audio</string>
     <string name="cloud_backup_active_label">Cloud Backup Active</string>
     <string name="delete_your_account">Delete your account?</string>
-    <string name="this_permanently_deletes_your_AulyMusic_ac">This permanently deletes your AulyMusic account and everything backed up to it: </string>
+    <string name="this_permanently_deletes_your_auralis_ac">This permanently deletes your AulyMusic account and everything backed up to it: </string>
     <string name="you_ll_be_asked_to_sign_in_with_google_a">You\'ll be asked to sign in with Google again to confirm it\'s you.</string>
     <string name="deleting">Deleting…</string>
     <string name="unable_to_open_link">Unable to open link</string>
@@ -662,9 +662,9 @@
     <string name="large_text">Large Text</string>
     <string name="small_image">Small Image</string>
     <string name="preview">Preview</string>
-    <string name="AulyMusic_app_logo">AulyMusic App Logo</string>
+    <string name="auralis_app_logo">AulyMusic App Logo</string>
     <string name="listen_on_youtube_music">Listen on YouTube Music</string>
-    <string name="go_to_AulyMusic">Go to AulyMusic</string>
+    <string name="go_to_auralis">Go to AulyMusic</string>
     <string name="custom_interval">Custom Interval</string>
     <string name="enter_update_interval_in_seconds_e_g_3_t">Enter update interval in seconds (e.g. 3 to 600):</string>
     <string name="seconds">Seconds</string>
@@ -833,10 +833,10 @@
     <string name="enable_update_notifications">Enable update notifications</string>
     <string name="check_for_updates_2">Check for updates</string>
     <string name="update_check_x">Update check: %1$s</string>
-    <string name="AulyMusic_is_up_to_date_v_x">AulyMusic is up to date (v%1$s)</string>
+    <string name="auralis_is_up_to_date_v_x">AulyMusic is up to date (v%1$s)</string>
     <string name="checking_for_updates">Checking for updates...</string>
     <string name="new_version_available">New Version Available</string>
-    <string name="AulyMusic_v_x_is_ready_to_install">AulyMusic v%1$s is ready to install.</string>
+    <string name="auralis_v_x_is_ready_to_install">AulyMusic v%1$s is ready to install.</string>
     <string name="downloading_update_x">Downloading update... %1$s%%</string>
     <string name="starting_download">Starting download...</string>
     <string name="download_failed_x">Download failed: %1$s</string>
@@ -881,7 +881,7 @@
     <string name="create_playlist_2">Create playlist</string>
     <string name="wrapped_x">WRAPPED %1$s</string>
     <string name="thank_you_for_listening">Thank you for listening</string>
-    <string name="see_you_next_year_on_AulyMusic">See you next year on AulyMusic</string>
+    <string name="see_you_next_year_on_auralis">See you next year on AulyMusic</string>
     <string name="listen_to_some_music_in_x_and_your_wrapp">Listen to some music in %1$s and your Wrapped will show up here.</string>
     <string name="speak_to_search_2">Speak to Search</string>
     <string name="microphone_permission_required">Microphone permission required</string>
@@ -933,7 +933,7 @@
     <string name="auto_load_more_songs">Auto load more songs</string>
     <string name="add_recommendations_as_your_radio_queue">Keep adding songs related to the current song as any queue runs low</string>
     <string name="stop_music_on_task_clear">Stop music on task clear</string>
-    <string name="stop_playback_when_AulyMusic_is_swiped_awa">Stop playback when AulyMusic is swiped away from recent apps</string>
+    <string name="stop_playback_when_auralis_is_swiped_awa">Stop playback when AulyMusic is swiped away from recent apps</string>
     <string name="pause_music_when_media_is_muted">Pause music when media is muted</string>
     <string name="pause_when_device_media_volume_reaches_z">Pause when device media volume reaches zero</string>
     <string name="resume_on_bluetooth_connect">Resume on Bluetooth connect</string>
@@ -1039,7 +1039,7 @@
     <string name="opt_artist_name">Artist name</string>
     <string name="opt_album_name">Album name</string>
     <string name="opt_song_title">Song title</string>
-    <string name="opt_AulyMusic">AulyMusic</string>
+    <string name="opt_auralis">AulyMusic</string>
     <string name="opt_listening">Listening</string>
     <string name="opt_playing">Playing</string>
     <string name="opt_streaming">Streaming</string>
@@ -1055,8 +1055,8 @@
     <string name="opt_trending_hits_2026">Trending Hits 2026</string>
     <string name="opt_youtube_music_playlists">YouTube Music Playlists</string>
     <string name="opt_global_top_liked_songs">Global Top Liked Songs</string>
-    <string name="opt_AulyMusic_default">AulyMusic (Default)</string>
-    <string name="opt_AulyMusic_fluid">AulyMusic (Fluid)</string>
+    <string name="opt_auralis_default">AulyMusic (Default)</string>
+    <string name="opt_auralis_fluid">AulyMusic (Fluid)</string>
     <string name="opt_fade">Fade</string>
     <string name="opt_glow">Glow</string>
     <string name="opt_apple_music_letter_by_letter">Apple Music (Letter by Letter)</string>
@@ -1112,7 +1112,7 @@
     <string name="opt_glow_motion">Glow motion</string>
     <string name="opt_liquid_glass">Liquid glass</string>
     <string name="opt_live_mesh">Live Mesh</string>
-    <string name="opt_AulyMusic_lime">AulyMusic Lime</string>
+    <string name="opt_auralis_lime">AulyMusic Lime</string>
     <string name="opt_crimson_amber">Crimson Amber</string>
     <string name="opt_rose_gold">Rose Gold</string>
     <string name="opt_purple_lilac">Purple Lilac</string>
@@ -1192,7 +1192,7 @@
     <string name="added_x_to_the_room_s_queue">Added \"%1$s\" to the room\'s queue</string>
     <string name="couldn_t_add_x">Couldn\'t add \"%1$s\"</string>
     <string name="couldn_t_load_that_exact_song_here_playi">Couldn\'t load that exact song here — playing our own copy instead</string>
-    <string name="notifications_when_new_AulyMusic_releases">Notifications when new AulyMusic releases and features are available</string>
+    <string name="notifications_when_new_auralis_releases">Notifications when new AulyMusic releases and features are available</string>
     <string name="media_playback_and_lock_screen_controls">Media playback and lock-screen controls for AulyMusic</string>
     <string name="text_plain">text/plain</string>
     <string name="utf_8">UTF-8</string>
@@ -1397,7 +1397,7 @@
     <string name="unknown_artist">Unknown Artist</string>
     <string name="songs_albums">Songs &amp; Albums</string>
     <string name="various_artists">Various Artists</string>
-    <string name="listen_to_x_on_AulyMusic_music_x_songs_dow">Listen to \'%1$s\' on AulyMusic Music (%2$s songs)\n\nDownload AulyMusic App: https://AulyMusic-self-nu.vercel.app/</string>
+    <string name="listen_to_x_on_auralis_music_x_songs_dow">Listen to \'%1$s\' on AulyMusic Music (%2$s songs)\n\nDownload AulyMusic App: https://AulyMusic-self-nu.vercel.app/</string>
     <string name="spotify">Spotify</string>
     <string name="solid">Solid</string>
     <string name="bluetooth_audio">Bluetooth Audio</string>
@@ -1423,15 +1423,15 @@
     <string name="unlimited">Unlimited</string>
     <string name="glass_dock_and_mini_player_scrolling_dow">Glass on the dock, mini player and pages.</string>
     <string name="glass_dock_and_mini_player_live_blur_nee">Glass dock and mini player. Live blur needs Android 12, so this phone gets a simpler look.</string>
-    <string name="AulyMusic_wrapped_x">AulyMusic Wrapped %1$s</string>
+    <string name="auralis_wrapped_x">AulyMusic Wrapped %1$s</string>
     <string name="tap_to_listen_2">Tap to listen</string>
     <string name="processing">Processing...</string>
     <string name="listening">Listening...</string>
     <string name="your_youtube_account_is_connected_you_ca">Your YouTube account is connected. You can now download age-restricted music and directly import your YouTube Music playlists—including private ones—without needing to set them to public. (Make sure your account is age-verified on YouTube).</string>
     <string name="couldn_t_finish_signing_in_make_sure_you">Couldn\'t finish signing in. Make sure you completed Google\'s sign-in, then try again.</string>
-    <string name="listen_to_x_by_x_on_AulyMusic_music_downlo">Listen to %1$s by %2$s on AulyMusic Music\n\nDownload AulyMusic: https://AulyMusic-self-nu.vercel.app/</string>
-    <string name="check_out_the_album_x_by_x_on_AulyMusic_mu">Check out the album \'%1$s\' by %2$s on AulyMusic Music!\nhttps://music.youtube.com/playlist?list=%3$s\n\nDownload AulyMusic App: https://AulyMusic-self-nu.vercel.app/</string>
-    <string name="listen_to_x_on_AulyMusic_music_https_music">Listen to %1$s on AulyMusic Music\nhttps://music.youtube.com/channel/%2$s\n\nDownload AulyMusic App: https://AulyMusic-self-nu.vercel.app/</string>
+    <string name="listen_to_x_by_x_on_auralis_music_downlo">Listen to %1$s by %2$s on AulyMusic Music\n\nDownload AulyMusic: https://AulyMusic-self-nu.vercel.app/</string>
+    <string name="check_out_the_album_x_by_x_on_auralis_mu">Check out the album \'%1$s\' by %2$s on AulyMusic Music!\nhttps://music.youtube.com/playlist?list=%3$s\n\nDownload AulyMusic App: https://AulyMusic-self-nu.vercel.app/</string>
+    <string name="listen_to_x_on_auralis_music_https_music">Listen to %1$s on AulyMusic Music\nhttps://music.youtube.com/channel/%2$s\n\nDownload AulyMusic App: https://AulyMusic-self-nu.vercel.app/</string>
     <string name="couldn_t_delete_your_account_x">Couldn\'t delete your account: %1$s</string>
     <string name="liked">Liked</string>
     <string name="x_offline_songs">%1$s offline songs</string>
@@ -1492,7 +1492,7 @@
         <item>Almost found the words</item>
     </string-array>
 
-    <!-- AulyMusic Connect: one listening session across the devices signed in to an account -->
+    <!-- Auralis Connect: one listening session across the devices signed in to an account -->
     <string name="connect_to_a_device">Connect to a device</string>
     <string name="connect_device_sync">Device Sync</string>
     <string name="connect_build_unavailable">Connect is unavailable in this build.</string>
